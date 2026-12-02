@@ -30,7 +30,7 @@
 <meta name="twitter:description" content="Defining classes, creating objects with new, protecting data with encapsulation, writing constructors, using this, and how Java garbage-collects unused objects. Interactive slides, code tracers, demos and a quiz for Topic 4 of Object Oriented Programming (Java).">
 <meta name="twitter:image" content="https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/04-classes-and-objects.png?v=2">
 <meta name="twitter:image:alt" content="Classes, Objects &amp; Encapsulation – Topic 4 | Object Oriented Programming Notes">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Classes, Objects & Encapsulation", "description": "Defining classes, creating objects with new, protecting data with encapsulation, writing constructors, using this, and how Java garbage-collects unused objects.", "position": 4, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 22, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/04-classes-and-objects.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/04-classes-and-objects.png", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Classes, Objects & Encapsulation", "description": "Defining classes, creating objects with new, protecting data with encapsulation, writing constructors, using this, and how Java garbage-collects unused objects.", "position": 4, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 24, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/04-classes-and-objects.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/04-classes-and-objects.png", "isAccessibleForFree": true}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Object Oriented Programming", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/index.html"}, {"@type": "ListItem", "position": 2, "name": "Topic 4: Classes, Objects & Encapsulation", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/04-classes-and-objects.html"}]}</script>
 <title>Classes, Objects &amp; Encapsulation – Topic 4 | Object Oriented Programming Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -216,6 +216,12 @@ class Box2 {
 <section class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">4. Fix the constructor: <code>Point(int x, int y) { x = x; y = y; }</code></div><details class="reveal"><summary>Show the answer</summary><div class="ans"><code>this.x = x; this.y = y;</code></div></details></div><div class="ex"><div class="qq">5. After <code>Student a = new Student("A"); a = new Student("B");</code>, what happens to the object "A"?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">It has no reference left, so it becomes eligible for garbage collection.</div></details></div><div class="ex"><div class="qq">6. Why should fields be private?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">So other classes cannot put the object into an invalid state; all changes go through methods that can validate. It also lets you change the internal representation without breaking other code.</div></details></div>
 </div></section>
+<section class="slide " data-title="Play: Reference Puzzle" aria-label="Play: Reference Puzzle" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Reference Puzzle</h2><div data-demo="ref-puzzle"></div>
+</div></section>
+<section class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Code Arcade</h2><div data-demo="code-arcade"></div>
+</div></section>
 <section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="4"></div><script type="application/json" class="quiz-json">[{"q": "Where are objects created with <code>new<\/code> stored?", "o": ["On the stack", "On the heap", "In the class file", "In the CPU registers"], "a": 1, "w": "Objects live on the heap; local reference variables live on the stack."}, {"q": "A constructor…", "o": ["must return void", "has the class name and no return type", "can be called like any method at any time", "must be private"], "a": 1, "w": "Constructors have no return type and run when new creates the object."}, {"q": "What does <code>this.name = name;<\/code> do?", "o": ["Assigns the parameter to itself", "Copies the parameter into the field", "Creates a new object", "Calls another constructor"], "a": 1, "w": "this.name is the field; name alone is the parameter that hides it."}, {"q": "When is an object eligible for garbage collection?", "o": ["When its method returns", "When no reachable reference points to it", "Only after System.gc()", "When it is set to 0"], "a": 1, "w": "Unreachable objects may be reclaimed at any time the GC chooses."}, {"q": "Class <code>P<\/code> has only <code>P(int x)<\/code>. Which line fails?", "o": ["new P(1)", "new P(0)", "new P()", "P p = null;"], "a": 2, "w": "Once any constructor is written, Java no longer adds the default no-arg constructor."}]</script></div>
 </div></section>
@@ -239,6 +245,9 @@ class Box2 {
 <script src="../js/demos-basics.js"></script>
 <script src="../js/demos-oop.js"></script>
 <script src="../js/demos-adv.js"></script>
+<script src="../js/games-oop.js"></script>
+<script src="../js/arcade-data.js"></script>
+<script src="../js/arcade-oop.js"></script>
 <script src="../js/quiz.js"></script>
 <script src="../js/page.js"></script>
 <script>window.OOP_TOPIC = {"id": 4, "prev": "03-arrays.html", "next": "05-methods-and-recursion.html"};</script>
@@ -246,6 +255,7 @@ class Box2 {
 <script src="../js/slides.js"></script>
 <script src="../js/annotate.js"></script>
 <script src="../js/lang.js"></script>
+<script src="../js/games-bn.js"></script>
 <script src="../js/analytics.js"
         data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
         data-project="CSE-201 OOP"></script>

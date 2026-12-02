@@ -30,7 +30,7 @@
 <meta name="twitter:description" content="Building desktop interfaces with JavaFX components and layouts, handling events, drawing and animating graphics, connecting to a database with JDBC, and a first look at the Spring framework. Interactive slides, code tracers, demos and a quiz for Topic 13 of Object Oriented Programming (Java).">
 <meta name="twitter:image" content="https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/13-javafx-jdbc-spring.png?v=2">
 <meta name="twitter:image:alt" content="GUI, Graphics, Databases &amp; Spring – Topic 13 | Object Oriented Programming Notes">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "GUI, Graphics, Databases & Spring", "description": "Building desktop interfaces with JavaFX components and layouts, handling events, drawing and animating graphics, connecting to a database with JDBC, and a first look at the Spring framework.", "position": 13, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 24, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/13-javafx-jdbc-spring.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/13-javafx-jdbc-spring.png", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "GUI, Graphics, Databases & Spring", "description": "Building desktop interfaces with JavaFX components and layouts, handling events, drawing and animating graphics, connecting to a database with JDBC, and a first look at the Spring framework.", "position": 13, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 25, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/13-javafx-jdbc-spring.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/13-javafx-jdbc-spring.png", "isAccessibleForFree": true}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Object Oriented Programming", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/index.html"}, {"@type": "ListItem", "position": 2, "name": "Topic 13: GUI, Graphics, Databases & Spring", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/13-javafx-jdbc-spring.html"}]}</script>
 <title>GUI, Graphics, Databases &amp; Spring – Topic 13 | Object Oriented Programming Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -239,6 +239,9 @@ gc.fillOval(60, 60, 80, 80);   // top-left corner, width, height</pre></div></de
 <section class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">4. What is the difference between executeQuery and executeUpdate?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">executeQuery runs a SELECT and returns a ResultSet; executeUpdate runs INSERT/UPDATE/DELETE and returns the number of affected rows.</div></details></div><div class="ex"><div class="qq">5. Explain dependency injection in one sentence.</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Instead of an object creating the objects it needs, they are passed to it (usually through the constructor) by a container such as Spring.</div></details></div><div class="ex"><div class="qq">6. How does an AnimationTimer create smooth motion?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Its handle(now) method is called about 60 times per second; each call updates positions slightly and redraws the frame.</div></details></div>
 </div></section>
+<section class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Code Arcade</h2><div data-demo="code-arcade"></div>
+</div></section>
 <section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="13"></div><script type="application/json" class="quiz-json">[{"q": "Which method must a JavaFX Application override?", "o": ["main", "run", "start(Stage)", "init(Scene)"], "a": 2, "w": "launch() creates the Stage and calls start(Stage)."}, {"q": "Which pane arranges children in a single horizontal row?", "o": ["VBox", "HBox", "GridPane", "StackPane"], "a": 1, "w": "HBox = horizontal box."}, {"q": "What does <code>rs.next()<\/code> return when there are no more rows?", "o": ["null", "false", "−1", "It throws an exception"], "a": 1, "w": "next() moves the cursor and returns false after the last row."}, {"q": "Why use PreparedStatement parameters?", "o": ["They are shorter", "They prevent SQL injection and handle quoting", "They avoid needing a connection", "They make queries asynchronous"], "a": 1, "w": "Parameters are sent as data, never as SQL code."}, {"q": "In Spring, who creates the GradeService passed to GradeController’s constructor?", "o": ["The controller", "The programmer in main", "The Spring container", "The browser"], "a": 2, "w": "That is dependency injection."}]</script></div>
 </div></section>
@@ -262,6 +265,9 @@ gc.fillOval(60, 60, 80, 80);   // top-left corner, width, height</pre></div></de
 <script src="../js/demos-basics.js"></script>
 <script src="../js/demos-oop.js"></script>
 <script src="../js/demos-adv.js"></script>
+<script src="../js/games-oop.js"></script>
+<script src="../js/arcade-data.js"></script>
+<script src="../js/arcade-oop.js"></script>
 <script src="../js/quiz.js"></script>
 <script src="../js/page.js"></script>
 <script>window.OOP_TOPIC = {"id": 13, "prev": "12-strings.html"};</script>
@@ -269,6 +275,7 @@ gc.fillOval(60, 60, 80, 80);   // top-left corner, width, height</pre></div></de
 <script src="../js/slides.js"></script>
 <script src="../js/annotate.js"></script>
 <script src="../js/lang.js"></script>
+<script src="../js/games-bn.js"></script>
 <script src="../js/analytics.js"
         data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
         data-project="CSE-201 OOP"></script>

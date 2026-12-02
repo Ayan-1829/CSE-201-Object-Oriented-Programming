@@ -30,7 +30,7 @@
 <meta name="twitter:description" content="The String class, the string pool and immutability, comparing and processing strings, StringBuilder, and doing arithmetic on numbers far too large for long. Interactive slides, code tracers, demos and a quiz for Topic 12 of Object Oriented Programming (Java).">
 <meta name="twitter:image" content="https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/12-strings.png?v=2">
 <meta name="twitter:image:alt" content="Strings &amp; Big Numbers – Topic 12 | Object Oriented Programming Notes">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Strings & Big Numbers", "description": "The String class, the string pool and immutability, comparing and processing strings, StringBuilder, and doing arithmetic on numbers far too large for long.", "position": 12, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 24, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/12-strings.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/12-strings.png", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Strings & Big Numbers", "description": "The String class, the string pool and immutability, comparing and processing strings, StringBuilder, and doing arithmetic on numbers far too large for long.", "position": 12, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 26, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/12-strings.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/12-strings.png", "isAccessibleForFree": true}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Object Oriented Programming", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/index.html"}, {"@type": "ListItem", "position": 2, "name": "Topic 12: Strings & Big Numbers", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/12-strings.html"}]}</script>
 <title>Strings &amp; Big Numbers – Topic 12 | Object Oriented Programming Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -222,6 +222,12 @@ System.out.println(w.length);            // 3</pre></div></details></div>
     return r;
 }</pre></div></details></div><div class="ex"><div class="qq">6. When should you use StringBuilder instead of String?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">When you build a string step by step, especially inside loops, to avoid creating many temporary String objects.</div></details></div>
 </div></section>
+<section class="slide " data-title="Play: String Sprint" aria-label="Play: String Sprint" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: String Sprint</h2><div data-demo="string-sprint"></div>
+</div></section>
+<section class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Code Arcade</h2><div data-demo="code-arcade"></div>
+</div></section>
 <section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="12"></div><script type="application/json" class="quiz-json">[{"q": "Strings in Java are…", "o": ["mutable", "immutable", "primitive", "always on the stack"], "a": 1, "w": "No String method changes the original object."}, {"q": "The correct way to compare the text of two strings is…", "o": ["==", "equals()", "=", "compare()"], "a": 1, "w": "== compares references."}, {"q": "<code>\"Hello\".indexOf('l')<\/code> returns…", "o": ["2", "3", "1", "−1"], "a": 0, "w": "The first l is at index 2."}, {"q": "Which class is mutable?", "o": ["String", "Integer", "StringBuilder", "BigInteger"], "a": 2, "w": "StringBuilder methods modify the same object."}, {"q": "In string-based addition, what does <code>a.charAt(i) - '0'<\/code> compute?", "o": ["The ASCII code", "The digit value", "The index", "A String"], "a": 1, "w": "'7' − '0' = 55 − 48 = 7."}]</script></div>
 </div></section>
@@ -245,6 +251,9 @@ System.out.println(w.length);            // 3</pre></div></details></div>
 <script src="../js/demos-basics.js"></script>
 <script src="../js/demos-oop.js"></script>
 <script src="../js/demos-adv.js"></script>
+<script src="../js/games-oop.js"></script>
+<script src="../js/arcade-data.js"></script>
+<script src="../js/arcade-oop.js"></script>
 <script src="../js/quiz.js"></script>
 <script src="../js/page.js"></script>
 <script>window.OOP_TOPIC = {"id": 12, "prev": "11-multithreading.html", "next": "13-javafx-jdbc-spring.html"};</script>
@@ -252,6 +261,7 @@ System.out.println(w.length);            // 3</pre></div></details></div>
 <script src="../js/slides.js"></script>
 <script src="../js/annotate.js"></script>
 <script src="../js/lang.js"></script>
+<script src="../js/games-bn.js"></script>
 <script src="../js/analytics.js"
         data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
         data-project="CSE-201 OOP"></script>

@@ -13,6 +13,12 @@
     <image:image><image:loc>https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/practice.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/games.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/home.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/reference.html</loc>
     <lastmod>2026-09-29</lastmod>
     <priority>0.7</priority>

@@ -30,7 +30,7 @@
 <meta name="twitter:description" content="Building new classes from existing ones with extends, drawing the hierarchy in UML, using super for constructors and members, multilevel hierarchies and the Object class. Interactive slides, code tracers, demos and a quiz for Topic 7 of Object Oriented Programming (Java).">
 <meta name="twitter:image" content="https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/07-inheritance.png?v=2">
 <meta name="twitter:image:alt" content="Inheritance – Topic 7 | Object Oriented Programming Notes">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Inheritance", "description": "Building new classes from existing ones with extends, drawing the hierarchy in UML, using super for constructors and members, multilevel hierarchies and the Object class.", "position": 7, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 22, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/07-inheritance.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/07-inheritance.png", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Inheritance", "description": "Building new classes from existing ones with extends, drawing the hierarchy in UML, using super for constructors and members, multilevel hierarchies and the Object class.", "position": 7, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 24, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/07-inheritance.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/07-inheritance.png", "isAccessibleForFree": true}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Object Oriented Programming", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/index.html"}, {"@type": "ListItem", "position": 2, "name": "Topic 7: Inheritance", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/07-inheritance.html"}]}</script>
 <title>Inheritance – Topic 7 | Object Oriented Programming Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -213,6 +213,12 @@ class Circle extends Shape {
 <section class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">4. What does <code>System.out.println(obj)</code> print if the class does not override toString()?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">ClassName@hexHashCode, e.g. <code>Student@7a81197d</code>.</div></details></div><div class="ex"><div class="qq">5. Name the relationship: Library – Book, Dog – Animal, Car – Wheel, Square – Rectangle.</div><details class="reveal"><summary>Show the answer</summary><div class="ans">has-a, is-a, has-a, is-a (with care: a Square “is a” Rectangle mathematically, but changing width alone breaks it — a classic design trap).</div></details></div><div class="ex"><div class="qq">6. In which order do constructors and field initialisers run for <code>new C()</code> in A → B → C?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">A’s fields and constructor, then B’s, then C’s — from the top of the hierarchy down.</div></details></div>
 </div></section>
+<section class="slide " data-title="Play: Constructor Chain" aria-label="Play: Constructor Chain" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Constructor Chain</h2><div data-demo="ctor-chain"></div>
+</div></section>
+<section class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Code Arcade</h2><div data-demo="code-arcade"></div>
+</div></section>
 <section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="7"></div><script type="application/json" class="quiz-json">[{"q": "Which keyword creates a subclass?", "o": ["implements", "extends", "inherits", "super"], "a": 1, "w": "class Sub extends Super."}, {"q": "What does <code>super(name)<\/code> do?", "o": ["Calls the superclass constructor", "Creates a new superclass object", "Calls an overridden method", "Returns the superclass"], "a": 0, "w": "super(...) invokes a superclass constructor as the first statement."}, {"q": "In A → B → C, which constructor body finishes first for <code>new C()<\/code>?", "o": ["C", "B", "A", "Unspecified"], "a": 2, "w": "A’s constructor completes first; then B’s, then C’s."}, {"q": "Every Java class ultimately extends…", "o": ["Class", "Base", "Object", "Main"], "a": 2, "w": "java.lang.Object is the root of the class hierarchy."}, {"q": "Which is a has-a relationship?", "o": ["Dog – Animal", "Car – Engine", "Student – Person", "Circle – Shape"], "a": 1, "w": "A car has an engine; it is not an engine."}]</script></div>
 </div></section>
@@ -236,6 +242,9 @@ class Circle extends Shape {
 <script src="../js/demos-basics.js"></script>
 <script src="../js/demos-oop.js"></script>
 <script src="../js/demos-adv.js"></script>
+<script src="../js/games-oop.js"></script>
+<script src="../js/arcade-data.js"></script>
+<script src="../js/arcade-oop.js"></script>
 <script src="../js/quiz.js"></script>
 <script src="../js/page.js"></script>
 <script>window.OOP_TOPIC = {"id": 7, "prev": "06-access-static-final.html", "next": "08-polymorphism-and-abstraction.html"};</script>
@@ -243,6 +252,7 @@ class Circle extends Shape {
 <script src="../js/slides.js"></script>
 <script src="../js/annotate.js"></script>
 <script src="../js/lang.js"></script>
+<script src="../js/games-bn.js"></script>
 <script src="../js/analytics.js"
         data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
         data-project="CSE-201 OOP"></script>

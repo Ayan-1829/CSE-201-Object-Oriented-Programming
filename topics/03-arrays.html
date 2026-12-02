@@ -30,7 +30,7 @@
 <meta name="twitter:description" content="Storing many values in one array, 2-D and jagged arrays, how arrays live in memory, and the classic sorting and searching algorithms. Interactive slides, code tracers, demos and a quiz for Topic 3 of Object Oriented Programming (Java).">
 <meta name="twitter:image" content="https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/03-arrays.png?v=2">
 <meta name="twitter:image:alt" content="Arrays, Sorting &amp; Searching – Topic 3 | Object Oriented Programming Notes">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Arrays, Sorting & Searching", "description": "Storing many values in one array, 2-D and jagged arrays, how arrays live in memory, and the classic sorting and searching algorithms.", "position": 3, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 27, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/03-arrays.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/03-arrays.png", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Arrays, Sorting & Searching", "description": "Storing many values in one array, 2-D and jagged arrays, how arrays live in memory, and the classic sorting and searching algorithms.", "position": 3, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 29, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/03-arrays.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/03-arrays.png", "isAccessibleForFree": true}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Object Oriented Programming", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/index.html"}, {"@type": "ListItem", "position": 2, "name": "Topic 3: Arrays, Sorting & Searching", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/03-arrays.html"}]}</script>
 <title>Arrays, Sorting &amp; Searching – Topic 3 | Object Oriented Programming Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,6 +198,12 @@ double avg = s / a.length;</pre></div></details></div><div class="ex"><div class
 <section class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">4. Show selection sort on <code>{29, 10, 14, 37, 13}</code> pass by pass.</div><details class="reveal"><summary>Show the answer</summary><div class="ans">{10, 29, 14, 37, 13} → {10, 13, 14, 37, 29} → {10, 13, 14, 37, 29} → {10, 13, 14, 29, 37}.</div></details></div><div class="ex"><div class="qq">5. What is the maximum number of comparisons binary search needs for 1,000 sorted elements?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">10, because 2<sup>10</sup> = 1024 ≥ 1000.</div></details></div><div class="ex"><div class="qq">6. Why does <code>int[] a = new int[3]; System.out.println(a);</code> print something like <code>[I@1b6d3586</code>?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Printing an array prints its type and hash code, not its elements. Use <code>Arrays.toString(a)</code>.</div></details></div>
 </div></section>
+<section class="slide " data-title="Play: Find the Hidden Number" aria-label="Play: Find the Hidden Number" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Find the Hidden Number</h2><div data-demo="hidden-number"></div>
+</div></section>
+<section class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Code Arcade</h2><div data-demo="code-arcade"></div>
+</div></section>
 <section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="3"></div><script type="application/json" class="quiz-json">[{"q": "What are the valid indexes of <code>new int[5]<\/code>?", "o": ["1 to 5", "0 to 5", "0 to 4", "−1 to 4"], "a": 2, "w": "Indexes run from 0 to length − 1."}, {"q": "<code>int[] b = a;<\/code> then <code>b[0] = 7;<\/code>. What is <code>a[0]<\/code>?", "o": ["unchanged", "7", "0", "compile error"], "a": 1, "w": "b and a are aliases for the same array object."}, {"q": "Binary search requires the array to be…", "o": ["of even length", "sorted", "of type int", "stored in a 2-D array"], "a": 1, "w": "Halving only works if everything left of mid is smaller and everything right is larger."}, {"q": "What does <code>m[1].length<\/code> give for <code>int[][] m = {{1,2},{3,4,5}}<\/code>?", "o": ["2", "3", "5", "6"], "a": 1, "w": "m[1] is the row {3, 4, 5}, which has length 3."}, {"q": "Which sort finds the minimum of the unsorted part and swaps it into place?", "o": ["Bubble", "Insertion", "Selection", "Binary"], "a": 2, "w": "Selection sort selects the minimum on every pass."}]</script></div>
 </div></section>
@@ -221,6 +227,9 @@ double avg = s / a.length;</pre></div></details></div><div class="ex"><div class
 <script src="../js/demos-basics.js"></script>
 <script src="../js/demos-oop.js"></script>
 <script src="../js/demos-adv.js"></script>
+<script src="../js/games-oop.js"></script>
+<script src="../js/arcade-data.js"></script>
+<script src="../js/arcade-oop.js"></script>
 <script src="../js/quiz.js"></script>
 <script src="../js/page.js"></script>
 <script>window.OOP_TOPIC = {"id": 3, "prev": "02-loops.html", "next": "04-classes-and-objects.html"};</script>
@@ -228,6 +237,7 @@ double avg = s / a.length;</pre></div></details></div><div class="ex"><div class
 <script src="../js/slides.js"></script>
 <script src="../js/annotate.js"></script>
 <script src="../js/lang.js"></script>
+<script src="../js/games-bn.js"></script>
 <script src="../js/analytics.js"
         data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
         data-project="CSE-201 OOP"></script>

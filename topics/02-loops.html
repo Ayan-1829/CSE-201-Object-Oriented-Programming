@@ -30,7 +30,7 @@
 <meta name="twitter:description" content="Repeating work with while, do-while, for and for-each loops, nesting loops, and controlling them with break, labeled break and continue. Interactive slides, code tracers, demos and a quiz for Topic 2 of Object Oriented Programming (Java).">
 <meta name="twitter:image" content="https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/02-loops.png?v=2">
 <meta name="twitter:image:alt" content="Iterative Statements – Topic 2 | Object Oriented Programming Notes">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Iterative Statements", "description": "Repeating work with while, do-while, for and for-each loops, nesting loops, and controlling them with break, labeled break and continue.", "position": 2, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 22, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/02-loops.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/02-loops.png", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Iterative Statements", "description": "Repeating work with while, do-while, for and for-each loops, nesting loops, and controlling them with break, labeled break and continue.", "position": 2, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 24, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/02-loops.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/02-loops.png", "isAccessibleForFree": true}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Object Oriented Programming", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/index.html"}, {"@type": "ListItem", "position": 2, "name": "Topic 2: Iterative Statements", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/02-loops.html"}]}</script>
 <title>Iterative Statements – Topic 2 | Object Oriented Programming Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -194,6 +194,12 @@ while (i &gt; 0) {
 }</pre></div></details></div><div class="ex"><div class="qq">5. Count the digits of a positive integer n using a while loop.</div><details class="reveal"><summary>Show the answer</summary><div class="ans"><pre class="code nonum">int count = 0;
 while (n &gt; 0) { n /= 10; count++; }</pre></div></details></div><div class="ex"><div class="qq">6. What is the difference between <code>break</code> and <code>continue</code> inside a nested loop?</div><details class="reveal"><summary>Show the answer</summary><div class="ans"><code>break</code> leaves the innermost loop entirely; <code>continue</code> skips to its next pass. Neither affects the outer loop unless you use a label.</div></details></div>
 </div></section>
+<section class="slide " data-title="Play: Count the Stars" aria-label="Play: Count the Stars" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Count the Stars</h2><div data-demo="star-count"></div>
+</div></section>
+<section class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Code Arcade</h2><div data-demo="code-arcade"></div>
+</div></section>
 <section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="2"></div><script type="application/json" class="quiz-json">[{"q": "Which loop always executes its body at least once?", "o": ["for", "while", "do-while", "for-each"], "a": 2, "w": "do-while checks the condition after the body."}, {"q": "How many stars? <code>for (int i=0;i&lt;3;i++) for (int j=0;j&lt;4;j++) System.out.print(\"*\");<\/code>", "o": ["7", "12", "3", "4"], "a": 1, "w": "The inner loop runs 4 times for each of the 3 outer passes: 3 × 4 = 12."}, {"q": "What does <code>continue<\/code> do?", "o": ["Ends the program", "Leaves the loop", "Skips to the next iteration", "Restarts the loop from the beginning"], "a": 2, "w": "The rest of the current pass is skipped; the loop goes on with its next update/check."}, {"q": "Why can a for-each loop not double every element of an int array?", "o": ["for-each only works on lists", "The loop variable is a copy of each element", "Arrays are immutable", "It can, with m *= 2"], "a": 1, "w": "Assigning to the loop variable changes only that copy, not the array element."}, {"q": "What is the purpose of a labeled break?", "o": ["To name a method", "To exit an outer loop from inside an inner one", "To jump backwards", "To catch exceptions"], "a": 1, "w": "break label; ends the loop that carries that label."}]</script></div>
 </div></section>
@@ -217,6 +223,9 @@ while (n &gt; 0) { n /= 10; count++; }</pre></div></details></div><div class="ex
 <script src="../js/demos-basics.js"></script>
 <script src="../js/demos-oop.js"></script>
 <script src="../js/demos-adv.js"></script>
+<script src="../js/games-oop.js"></script>
+<script src="../js/arcade-data.js"></script>
+<script src="../js/arcade-oop.js"></script>
 <script src="../js/quiz.js"></script>
 <script src="../js/page.js"></script>
 <script>window.OOP_TOPIC = {"id": 2, "prev": "01-introduction.html", "next": "03-arrays.html"};</script>
@@ -224,6 +233,7 @@ while (n &gt; 0) { n /= 10; count++; }</pre></div></details></div><div class="ex
 <script src="../js/slides.js"></script>
 <script src="../js/annotate.js"></script>
 <script src="../js/lang.js"></script>
+<script src="../js/games-bn.js"></script>
 <script src="../js/analytics.js"
         data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
         data-project="CSE-201 OOP"></script>

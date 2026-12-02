@@ -77,6 +77,7 @@ Structure:
   index.html        topic list
   topics/*.html     13 slide decks (←/→, F full screen, M slide list)
   practice.html     all practice problems with answers
+  games.html        Quick games and the 13 Code Arcades, played in game mode (console-style full screen)
   reference.html    searchable Java quick reference
   projects.html     lab projects with saved checklists
   robots.txt, sitemap.xml   SEO files for https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/
@@ -91,6 +92,10 @@ Structure:
   js/traces.js      the traced programs
   js/figs.js        UML / memory / flow diagram generator + figures
   js/demos-*.js     interactive demos
+  js/games-oop.js   one game per topic ("Play: …" slide before each quiz, and games.html)
+  js/games-bn.js    Bengali for the games (loaded after lang.js; kept apart from the generated js/i18n files)
+  js/arcade-data.js Code Arcade question bank per topic (find the output / fill the blank / find the bug), every item checked with javac
+  js/arcade-oop.js  Code Arcade game ("Play: Code Arcade" slide before each quiz, and games.html)
   js/slides.js      slide engine; js/annotate.js drawing layer; js/quiz.js quizzes
 ```
 

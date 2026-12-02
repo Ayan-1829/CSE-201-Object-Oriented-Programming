@@ -30,7 +30,7 @@
 <meta name="twitter:description" content="What object-oriented programming is, how it differs from structured programming, and the Java building blocks: data types, variables, operators and decisions. Interactive slides, code tracers, demos and a quiz for Topic 1 of Object Oriented Programming (Java).">
 <meta name="twitter:image" content="https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/01-introduction.png?v=2">
 <meta name="twitter:image:alt" content="Introducing OOP &amp; Java Basics – Topic 1 | Object Oriented Programming Notes">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Introducing OOP & Java Basics", "description": "What object-oriented programming is, how it differs from structured programming, and the Java building blocks: data types, variables, operators and decisions.", "position": 1, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 29, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/01-introduction.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/01-introduction.png", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Introducing OOP & Java Basics", "description": "What object-oriented programming is, how it differs from structured programming, and the Java building blocks: data types, variables, operators and decisions.", "position": 1, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 31, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/01-introduction.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/01-introduction.png", "isAccessibleForFree": true}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Object Oriented Programming", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/index.html"}, {"@type": "ListItem", "position": 2, "name": "Topic 1: Introducing OOP & Java Basics", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/01-introduction.html"}]}</script>
 <title>Introducing OOP &amp; Java Basics – Topic 1 | Object Oriented Programming Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -215,6 +215,12 @@ String type = switch (day) {
 else
     System.out.println(&quot;Not leap&quot;);</pre></div></details></div><div class="ex"><div class="qq">5. A switch on <code>month</code> (1–12) must print the number of days. How can fall-through help?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Group cases with no break between them: <code>case 4: case 6: case 9: case 11: days = 30; break;</code> and <code>case 2: days = 28; break;</code>, default 31.</div></details></div><div class="ex"><div class="qq">6. Give two differences between OOP and structured programming.</div><details class="reveal"><summary>Show the answer</summary><div class="ans">OOP bundles data with methods in objects (structured code keeps them separate); OOP hides data with access control (structured code often shares global data); OOP supports inheritance and polymorphism for reuse.</div></details></div>
 </div></section>
+<section class="slide " data-title="Play: What Does Java Print?" aria-label="Play: What Does Java Print?" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: What Does Java Print?</h2><div data-demo="java-print"></div>
+</div></section>
+<section class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Code Arcade</h2><div data-demo="code-arcade"></div>
+</div></section>
 <section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="1"></div><script type="application/json" class="quiz-json">[{"q": "Which component actually runs Java bytecode?", "o": ["javac", "JVM", "JDK", "The operating system directly"], "a": 1, "w": "javac compiles source to bytecode; the JVM executes that bytecode."}, {"q": "What does <code>17 % 5 + 17 / 5<\/code> evaluate to?", "o": ["5", "6", "5.4", "2"], "a": 0, "w": "17 % 5 = 2 and 17 / 5 = 3 (integer division), so the result is 5."}, {"q": "Which line does NOT compile?", "o": ["long n = 5;", "double d = 3;", "int i = 3.0;", "char c = 65;"], "a": 2, "w": "Narrowing from double to int needs an explicit cast: (int) 3.0."}, {"q": "Without break statements, a switch will…", "o": ["stop after the first matching case", "fall through into the following cases", "refuse to compile", "run only the default case"], "a": 1, "w": "Execution continues into the next case labels until a break or the end of the switch."}, {"q": "Which pillar of OOP hides an object’s data behind methods?", "o": ["Inheritance", "Polymorphism", "Encapsulation", "Compilation"], "a": 2, "w": "Encapsulation keeps fields private and exposes controlled methods."}]</script></div>
 </div></section>
@@ -238,6 +244,9 @@ else
 <script src="../js/demos-basics.js"></script>
 <script src="../js/demos-oop.js"></script>
 <script src="../js/demos-adv.js"></script>
+<script src="../js/games-oop.js"></script>
+<script src="../js/arcade-data.js"></script>
+<script src="../js/arcade-oop.js"></script>
 <script src="../js/quiz.js"></script>
 <script src="../js/page.js"></script>
 <script>window.OOP_TOPIC = {"id": 1, "next": "02-loops.html"};</script>
@@ -245,6 +254,7 @@ else
 <script src="../js/slides.js"></script>
 <script src="../js/annotate.js"></script>
 <script src="../js/lang.js"></script>
+<script src="../js/games-bn.js"></script>
 <script src="../js/analytics.js"
         data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
         data-project="CSE-201 OOP"></script>

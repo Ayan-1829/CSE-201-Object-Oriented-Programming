@@ -30,7 +30,7 @@
 <meta name="twitter:description" content="What happens when something goes wrong at run time, the exception class hierarchy, try, catch, finally, throw and throws, and writing your own exception classes. Interactive slides, code tracers, demos and a quiz for Topic 10 of Object Oriented Programming (Java).">
 <meta name="twitter:image" content="https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/10-exception-handling.png?v=2">
 <meta name="twitter:image:alt" content="Exception Handling – Topic 10 | Object Oriented Programming Notes">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Exception Handling", "description": "What happens when something goes wrong at run time, the exception class hierarchy, try, catch, finally, throw and throws, and writing your own exception classes.", "position": 10, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 24, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/10-exception-handling.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/10-exception-handling.png", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Exception Handling", "description": "What happens when something goes wrong at run time, the exception class hierarchy, try, catch, finally, throw and throws, and writing your own exception classes.", "position": 10, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 26, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/10-exception-handling.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/10-exception-handling.png", "isAccessibleForFree": true}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Object Oriented Programming", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/index.html"}, {"@type": "ListItem", "position": 2, "name": "Topic 10: Exception Handling", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/10-exception-handling.html"}]}</script>
 <title>Exception Handling – Topic 10 | Object Oriented Programming Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -226,6 +226,12 @@ Insufficient funds: short by 150.0</pre></div><ul><li>Extend <code>Exception</co
     InvalidMarksException(String msg) { super(msg); }
 }</pre></div></details></div><div class="ex"><div class="qq">6. What does the stack trace line <code>at Main.main(Main.java:14)</code> tell you?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">The exception passed through method main of class Main, at line 14 of Main.java.</div></details></div>
 </div></section>
+<section class="slide " data-title="Play: Catch It!" aria-label="Play: Catch It!" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Catch It!</h2><div data-demo="catch-it"></div>
+</div></section>
+<section class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Code Arcade</h2><div data-demo="code-arcade"></div>
+</div></section>
 <section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="10"></div><script type="application/json" class="quiz-json">[{"q": "Which exception must be caught or declared?", "o": ["ArithmeticException", "NullPointerException", "IOException", "ArrayIndexOutOfBoundsException"], "a": 2, "w": "IOException is checked; the others extend RuntimeException."}, {"q": "When does a finally block run?", "o": ["Only if an exception occurs", "Only if no exception occurs", "Always, after try/catch", "Only when the catch rethrows"], "a": 2, "w": "finally runs in both cases, even after return."}, {"q": "Which keyword appears in a method header?", "o": ["throw", "throws", "catch", "finally"], "a": 1, "w": "throws lists exceptions the method may pass to its caller."}, {"q": "To create a checked custom exception, extend…", "o": ["Error", "RuntimeException", "Exception", "Throwable only"], "a": 2, "w": "Exception (but not RuntimeException) gives a checked exception."}, {"q": "<code>Integer.parseInt(\"12a\")<\/code> throws…", "o": ["ArithmeticException", "NumberFormatException", "IOException", "ClassCastException"], "a": 1, "w": "The text is not a valid integer."}]</script></div>
 </div></section>
@@ -249,6 +255,9 @@ Insufficient funds: short by 150.0</pre></div><ul><li>Extend <code>Exception</co
 <script src="../js/demos-basics.js"></script>
 <script src="../js/demos-oop.js"></script>
 <script src="../js/demos-adv.js"></script>
+<script src="../js/games-oop.js"></script>
+<script src="../js/arcade-data.js"></script>
+<script src="../js/arcade-oop.js"></script>
 <script src="../js/quiz.js"></script>
 <script src="../js/page.js"></script>
 <script>window.OOP_TOPIC = {"id": 10, "prev": "09-packages-and-interfaces.html", "next": "11-multithreading.html"};</script>
@@ -256,6 +265,7 @@ Insufficient funds: short by 150.0</pre></div><ul><li>Extend <code>Exception</co
 <script src="../js/slides.js"></script>
 <script src="../js/annotate.js"></script>
 <script src="../js/lang.js"></script>
+<script src="../js/games-bn.js"></script>
 <script src="../js/analytics.js"
         data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
         data-project="CSE-201 OOP"></script>

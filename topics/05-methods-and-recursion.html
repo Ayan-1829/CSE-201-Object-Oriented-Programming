@@ -30,7 +30,7 @@
 <meta name="twitter:description" content="Methods and constructors that share a name, how Java passes arguments (always by value — even references), returning objects, and solving problems with recursion. Interactive slides, code tracers, demos and a quiz for Topic 5 of Object Oriented Programming (Java).">
 <meta name="twitter:image" content="https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/05-methods-and-recursion.png?v=2">
 <meta name="twitter:image:alt" content="Overloading, Objects as Parameters &amp; Recursion – Topic 5 | Object Oriented Programming Notes">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Overloading, Objects as Parameters & Recursion", "description": "Methods and constructors that share a name, how Java passes arguments (always by value — even references), returning objects, and solving problems with recursion.", "position": 5, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 23, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/05-methods-and-recursion.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/05-methods-and-recursion.png", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Overloading, Objects as Parameters & Recursion", "description": "Methods and constructors that share a name, how Java passes arguments (always by value — even references), returning objects, and solving problems with recursion.", "position": 5, "educationalLevel": "Undergraduate", "learningResourceType": "Lecture slides", "about": "Object Oriented Programming", "inLanguage": "en", "numberOfItems": 25, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming", "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/", "courseCode": "CSE 201"}, "url": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/05-methods-and-recursion.html", "image": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/img/og/05-methods-and-recursion.png", "isAccessibleForFree": true}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Object Oriented Programming", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/index.html"}, {"@type": "ListItem", "position": 2, "name": "Topic 5: Overloading, Objects as Parameters & Recursion", "item": "https://ayan-1829.github.io/CSE-201-Object-Oriented-Programming/topics/05-methods-and-recursion.html"}]}</script>
 <title>Overloading, Objects as Parameters &amp; Recursion – Topic 5 | Object Oriented Programming Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -210,6 +210,12 @@ Time(int h, int m) { this.h = h; this.m = m; }</pre></div></details></div><div c
     return new Point((x + p.x) / 2, (y + p.y) / 2);
 }</pre></div></details></div>
 </div></section>
+<section class="slide " data-title="Play: Tower of Hanoi" aria-label="Play: Tower of Hanoi" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Tower of Hanoi</h2><div data-demo="hanoi"></div>
+</div></section>
+<section class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Game</p><h2>Play: Code Arcade</h2><div data-demo="code-arcade"></div>
+</div></section>
 <section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="5"></div><script type="application/json" class="quiz-json">[{"q": "Which pair is NOT a valid overload?", "o": ["f(int) and f(long)", "f(int, String) and f(String, int)", "int f() and double f()", "f() and f(int...)"], "a": 2, "w": "Methods cannot differ only by return type."}, {"q": "Java passes object arguments by…", "o": ["reference", "value — the value is a reference", "name", "copying the whole object"], "a": 1, "w": "The reference is copied; the object is shared."}, {"q": "Where must <code>this(...)<\/code> appear in a constructor?", "o": ["Anywhere", "Last statement", "First statement", "Only in the no-arg constructor"], "a": 2, "w": "A call to another constructor must be the first statement."}, {"q": "What happens if a recursive method has no base case?", "o": ["It returns 0", "Compile error", "StackOverflowError at run time", "It loops forever using no memory"], "a": 2, "w": "Every call adds a stack frame until the stack runs out."}, {"q": "<code>void m(Point q) { q = new Point(); q.x = 9; }<\/code> — after <code>m(p)<\/code>, the caller’s <code>p.x<\/code> is…", "o": ["9", "unchanged", "0", "null"], "a": 1, "w": "q was redirected to a new object; the caller’s object was never touched."}]</script></div>
 </div></section>
@@ -233,6 +239,9 @@ Time(int h, int m) { this.h = h; this.m = m; }</pre></div></details></div><div c
 <script src="../js/demos-basics.js"></script>
 <script src="../js/demos-oop.js"></script>
 <script src="../js/demos-adv.js"></script>
+<script src="../js/games-oop.js"></script>
+<script src="../js/arcade-data.js"></script>
+<script src="../js/arcade-oop.js"></script>
 <script src="../js/quiz.js"></script>
 <script src="../js/page.js"></script>
 <script>window.OOP_TOPIC = {"id": 5, "prev": "04-classes-and-objects.html", "next": "06-access-static-final.html"};</script>
@@ -240,6 +249,7 @@ Time(int h, int m) { this.h = h; this.m = m; }</pre></div></details></div><div c
 <script src="../js/slides.js"></script>
 <script src="../js/annotate.js"></script>
 <script src="../js/lang.js"></script>
+<script src="../js/games-bn.js"></script>
 <script src="../js/analytics.js"
         data-endpoint="https://analytics-proxy.ayansarkar1829.workers.dev"
         data-project="CSE-201 OOP"></script>
