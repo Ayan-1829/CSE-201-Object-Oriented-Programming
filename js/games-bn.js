@@ -128,6 +128,7 @@
  "<kbd>1 / 2</kbd>Yes / No": "<kbd>1 / 2</kbd>হ্যাঁ / না",
  "<kbd>Click</kbd>Open a card": "<kbd>Click</kbd>কার্ড খুলুন",
  "<kbd>Click</kbd>Lift or drop a disc": "<kbd>Click</kbd>চাকতি তুলুন বা রাখুন",
+ "<kbd>1 2 3</kbd>Peg A B C": "<kbd>1 2 3</kbd>peg A B C",
  "<kbd>Click</kbd>Run a thread step": "<kbd>Click</kbd>thread-এর একটি ধাপ চালান",
  "<kbd>1–4</kbd>Choose": "<kbd>1–4</kbd>বেছে নিন",
  "<kbd>↑ ↓</kbd>Pick a line": "<kbd>↑ ↓</kbd>লাইন বাছুন",

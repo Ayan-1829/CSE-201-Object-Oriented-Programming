@@ -246,6 +246,7 @@ DEMOS['hanoi'] = (root) => {
     h('div', { class: 'row' }, lvl.el, gmBtn('Start again', reset), gmBtn('Show the recursive solution', solve)), stats, board, out,
     h('details', { class: 'hn-code' }, h('summary', null, 'The recursive method'), gmCode(
       'static void move(int n, char from, char via, char to) {\n    if (n == 0) return;              // base case: nothing to move\n    move(n - 1, from, to, via);      // 1. park the n−1 smaller discs\n    System.out.println(from + " → " + to);   // 2. move the biggest disc\n    move(n - 1, via, from, to);      // 3. put the smaller discs back on top\n}'))));
+  gmKeys(root.querySelector('.demo'), { 1: () => tap(0), 2: () => tap(1), 3: () => tap(2), a: () => tap(0), b: () => tap(1), c: () => tap(2) });
   reset();
   App.timer(() => { if (root.offsetParent && moves && !won() && !timer) gmPut(stats, kv('moves', moves), kv('fewest possible', 2 ** n - 1), kv('time', mmss(T.secs()))); }, 1000);
 };
@@ -494,7 +495,7 @@ const GAME_ICON = { 'java-print': '🖨️', 'star-count': '⭐', 'hidden-number
 /* the key hints shown at the bottom of the game-mode screen */
 const QUICK_KEYS = [['1–4', 'Answer'], ['Enter', 'Next'], ['Esc', 'Exit']];
 const GAME_KEYS = { 'access-check': [['1 / 2', 'Yes / No'], ['Enter', 'Next'], ['Esc', 'Exit']], compiles: [['1 / 2', 'Yes / No'], ['Enter', 'Next'], ['Esc', 'Exit']],
-  'hidden-number': [['Click', 'Open a card'], ['Esc', 'Exit']], hanoi: [['Click', 'Lift or drop a disc'], ['Esc', 'Exit']], 'lost-update': [['Click', 'Run a thread step'], ['Esc', 'Exit']] };
+  'hidden-number': [['Click', 'Open a card'], ['Esc', 'Exit']], hanoi: [['Click', 'Lift or drop a disc'], ['1 2 3', 'Peg A B C'], ['Esc', 'Exit']], 'lost-update': [['Click', 'Run a thread step'], ['Esc', 'Exit']] };
 const gmIsOn = (box) => (document.fullscreenElement || document.webkitFullscreenElement) === box;
 function addGameTools(box, id) {
   if (!box || box.querySelector('.gm-tools')) return;
