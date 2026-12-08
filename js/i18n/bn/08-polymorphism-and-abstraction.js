@@ -126,3 +126,8 @@ I18N_BN_ADD({
 "That is <code>for (Shape s : shapes) s.draw();</code>. Java looks at the real <b>object</b>, not the variable, to decide which method runs: <b>dynamic method dispatch</b>, the engine of polymorphism. Abstract classes let you say “every shape has an area” without inventing a formula for a shape in general.": "এটাই <code>for (Shape s : shapes) s.draw();</code>। কোন method চলবে, Java তা ঠিক করে variable নয়, আসল <b>object</b> দেখে: <b>dynamic method dispatch</b>, polymorphism-এর ইঞ্জিন। Abstract class দিয়ে বলা যায় “প্রতিটি shape-এর area আছে”, সাধারণ shape-এর জন্য কোনো সূত্র বানাতে হয় না।",
 "This topic covers overriding, polymorphism and abstract classes.": "এই topic-এ আছে overriding, polymorphism আর abstract class।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

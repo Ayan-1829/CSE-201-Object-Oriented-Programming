@@ -38,6 +38,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
 </head>
 <body class="deck-page">
 <div class="sr-only" id="live" aria-live="polite"></div>
@@ -52,21 +53,21 @@
 </header>
 <div class="deck-progress"><i id="progress-fill"></i></div>
 <main class="deck" id="deck">
-<section class="slide title-slide" data-title="Overriding, Polymorphism &amp; Abstract Classes" aria-label="Overriding, Polymorphism &amp; Abstract Classes" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide title-slide" data-title="Overriding, Polymorphism &amp; Abstract Classes" aria-label="Overriding, Polymorphism &amp; Abstract Classes" tabindex="-1"><div class="slide-inner">
 <span class="topic-art" data-art="8" aria-hidden="true"></span>
 <span class="badge big">8</span>
 <p class="kicker">Topic 8 of 13 · Lectures 11–12</p>
 <h1>Overriding, Polymorphism & Abstract Classes</h1>
 <p class="lead">Replacing inherited behaviour with method overriding, dynamic method dispatch, casting within a hierarchy, abstract classes, final classes and methods, and using library classes.</p>
-<div class="row"><a class="btn pri" href="#s=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
+<div class="row"><a class="btn pri" href="#n=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
 </div></section>
-<section class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">A teacher says: “Everyone, draw your shape!” The circle draws a circle, the triangle a triangle, the square a square. The teacher said one sentence.</p><p>That is <code>for (Shape s : shapes) s.draw();</code>. Java looks at the real <b>object</b>, not the variable, to decide which method runs: <b>dynamic method dispatch</b>, the engine of polymorphism. Abstract classes let you say “every shape has an area” without inventing a formula for a shape in general.</p><p>This topic covers overriding, polymorphism and abstract classes.</p></div>
 </div></section>
-<section class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Outline · Lectures 11–12</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#s=4">Method overriding</a></li><li><a href="#s=6">Dynamic method dispatch</a></li><li><a href="#s=10">Abstract classes</a></li><li><a href="#s=14">final with classes and methods</a></li><li><a href="#s=15">Using library classes</a></li></ol>
+<section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Outline · Lectures 11–12</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Method overriding</a></li><li><a href="#n=6">Dynamic method dispatch</a></li><li><a href="#n=11">Abstract classes</a></li><li><a href="#n=15">final with classes and methods</a></li><li><a href="#n=17">Using library classes</a></li></ol>
 </div></section>
-<section class="slide " data-title="Method overriding" aria-label="Method overriding" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Method overriding" aria-label="Method overriding" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 1 of 5</p><h2>Method overriding</h2><div class="cols "><div><pre class="code small-code">class Animal {
     String sound() { return &quot;...&quot;; }
 }
@@ -77,33 +78,36 @@ class Dog extends Animal {
 class Cat extends Animal {
     @Override
     public String sound() { return &quot;Meow&quot;; }  // wider access OK
-}</pre></div><div><ul><li>A subclass <b>overrides</b> a method by declaring the same name, parameters and a compatible return type.</li><li>Access may be the same or <b>wider</b>, never narrower (protected → public is OK).</li><li><code>@Override</code> asks the compiler to check that you really are overriding — a typo like <code>sound(int x)</code> becomes an error instead of a silent overload.</li><li><code>static</code>, <code>private</code> and <code>final</code> methods cannot be overridden.</li></ul></div></div>
+}</pre></div><div><ul><li>A subclass <b>overrides</b> a method by declaring the same name, parameters and a compatible return type.</li><li data-lv="2">Access may be the same or <b>wider</b>, never narrower (protected → public is OK).</li><li><code>@Override</code> asks the compiler to check that you really are overriding — a typo like <code>sound(int x)</code> becomes an error instead of a silent overload.</li><li data-lv="2"><code>static</code>, <code>private</code> and <code>final</code> methods cannot be overridden.</li></ul></div></div>
 </div></section>
-<section class="slide " data-title="Overloading vs overriding" aria-label="Overloading vs overriding" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Overloading vs overriding" aria-label="Overloading vs overriding" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 2 of 5</p><h2>Overloading vs overriding</h2><div class="scrollx"><table class="doc"><thead><tr><th></th><th>Overloading</th><th>Overriding</th></tr></thead><tbody><tr><td>Where</td><td>Same class (or subclass)</td><td>Subclass of the declaring class</td></tr><tr><td>Parameters</td><td>Must differ</td><td>Must be the same</td></tr><tr><td>Return type</td><td>Can be anything</td><td>Same or a subtype (covariant)</td></tr><tr><td>Chosen</td><td>At <b>compile time</b> from argument types</td><td>At <b>run time</b> from the object’s class</td></tr><tr><td>Purpose</td><td>Convenience: several ways to call</td><td>Specialise inherited behaviour</td></tr><tr><td>Also called</td><td>Static (compile-time) polymorphism</td><td>Dynamic (run-time) polymorphism</td></tr></tbody></table></div>
 </div></section>
-<section class="slide " data-title="Dynamic method dispatch" aria-label="Dynamic method dispatch" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Dynamic method dispatch" aria-label="Dynamic method dispatch" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 3 of 5</p><h2>Dynamic method dispatch</h2><figure class="fig" data-fig="uml-animals"><figcaption>Dog and Cat both override sound().</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Dynamic method dispatch (continued)" aria-label="Dynamic method dispatch (continued)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Dynamic method dispatch (continued)" aria-label="Dynamic method dispatch (continued)" tabindex="-1"><div class="slide-inner">
 <h2>Dynamic method dispatch</h2><pre class="code small-code">Animal a;             // reference type: Animal
 a = new Dog();
 System.out.println(a.sound());   // Woof
 a = new Cat();
 System.out.println(a.sound());   // Meow
 // a.fetch();   ✗ compile error: Animal has no fetch()</pre><ul><li>A superclass reference can refer to any subclass object (<b>upcasting</b> is automatic).</li><li><b>Compile time</b>: the reference type decides which methods you may call.</li><li><b>Run time</b>: the object’s actual class decides which version runs.</li></ul>
-</div></section>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>Overriding rules in full: the return type may be a <b>subtype</b> (covariant return: <code>Dog clone()</code> overriding <code>Animal clone()</code>); the overriding method may throw <b>fewer or narrower</b> checked exceptions, never broader; and fields are <b>not</b> polymorphic — <code>a.name</code> uses the reference type’s field even if the subclass declares a field with the same name.</p></div></div></section>
 
-<section class="slide " data-title="Dynamic dispatch explorer" aria-label="Dynamic dispatch explorer" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Dynamic dispatch explorer" aria-label="Dynamic dispatch explorer" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>Dynamic dispatch explorer</h2><div data-demo="dispatch"></div>
 </div></section>
-<section class="slide " data-title="Downcasting and instanceof" aria-label="Downcasting and instanceof" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="How dynamic dispatch works: the vtable" aria-label="How dynamic dispatch works: the vtable" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Interactive</p><h2>How dynamic dispatch works: the vtable</h2><div class="cols "><div><ul><li>Every class has a <b>method table</b> (vtable): an array of pointers to the code of each overridable method. A subclass copies its parent’s table and replaces the entries it overrides.</li><li><code>a.sound()</code> compiles to <code>invokevirtual Animal.sound</code>; at run time the JVM reads the object’s class pointer, looks up slot k of that class’s vtable and jumps there.</li><li>Interface calls (<code>invokeinterface</code>) use a separate itable search, slightly slower.</li></ul></div><div><ul><li>The JIT makes most of this free: if a call site has only ever seen <code>Dog</code> (<b>monomorphic</b>), it inlines <code>Dog.sound()</code> behind a cheap class check.</li><li>Two classes seen (<b>bimorphic</b>): two checks. Many (<b>megamorphic</b>): a real vtable call — still only a few nanoseconds.</li><li>So don’t avoid polymorphism “for speed”; design clarity wins.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Downcasting and instanceof" aria-label="Downcasting and instanceof" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>Downcasting and instanceof</h2><div data-demo="downcast"></div>
 </div></section>
-<section class="slide " data-title="Abstract classes" aria-label="Abstract classes" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Abstract classes" aria-label="Abstract classes" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 4 of 5</p><h2>Abstract classes</h2><figure class="fig" data-fig="uml-abstract"><figcaption>Shape is abstract (italic name): it declares area() but leaves the formula to subclasses.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Abstract classes (continued)" aria-label="Abstract classes (continued)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Abstract classes (continued)" aria-label="Abstract classes (continued)" tabindex="-1"><div class="slide-inner">
 <h2>Abstract classes</h2><pre class="code small-code">abstract class Shape {
     protected String name;
     Shape(String name) { this.name = name; }
@@ -116,19 +120,33 @@ class Circle extends Shape {
     private double r;
     Circle(double r) { super(&quot;Circle&quot;); this.r = r; }
     double area() { return Math.PI * r * r; }
-}</pre><ul><li>An <b>abstract method</b> has no body; an abstract class cannot be instantiated: <code>new Shape()</code> ✗.</li><li>A subclass must implement every abstract method — or be abstract itself.</li><li>Abstract classes can still have fields, constructors and concrete methods.</li></ul>
+}</pre><ul><li>An <b>abstract method</b> has no body; an abstract class cannot be instantiated: <code>new Shape()</code> ✗.</li><li>A subclass must implement every abstract method — or be abstract itself.</li><li data-lv="2">Abstract classes can still have fields, constructors and concrete methods.</li></ul>
 </div></section>
 
-<section class="slide " data-title="Trace: polymorphic area()" aria-label="Trace: polymorphic area()" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: polymorphic area()" aria-label="Trace: polymorphic area()" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: polymorphic area()</h2><p class="muted">One array, three objects, one call. Watch which <code>area()</code> frame appears for each element.</p>
 </div></section>
-<section class="slide " data-title="Trace: polymorphic area() (cont.)" aria-label="Trace: polymorphic area() (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: polymorphic area() (cont.)" aria-label="Trace: polymorphic area() (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: polymorphic area() (cont.)</h2><div data-trace="t8-shapes"></div>
 </div></section>
-<section class="slide " data-title="Polymorphic shapes" aria-label="Polymorphic shapes" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Polymorphic shapes" aria-label="Polymorphic shapes" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>Polymorphic shapes</h2><div data-demo="shapes"></div>
 </div></section>
-<section class="slide " data-title="final classes and methods" aria-label="final classes and methods" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Sealed classes and pattern matching (Java 17–21)" aria-label="Sealed classes and pattern matching (Java 17–21)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Interactive</p><h2>Sealed classes and pattern matching (Java 17–21)</h2><div class="cols "><div><pre class="code small-code">sealed interface Shape permits Circle, Rect, Tri {}
+record Circle(double r) implements Shape {}
+record Rect(double w, double h) implements Shape {}
+record Tri(double b, double h) implements Shape {}
+
+static double area(Shape s) {
+    return switch (s) {
+        case Circle c -&gt; Math.PI * c.r() * c.r();
+        case Rect r   -&gt; r.w() * r.h();
+        case Tri t    -&gt; 0.5 * t.b() * t.h();
+    };   // no default needed: the compiler knows every case
+}</pre></div><div><ul><li>A <b>sealed</b> type lists exactly which classes may extend it.</li><li>A switch over a sealed type is checked for <b>exhaustiveness</b>: add a <code>Square</code> and every switch that misses it stops compiling.</li><li>Two designs for the same problem: put <code>area()</code> in each class (polymorphism — easy to add new shapes) or switch over a sealed type (easy to add new operations). This trade-off is called the <b>expression problem</b>.</li></ul></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="final classes and methods" aria-label="final classes and methods" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 5 of 5</p><h2>final classes and methods</h2><div class="cols "><div><pre class="code small-code">class Account {
     final void audit() { /* must not change */ }
 }
@@ -137,9 +155,12 @@ class Savings extends Account {
 }
 
 final class Money { }
-class Taka extends Money { }   // ✗ cannot inherit from final</pre></div><div><ul><li>A <b>final method</b> keeps its behaviour in every subclass — useful for security checks and template steps.</li><li>A <b>final class</b> cannot be extended: <code>String</code>, <code>Integer</code>, <code>Math</code>.</li><li><code>abstract final</code> is a contradiction and does not compile.</li><li>final calls can be bound early, which also lets the JIT inline them.</li></ul></div></div>
+class Taka extends Money { }   // ✗ cannot inherit from final</pre></div><div><ul><li>A <b>final method</b> keeps its behaviour in every subclass — useful for security checks and template steps.</li><li>A <b>final class</b> cannot be extended: <code>String</code>, <code>Integer</code>, <code>Math</code>.</li><li data-lv="2"><code>abstract final</code> is a contradiction and does not compile.</li><li data-lv="2">final calls can be bound early, which also lets the JIT inline them.</li></ul></div></div>
 </div></section>
-<section class="slide " data-title="Using library classes" aria-label="Using library classes" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Liskov substitution principle" aria-label="Liskov substitution principle" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 5</p><h2>Liskov substitution principle</h2><ul><li><b>LSP</b> (Barbara Liskov, 1987): wherever a superclass object is expected, any subclass object must work correctly — not just compile.</li><li>A subclass may not <b>strengthen preconditions</b> (demand more of the caller) or <b>weaken postconditions</b> (promise less), and must keep the superclass’s invariants.</li><li>Classic violation: <code>Square extends Rectangle</code>. <code>setWidth(5)</code> on a Square must also change the height, so code that sets width 5 and height 4 and expects area 20 breaks.</li><li>Java’s own example: <code>Collections.unmodifiableList</code> returns a List whose <code>add</code> throws <code>UnsupportedOperationException</code> — an accepted but real LSP compromise.</li><li>Test: if you find yourself writing <code>if (x instanceof Sub)</code> in code that should work for every subclass, the hierarchy is probably wrong.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Using library classes" aria-label="Using library classes" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Code example</p><h2>Using library classes</h2>import java.util.*;
 
 ArrayList&lt;String&gt; names = new ArrayList&lt;&gt;();
@@ -158,14 +179,17 @@ System.out.println(o instanceof List);<div class="console"><div class="console-h
 165 1010
 8 7.0 3
 true</pre></div><ul><li>The Java library (API) is thousands of ready-made classes. Read their documentation for constructors, methods and exceptions.</li><li>Wrapper classes (<code>Integer</code>, <code>Double</code>, …) let primitives be used as objects in collections.</li></ul>
+</div></section><section class="slide lv-x" data-lv="3" data-title="Using library classes — in depth" aria-label="Using library classes — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Code example</p><h2>Using library classes — in depth</h2><p>The <b>Template Method</b> pattern is abstract classes at work: the superclass fixes the steps of an algorithm in a <code>final</code> method and leaves some steps abstract. <code>java.io.InputStream</code> is an example — subclasses implement only <code>read()</code>, and the inherited <code>read(byte[], int, int)</code>, <code>skip</code> and <code>transferTo</code> are built on it.</p>
 </div></section>
-<section class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
+
+<section data-lv="1" class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 1 of 3</p><h2>Worked example 1</h2><div class="ex"><div class="qq">What is printed?<br><code>class A { void f() { System.out.print("A"); } }</code><br><code>class B extends A { void f() { System.out.print("B"); } }</code><br><code>A x = new B(); x.f(); ((A) x).f();</code></div><details class="reveal"><summary>Show the solution</summary><div class="ans"><b>BB</b>. Casting the reference does not change the object; dispatch still picks B.f().</div></details></div>
 </div></section>
-<section class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 2 of 3</p><h2>Worked example 2</h2><div class="ex"><div class="qq">Given <code>Animal a = new Dog();</code>, what happens with (1) <code>Dog d = a;</code> (2) <code>Dog d = (Dog) a;</code> (3) <code>Cat c = (Cat) a;</code>?</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><ol><li>Does not compile: an Animal is not necessarily a Dog.</li><li>Compiles and works.</li><li>Compiles, but throws <code>ClassCastException</code> at run time because the object is a Dog.</li></ol></div></details></div>
 </div></section>
-<section class="slide " data-title="Worked example 3" aria-label="Worked example 3" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Worked example 3" aria-label="Worked example 3" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 3 of 3</p><h2>Worked example 3</h2><div class="ex"><div class="qq">Design an abstract <code>Employee</code> with abstract <code>earnings()</code> and two concrete subclasses.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><pre class="code nonum">abstract class Employee {
     protected String name;
     Employee(String name) { this.name = name; }
@@ -182,24 +206,24 @@ class Hourly extends Employee {
     double earnings() { return rate * hours; }
 }</pre></div></details></div>
 </div></section>
-<section class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (1 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">1. State three rules a method must follow to override another.</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Same name and parameter list; return type the same or a subtype; access not more restrictive; cannot throw broader checked exceptions; the original must not be final, static or private.</div></details></div><div class="ex"><div class="qq">2. Can an abstract class have a constructor? Why?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Yes. It runs when a subclass object is created (via super(...)) to initialise the abstract class’s fields.</div></details></div><div class="ex"><div class="qq">3. What is printed? <code>Shape s = new Circle(1); System.out.println(s instanceof Shape);</code></div><details class="reveal"><summary>Show the answer</summary><div class="ans">true — a Circle is a Shape.</div></details></div>
 </div></section>
-<section class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">4. Why is <code>String</code> declared final?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">So no subclass can change its behaviour (for example make it mutable), which keeps strings safe to share, cache and use as keys.</div></details></div><div class="ex"><div class="qq">5. Write a loop that calls <code>speak()</code> only on the Dogs in an <code>Animal[]</code>.</div><details class="reveal"><summary>Show the answer</summary><div class="ans"><pre class="code nonum">for (Animal a : zoo)
     if (a instanceof Dog d)   // Java 16 pattern
         d.speak();</pre></div></details></div><div class="ex"><div class="qq">6. Is overloading resolved at compile time or run time? Overriding?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Overloading at compile time (static binding); overriding at run time (dynamic binding).</div></details></div>
 </div></section>
-<section class="slide " data-title="Play: Who Speaks?" aria-label="Play: Who Speaks?" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Play: Who Speaks?" aria-label="Play: Who Speaks?" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game</p><h2>Play: Who Speaks?</h2><div data-demo="who-speaks"></div>
 </div></section>
-<section class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game</p><h2>Play: Code Arcade</h2><div data-demo="code-arcade"></div>
 </div></section>
-<section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="8"></div><script type="application/json" class="quiz-json">[{"q": "<code>Animal a = new Dog(); a.sound();<\/code> runs…", "o": ["Animal.sound()", "Dog.sound()", "both", "neither — compile error"], "a": 1, "w": "Dynamic dispatch uses the object’s class, Dog."}, {"q": "Which cannot be overridden?", "o": ["a public method", "a protected method", "a final method", "a method returning Object"], "a": 2, "w": "final methods cannot be overridden."}, {"q": "Which statement about abstract classes is FALSE?", "o": ["They can have constructors", "They can be instantiated with new", "They can have concrete methods", "They may have no abstract methods"], "a": 1, "w": "You cannot create an object of an abstract class directly."}, {"q": "<code>Object o = \"hi\"; o.length();<\/code> — why does it fail?", "o": ["Strings have no length()", "The reference type Object has no length() — compile error", "ClassCastException", "It works"], "a": 1, "w": "The compiler checks methods against the reference type."}, {"q": "What does @Override do?", "o": ["Makes a method final", "Asks the compiler to verify the method overrides one from a supertype", "Makes the method faster", "Is required for every override"], "a": 1, "w": "It is optional but catches mistakes like wrong parameter lists."}]</script></div>
 </div></section>
-<section class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Summary</p><h2>Summary</h2><ul class="sumlist"><li>Overriding redefines an inherited method with the same signature; @Override lets the compiler check it.</li><li>The reference type limits which methods you may call; the object’s class decides which version runs.</li><li>Downcasting needs an explicit cast and is checked at run time; use instanceof to test first.</li><li>Abstract classes cannot be instantiated and may declare abstract methods that subclasses must implement.</li><li>final methods cannot be overridden; final classes cannot be extended.</li></ul><div class="nextcard"><a class="btn pri" href="09-packages-and-interfaces.html">Next: Packages & Interfaces</a><a class="btn" href="../practice.html#t8">More practice</a><a class="btn" href="../reference.html">Quick reference</a><a class="btn" href="../index.html">All topics</a></div>
 </div></section>
 </main>
@@ -210,6 +234,7 @@ class Hourly extends Employee {
 </footer>
 <aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this topic</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
 <noscript><p style="padding:20px">This lesson needs JavaScript for the slides and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
 <script src="../js/core.js"></script>
 <script src="../js/art.js"></script>
 <script src="../js/java.js"></script>

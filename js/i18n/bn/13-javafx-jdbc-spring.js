@@ -128,3 +128,8 @@ I18N_BN_ADD({
 "A JavaFX window is a tree of objects. A button click is an event object delivered to a method. A database row becomes a Java object. Classes, inheritance, interfaces and lambdas are everywhere — you are just meeting them in new clothes.": "একটি JavaFX window হলো object-এর একটি tree। button click হলো একটি event object, যা একটি method-এ পৌঁছে দেওয়া হয়। database-এর একটি row হয়ে যায় একটি Java object। class, inheritance, interface আর lambda সর্বত্র — আপনি শুধু তাদের নতুন পোশাকে দেখছেন।",
 "This last topic tours JavaFX for interfaces, JDBC for databases and Spring for back-end services.": "এই শেষ topic ঘুরিয়ে দেখায় interface-এর জন্য JavaFX, database-এর জন্য JDBC আর back-end service-এর জন্য Spring।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

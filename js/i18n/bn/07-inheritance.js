@@ -114,3 +114,8 @@ I18N_BN_ADD({
 "Inheritance puts the shared fields in one <b>superclass</b>, <code>Person</code>, and lets each <b>subclass</b> add only what is different. Fix <code>Person</code> once and all three are fixed.": "Inheritance শেয়ার করা field-গুলো রাখে একটি <b>superclass</b>-এ, <code>Person</code>, আর প্রতিটি <b>subclass</b> শুধু আলাদা অংশটুকু যোগ করে। <code>Person</code> একবার ঠিক করলেই তিনটিই ঠিক।",
 "You will also see which constructors run, and in what order, when an object is created.": "একটি object তৈরির সময় কোন constructor কোন ক্রমে চলে, তাও দেখবেন।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

@@ -38,6 +38,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
 </head>
 <body class="deck-page">
 <div class="sr-only" id="live" aria-live="polite"></div>
@@ -52,24 +53,24 @@
 </header>
 <div class="deck-progress"><i id="progress-fill"></i></div>
 <main class="deck" id="deck">
-<section class="slide title-slide" data-title="GUI, Graphics, Databases &amp; Spring" aria-label="GUI, Graphics, Databases &amp; Spring" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide title-slide" data-title="GUI, Graphics, Databases &amp; Spring" aria-label="GUI, Graphics, Databases &amp; Spring" tabindex="-1"><div class="slide-inner">
 <span class="topic-art" data-art="13" aria-hidden="true"></span>
 <span class="badge big">13</span>
 <p class="kicker">Topic 13 of 13 · Lecture 24</p>
 <h1>GUI, Graphics, Databases & Spring</h1>
 <p class="lead">Building desktop interfaces with JavaFX components and layouts, handling events, drawing and animating graphics, connecting to a database with JDBC, and a first look at the Spring framework.</p>
-<div class="row"><a class="btn pri" href="#s=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
+<div class="row"><a class="btn pri" href="#n=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
 </div></section>
-<section class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">A student finishes a Java course and asks: “Great — now how do I build a real app with buttons that saves my data?” Good news: you already know most of it.</p><p>A JavaFX window is a tree of objects. A button click is an event object delivered to a method. A database row becomes a Java object. Classes, inheritance, interfaces and lambdas are everywhere — you are just meeting them in new clothes.</p><p>This last topic tours JavaFX for interfaces, JDBC for databases and Spring for back-end services.</p></div>
 </div></section>
-<section class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Outline · Lecture 24</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#s=4">JavaFX application structure</a></li><li><a href="#s=6">Components and layouts</a></li><li><a href="#s=8">Event handling</a></li><li><a href="#s=9">Simple interface design</a></li><li><a href="#s=11">Graphical drawing</a></li><li><a href="#s=12">Animation</a></li><li><a href="#s=13">Database connection with JDBC</a></li><li><a href="#s=17">Introduction to Spring</a></li></ol>
+<section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Outline · Lecture 24</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">JavaFX application structure</a></li><li><a href="#n=6">Components and layouts</a></li><li><a href="#n=8">Event handling</a></li><li><a href="#n=9">Simple interface design</a></li><li><a href="#n=12">Graphical drawing</a></li><li><a href="#n=13">Animation</a></li><li><a href="#n=14">Database connection with JDBC</a></li><li><a href="#n=18">Introduction to Spring</a></li></ol>
 </div></section>
-<section class="slide " data-title="A JavaFX application" aria-label="A JavaFX application" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="A JavaFX application" aria-label="A JavaFX application" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 1 of 5</p><h2>A JavaFX application</h2><figure class="fig" data-fig="fx-tree"><figcaption>Stage (window) → Scene → scene graph of nodes: layout panes containing controls.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="A JavaFX application (continued)" aria-label="A JavaFX application (continued)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="A JavaFX application (continued)" aria-label="A JavaFX application (continued)" tabindex="-1"><div class="slide-inner">
 <h2>A JavaFX application</h2><div class="cols "><div><pre class="code small-code">public class HelloFX extends Application {
     @Override
     public void start(Stage stage) {
@@ -83,22 +84,22 @@
         stage.show();
     }
     public static void main(String[] args) { launch(args); }
-}</pre></div><div><ul><li>Extend <code>Application</code> and override <code>start(Stage)</code>; <code>launch()</code> calls it for you.</li><li>Everything you see is a <b>Node</b> object in a tree.</li></ul></div></div>
+}</pre></div><div><ul><li>Extend <code>Application</code> and override <code>start(Stage)</code>; <code>launch()</code> calls it for you.</li><li data-lv="2">Everything you see is a <b>Node</b> object in a tree.</li></ul></div></div>
 </div></section>
 
-<section class="slide " data-title="Components (controls)" aria-label="Components (controls)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Components (controls)" aria-label="Components (controls)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 2 of 5</p><h2>Components (controls)</h2><div class="scrollx"><table class="doc"><thead><tr><th>Control</th><th>Use</th><th>Useful methods</th></tr></thead><tbody><tr><td class="m">Label</td><td>Show text</td><td class="m">setText, setFont</td></tr><tr><td class="m">Button</td><td>Trigger an action</td><td class="m">setOnAction</td></tr><tr><td class="m">TextField / PasswordField</td><td>Type one line</td><td class="m">getText, setPromptText</td></tr><tr><td class="m">TextArea</td><td>Several lines</td><td class="m">getText, appendText</td></tr><tr><td class="m">CheckBox</td><td>Yes/no option</td><td class="m">isSelected</td></tr><tr><td class="m">RadioButton + ToggleGroup</td><td>One choice of many</td><td class="m">getSelectedToggle</td></tr><tr><td class="m">ComboBox / ChoiceBox</td><td>Drop-down list</td><td class="m">getItems().addAll, getValue</td></tr><tr><td class="m">ListView / TableView</td><td>Lists and tables of objects</td><td class="m">getItems, getSelectionModel</td></tr><tr><td class="m">ImageView</td><td>Show a picture</td><td class="m">new ImageView(new Image(url))</td></tr></tbody></table></div>
 </div></section>
-<section class="slide " data-title="JavaFX layout playground" aria-label="JavaFX layout playground" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="JavaFX layout playground" aria-label="JavaFX layout playground" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>JavaFX layout playground</h2><div data-demo="layouts"></div>
 </div></section>
-<section class="slide " data-title="Event handling" aria-label="Event handling" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Event handling" aria-label="Event handling" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 3 of 5</p><h2>Event handling</h2><figure class="fig" data-fig="event-flow"><figcaption>The user acts; the control creates an event object and calls every registered handler.</figcaption></figure><pre class="code small-code">// 1. lambda (most common)
 btn.setOnAction(e -&gt; System.out.println(&quot;clicked&quot;));</pre>
 
 <div class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/mouse.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Mouse</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/keyboard.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Keyboard</span></a></div>
 </div></section>
-<section class="slide " data-title="Event handling (cont.)" aria-label="Event handling (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Event handling (cont.)" aria-label="Event handling (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 3 of 5</p><h2>Event handling (cont.)</h2><pre data-start="4" class="code small-code">// 2. anonymous class implementing EventHandler&lt;ActionEvent&gt;
 btn.setOnAction(new EventHandler&lt;ActionEvent&gt;() {
     @Override
@@ -108,8 +109,19 @@ btn.setOnAction(new EventHandler&lt;ActionEvent&gt;() {
 // other events
 field.setOnKeyPressed(e -&gt; System.out.println(e.getCode()));
 canvas.setOnMouseClicked(e -&gt; System.out.println(e.getX() + &quot;,&quot; + e.getY()));</pre>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>JavaFX has one <b>application thread</b>. Every change to the scene graph must happen on it, and a long task there (a database query, a download) freezes the window. Run slow work in a <code>javafx.concurrent.Task</code> on a background thread and update the UI with <code>Platform.runLater(…)</code> or by binding to the task’s <code>messageProperty</code> and <code>progressProperty</code>.</p></div></div></section>
+<section class="slide lv-x" data-lv="3" data-title="Properties, bindings and MVC in JavaFX" aria-label="Properties, bindings and MVC in JavaFX" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 3 of 5</p><h2>Properties, bindings and MVC in JavaFX</h2><div class="cols "><div><pre class="code small-code">Slider slider = new Slider(0, 100, 50);
+Label value = new Label();
+// the label follows the slider automatically
+value.textProperty().bind(
+    slider.valueProperty().asString("%.0f"));
+
+ObservableList&lt;Student&gt; data =
+    FXCollections.observableArrayList();
+tableView.setItems(data);   // add to data -&gt; table updates</pre></div><div><ul><li>JavaFX <b>properties</b> are observable values; a <b>binding</b> keeps one property equal to an expression of others — no listener code needed.</li><li><b>Observable lists</b> notify the controls that show them, so the model and the view stay in sync.</li><li>Larger apps separate <b>FXML</b> (the layout, made in Scene Builder), a <b>controller</b> class (event handlers, annotated <code>@FXML</code>) and the <b>model</b> classes — the Model–View–Controller pattern.</li></ul></div></div>
 </div></section>
-<section class="slide " data-title="Designing a simple interface" aria-label="Designing a simple interface" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Designing a simple interface" aria-label="Designing a simple interface" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Code example</p><h2>Designing a simple interface</h2>GridPane g = new GridPane();
 g.setHgap(10); g.setVgap(8); g.setPadding(new Insets(16));
 
@@ -136,13 +148,13 @@ stage.setScene(new Scene(g));<div class="console"><div class="console-h">The win
 │         A                     │
 └───────────────────────────────┘</pre></div><p>Layout pane + controls + one event handler with exception handling: every OOP idea in one small form.</p>
 </div></section>
-<section class="slide " data-title="Trace: an event handler runs later" aria-label="Trace: an event handler runs later" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: an event handler runs later" aria-label="Trace: an event handler runs later" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: an event handler runs later</h2><p class="muted">Registering a handler runs nothing. Choose what the user types, then watch the click call the lambda.</p>
 </div></section>
-<section class="slide " data-title="Trace: an event handler runs later (cont.)" aria-label="Trace: an event handler runs later (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: an event handler runs later (cont.)" aria-label="Trace: an event handler runs later (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: an event handler runs later (cont.)</h2><div data-trace="t13-grade"></div>
 </div></section>
-<section class="slide " data-title="Drawing graphics on a Canvas" aria-label="Drawing graphics on a Canvas" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Drawing graphics on a Canvas" aria-label="Drawing graphics on a Canvas" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive · code example</p><h2>Drawing graphics on a Canvas</h2><div class="cols wl"><div><pre class="code small-code">Canvas canvas = new Canvas(400, 250);
 GraphicsContext gc = canvas.getGraphicsContext2D();
 gc.setFill(Color.LIGHTBLUE);   gc.fillRect(0, 0, 400, 250);
@@ -158,27 +170,27 @@ gc.setFill(Color.BLACK);       gc.fillText(&quot;My house&quot;, 110, 215);</pre
 
 <div class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/gpu.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">GPU</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/monitor.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Monitor</span></a></div>
 </div></section>
-<section class="slide " data-title="Animation with AnimationTimer" aria-label="Animation with AnimationTimer" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Animation with AnimationTimer" aria-label="Animation with AnimationTimer" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>Animation with AnimationTimer</h2><div data-demo="anim"></div>
 
 <div class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/disp-scanout.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">GPU scan-out engine</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/monitor.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Monitor</span></a></div>
 </div></section>
-<section class="slide " data-title="Connecting to a database with JDBC" aria-label="Connecting to a database with JDBC" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Connecting to a database with JDBC" aria-label="Connecting to a database with JDBC" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 4 of 5</p><h2>Connecting to a database with JDBC</h2><figure class="fig" data-fig="jdbc-flow"><figcaption>The standard JDBC steps.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Connecting to a database with JDBC (cont.)" aria-label="Connecting to a database with JDBC (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Connecting to a database with JDBC (cont.)" aria-label="Connecting to a database with JDBC (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 4 of 5</p><h2>Connecting to a database with JDBC (cont.)</h2><ol><li>Add the driver (e.g. MySQL Connector/J) to the project.</li><li><code>DriverManager.getConnection(url, user, password)</code> opens a <code>Connection</code>.</li><li>Create a <code>PreparedStatement</code> with <code>?</code> placeholders and fill them with <code>setString</code>, <code>setInt</code>, …</li><li><code>executeQuery()</code> returns a <code>ResultSet</code> (SELECT); <code>executeUpdate()</code> returns a row count (INSERT/UPDATE/DELETE).</li><li>Close everything — try-with-resources does it for you.</li></ol>
-</div></section>
-<section class="slide " data-title="Trace: a ResultSet cursor, row by row" aria-label="Trace: a ResultSet cursor, row by row" tabindex="-1"><div class="slide-inner">
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>Opening a database connection takes tens of milliseconds (network, authentication). Real applications use a <b>connection pool</b> (HikariCP is Spring Boot’s default) that keeps a few connections open and lends them out; <code>close()</code> on a pooled connection returns it to the pool. Group related statements in a <b>transaction</b>: <code>con.setAutoCommit(false); … con.commit();</code> or <code>rollback()</code> on error.</p></div></div></section>
+<section data-lv="2" class="slide " data-title="Trace: a ResultSet cursor, row by row" aria-label="Trace: a ResultSet cursor, row by row" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: a ResultSet cursor, row by row</h2><p class="muted">Follow the objects JDBC creates and the cursor moving through the result, then everything closing in reverse order.</p>
 </div></section>
-<section class="slide " data-title="Trace: a ResultSet cursor, row by row (cont.)" aria-label="Trace: a ResultSet cursor, row by row (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: a ResultSet cursor, row by row (cont.)" aria-label="Trace: a ResultSet cursor, row by row (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: a ResultSet cursor, row by row (cont.)</h2><div data-trace="t13-jdbc"></div>
 </div></section>
-<section class="slide " data-title="JDBC query walk-through" aria-label="JDBC query walk-through" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="JDBC query walk-through" aria-label="JDBC query walk-through" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>JDBC query walk-through</h2><div data-demo="jdbc"></div>
 </div></section>
-<section class="slide " data-title="Inserting rows safely" aria-label="Inserting rows safely" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Inserting rows safely" aria-label="Inserting rows safely" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Code example</p><h2>Inserting rows safely</h2><div class="codeout"><pre class="code">String url = &quot;jdbc:mysql://localhost:3306/gub&quot;;
 String sql = &quot;INSERT INTO students(name, dept, cgpa) VALUES (?, ?, ?)&quot;;
 try (Connection con = DriverManager.getConnection(url, &quot;root&quot;, &quot;secret&quot;);
@@ -192,10 +204,13 @@ try (Connection con = DriverManager.getConnection(url, &quot;root&quot;, &quot;s
     System.out.println(&quot;DB error: &quot; + e.getMessage());
 }</pre><div><div class="console"><div class="console-h">Output</div><pre class="console-body">1 row inserted</pre></div></div></div>
 </div></section>
-<section class="slide " data-title="Inserting rows safely (cont.)" aria-label="Inserting rows safely (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Inserting rows safely (cont.)" aria-label="Inserting rows safely (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Code example</p><h2>Inserting rows safely (cont.)</h2><div class="callout warn"><b>Security:</b> Never build SQL by joining user input: <code>"… WHERE name = '" + input + "'"</code> lets a user type <code>' OR '1'='1</code> and read every row (<b>SQL injection</b>). PreparedStatement parameters are always treated as data.</div>
 </div></section>
-<section class="slide " data-title="Introduction to Spring" aria-label="Introduction to Spring" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Why PreparedStatement stops SQL injection" aria-label="Why PreparedStatement stops SQL injection" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Code example</p><h2>Why PreparedStatement stops SQL injection</h2><ul><li>With string concatenation, user input becomes part of the SQL <b>code</b>: input <code>x' OR '1'='1</code> changes the meaning of the WHERE clause.</li><li>A PreparedStatement sends the SQL with <code>?</code> placeholders to the database first; the database <b>parses and plans</b> it. The values are sent separately and can only ever be data.</li><li>Bonus: the plan can be reused, so running the same statement many times is faster; <code>addBatch()</code> / <code>executeBatch()</code> sends many rows in one round trip.</li><li>Placeholders work only for values — table and column names cannot be parameters. If they come from the user, check them against a fixed list.</li><li>Also: store passwords only as slow salted hashes (bcrypt, Argon2), never as plain text.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Introduction to Spring" aria-label="Introduction to Spring" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 5 of 5</p><h2>Introduction to Spring</h2><pre class="code small-code">@SpringBootApplication
 public class GradeApp {
     public static void main(String[] args) {
@@ -214,39 +229,42 @@ class GradeController {
     GradeController(GradeService service) {   // injected by Spring
         this.service = service;</pre>
 </div></section>
-<section class="slide " data-title="Introduction to Spring (cont.)" aria-label="Introduction to Spring (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Introduction to Spring (cont.)" aria-label="Introduction to Spring (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 5 of 5</p><h2>Introduction to Spring (cont.)</h2><pre data-start="18" class="code small-code">    }
     @GetMapping(&quot;/grade/{marks}&quot;)
     String grade(@PathVariable int marks) { return service.letter(marks); }
-}</pre><div class="console"><div class="console-h">Browser</div><pre class="console-body">GET http://localhost:8080/grade/85   →   A+</pre></div><ul><li><b>Spring</b> is the most widely used Java framework for back-end and web applications.</li><li><b>Inversion of Control / Dependency Injection</b>: you declare what an object needs (a constructor parameter); Spring creates the objects and wires them together.</li><li><b>Spring Boot</b> adds sensible defaults and an embedded web server, so a REST API is a few annotated classes.</li><li>Spring Data JPA maps classes to database tables, replacing most hand-written JDBC.</li></ul>
+}</pre><div class="console"><div class="console-h">Browser</div><pre class="console-body">GET http://localhost:8080/grade/85   →   A+</pre></div><ul><li><b>Spring</b> is the most widely used Java framework for back-end and web applications.</li><li><b>Inversion of Control / Dependency Injection</b>: you declare what an object needs (a constructor parameter); Spring creates the objects and wires them together.</li><li><b>Spring Boot</b> adds sensible defaults and an embedded web server, so a REST API is a few annotated classes.</li><li data-lv="2">Spring Data JPA maps classes to database tables, replacing most hand-written JDBC.</li></ul>
 </div></section>
-<section class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="How Spring works inside" aria-label="How Spring works inside" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 5</p><h2>How Spring works inside</h2><ul><li>At start-up Spring <b>scans</b> your packages for classes annotated <code>@Component</code>, <code>@Service</code>, <code>@Repository</code>, <code>@RestController</code>, and builds a <b>bean</b> definition for each.</li><li>The <b>application context</b> creates the beans in dependency order and passes each one what its constructor asks for — <b>dependency injection</b>. By default each bean is a singleton.</li><li>Many features are added with <b>proxies</b>: <code>@Transactional</code> wraps your bean in a generated subclass or interface proxy that opens a transaction before the method and commits or rolls back after.</li><li>Pitfall from that design: calling a <code>@Transactional</code> method from another method of the <i>same</i> class bypasses the proxy, so no transaction starts.</li><li>Spring Boot’s <b>auto-configuration</b> looks at the class path (a MySQL driver? a web server?) and configures beans for you; <code>application.properties</code> overrides the defaults.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 1 of 3</p><h2>Worked example 1</h2><div class="ex"><div class="qq">Which layout pane would you use for a login form with labels in one column and fields in the next?</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><b>GridPane</b> — it places nodes in rows and columns: <code>g.add(new Label("User"), 0, 0); g.add(userField, 1, 0);</code>.</div></details></div>
 </div></section>
-<section class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 2 of 3</p><h2>Worked example 2</h2><div class="ex"><div class="qq">Write a handler that shows the length of the text typed in <code>TextField tf</code> in <code>Label lb</code> whenever the user presses Enter.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><pre class="code nonum">tf.setOnAction(e -&gt; lb.setText(&quot;Length: &quot; + tf.getText().length()));</pre>For a TextField, setOnAction fires when Enter is pressed.</div></details></div>
 </div></section>
-<section class="slide " data-title="Worked example 3" aria-label="Worked example 3" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Worked example 3" aria-label="Worked example 3" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 3 of 3</p><h2>Worked example 3</h2><div class="ex"><div class="qq">Loop through a ResultSet and build a list of Student objects.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><pre class="code nonum">List&lt;Student&gt; list = new ArrayList&lt;&gt;();
 try (ResultSet rs = ps.executeQuery()) {
     while (rs.next())
         list.add(new Student(rs.getString(&quot;name&quot;), rs.getDouble(&quot;cgpa&quot;)));
 }</pre>Each row becomes one object — the bridge between tables and OOP.</div></details></div>
 </div></section>
-<section class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (1 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">1. What are Stage, Scene and Node in JavaFX?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Stage is the window; Scene is the content shown in it; Nodes are the objects (panes, controls, shapes) in the scene graph tree.</div></details></div><div class="ex"><div class="qq">2. Write code that draws a red circle of radius 40 centred at (100, 100) on a GraphicsContext gc.</div><details class="reveal"><summary>Show the answer</summary><div class="ans"><pre class="code nonum">gc.setFill(Color.RED);
 gc.fillOval(60, 60, 80, 80);   // top-left corner, width, height</pre></div></details></div><div class="ex"><div class="qq">3. Why must slow work (like a database query) not run inside an event handler on the JavaFX Application Thread?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">The UI thread would be blocked, so the window freezes. Run the work in a background thread (e.g. a Task) and update the UI with Platform.runLater.</div></details></div>
 </div></section>
-<section class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">4. What is the difference between executeQuery and executeUpdate?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">executeQuery runs a SELECT and returns a ResultSet; executeUpdate runs INSERT/UPDATE/DELETE and returns the number of affected rows.</div></details></div><div class="ex"><div class="qq">5. Explain dependency injection in one sentence.</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Instead of an object creating the objects it needs, they are passed to it (usually through the constructor) by a container such as Spring.</div></details></div><div class="ex"><div class="qq">6. How does an AnimationTimer create smooth motion?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Its handle(now) method is called about 60 times per second; each call updates positions slightly and redraws the frame.</div></details></div>
 </div></section>
-<section class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game</p><h2>Play: Code Arcade</h2><div data-demo="code-arcade"></div>
 </div></section>
-<section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="13"></div><script type="application/json" class="quiz-json">[{"q": "Which method must a JavaFX Application override?", "o": ["main", "run", "start(Stage)", "init(Scene)"], "a": 2, "w": "launch() creates the Stage and calls start(Stage)."}, {"q": "Which pane arranges children in a single horizontal row?", "o": ["VBox", "HBox", "GridPane", "StackPane"], "a": 1, "w": "HBox = horizontal box."}, {"q": "What does <code>rs.next()<\/code> return when there are no more rows?", "o": ["null", "false", "−1", "It throws an exception"], "a": 1, "w": "next() moves the cursor and returns false after the last row."}, {"q": "Why use PreparedStatement parameters?", "o": ["They are shorter", "They prevent SQL injection and handle quoting", "They avoid needing a connection", "They make queries asynchronous"], "a": 1, "w": "Parameters are sent as data, never as SQL code."}, {"q": "In Spring, who creates the GradeService passed to GradeController’s constructor?", "o": ["The controller", "The programmer in main", "The Spring container", "The browser"], "a": 2, "w": "That is dependency injection."}]</script></div>
 </div></section>
-<section class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Summary</p><h2>Summary</h2><ul class="sumlist"><li>A JavaFX app is a Stage showing a Scene whose root is a tree of nodes: layout panes and controls.</li><li>Layouts (HBox, VBox, GridPane, BorderPane, FlowPane, StackPane) position controls; events call handlers, usually lambdas.</li><li>Canvas + GraphicsContext draw shapes and text; AnimationTimer redraws ~60 times a second for animation.</li><li>JDBC: Connection → PreparedStatement → ResultSet, closed with try-with-resources.</li><li>Spring Boot builds back-end services from annotated classes wired together by dependency injection.</li></ul><div class="nextcard"><a class="btn pri" href="../projects.html">Try a project</a><a class="btn" href="../practice.html#t13">More practice</a><a class="btn" href="../reference.html">Quick reference</a><a class="btn" href="../index.html">All topics</a></div>
 </div></section>
 </main>
@@ -257,6 +275,7 @@ gc.fillOval(60, 60, 80, 80);   // top-left corner, width, height</pre></div></de
 </footer>
 <aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this topic</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
 <noscript><p style="padding:20px">This lesson needs JavaScript for the slides and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
 <script src="../js/core.js"></script>
 <script src="../js/art.js"></script>
 <script src="../js/java.js"></script>

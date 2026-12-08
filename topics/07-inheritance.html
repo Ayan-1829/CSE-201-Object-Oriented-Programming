@@ -38,6 +38,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
 </head>
 <body class="deck-page">
 <div class="sr-only" id="live" aria-live="polite"></div>
@@ -52,24 +53,24 @@
 </header>
 <div class="deck-progress"><i id="progress-fill"></i></div>
 <main class="deck" id="deck">
-<section class="slide title-slide" data-title="Inheritance" aria-label="Inheritance" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide title-slide" data-title="Inheritance" aria-label="Inheritance" tabindex="-1"><div class="slide-inner">
 <span class="topic-art" data-art="7" aria-hidden="true"></span>
 <span class="badge big">7</span>
 <p class="kicker">Topic 7 of 13 · Lectures 9–10</p>
 <h1>Inheritance</h1>
 <p class="lead">Building new classes from existing ones with extends, drawing the hierarchy in UML, using super for constructors and members, multilevel hierarchies and the Object class.</p>
-<div class="row"><a class="btn pri" href="#s=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
+<div class="row"><a class="btn pri" href="#n=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
 </div></section>
-<section class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">The university software has Students, Teachers and Staff, each with name, age, phone and address — copied three times. Then the phone format changes. Someone fixes it in two places and forgets the third.</p><p>Inheritance puts the shared fields in one <b>superclass</b>, <code>Person</code>, and lets each <b>subclass</b> add only what is different. Fix <code>Person</code> once and all three are fixed.</p><p>You will also see which constructors run, and in what order, when an object is created.</p></div>
 </div></section>
-<section class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Outline · Lectures 9–10</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#s=4">Inheritance basics and UML</a></li><li><a href="#s=8">Using super</a></li><li><a href="#s=11">Multilevel hierarchy and constructor order</a></li><li><a href="#s=13">The Object class</a></li></ol>
+<section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Outline · Lectures 9–10</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Inheritance basics and UML</a></li><li><a href="#n=9">Using super</a></li><li><a href="#n=12">Multilevel hierarchy and constructor order</a></li><li><a href="#n=14">The Object class</a></li></ol>
 </div></section>
-<section class="slide " data-title="Inheritance: the is-a relationship" aria-label="Inheritance: the is-a relationship" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Inheritance: the is-a relationship" aria-label="Inheritance: the is-a relationship" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 1 of 6</p><h2>Inheritance: the is-a relationship</h2><figure class="fig" data-fig="uml-inherit"><figcaption>UML: the hollow triangle points from the subclass to its superclass.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Inheritance: the is-a relationship (continued)" aria-label="Inheritance: the is-a relationship (continued)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Inheritance: the is-a relationship (continued)" aria-label="Inheritance: the is-a relationship (continued)" tabindex="-1"><div class="slide-inner">
 <h2>Inheritance: the is-a relationship</h2><pre class="code small-code">class Person {
     protected String name;
     protected int age;
@@ -78,19 +79,22 @@
 class Student extends Person {
     private double cgpa;              // added
     void study() { System.out.println(name + &quot; studies&quot;); }
-}</pre><ul><li><code>class Student extends Person</code>: a Student <b>is a</b> Person.</li><li>The subclass inherits all accessible fields and methods and can add its own.</li><li>Test with “is-a”: a Car is a Vehicle ✓, a Car is an Engine ✗ (a Car <i>has</i> an Engine).</li></ul>
+}</pre><ul><li><code>class Student extends Person</code>: a Student <b>is a</b> Person.</li><li>The subclass inherits all accessible fields and methods and can add its own.</li><li data-lv="2">Test with “is-a”: a Car is a Vehicle ✓, a Car is an Engine ✗ (a Car <i>has</i> an Engine).</li></ul>
 </div></section>
 
-<section class="slide " data-title="Types of inheritance" aria-label="Types of inheritance" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Types of inheritance" aria-label="Types of inheritance" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 2 of 6</p><h2>Types of inheritance</h2><figure class="fig" data-fig="inherit-types"><figcaption>Java classes support single, multilevel and hierarchical inheritance. Multiple inheritance of classes is not allowed.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Types of inheritance (cont.)" aria-label="Types of inheritance (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Types of inheritance (cont.)" aria-label="Types of inheritance (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 2 of 6</p><h2>Types of inheritance (cont.)</h2><ul><li>A Java class extends <b>exactly one</b> superclass (by default <code>Object</code>).</li><li>Multiple inheritance of classes is banned to avoid the <b>diamond problem</b> (two inherited versions of the same method).</li><li>A class can implement many <b>interfaces</b> — that is how Java gets the benefits of multiple inheritance (topic 9).</li></ul>
 </div></section>
-<section class="slide " data-title="What a subclass can and cannot use" aria-label="What a subclass can and cannot use" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Concept 3 of 6</p><h2>What a subclass can and cannot use</h2><div class="scrollx"><table class="doc"><thead><tr><th>Member of the superclass</th><th>Inherited?</th><th>Usable in the subclass?</th></tr></thead><tbody><tr><td>public / protected fields and methods</td><td>Yes</td><td>Yes, directly</td></tr><tr><td>default (package) members</td><td>Yes</td><td>Only if the subclass is in the same package</td></tr><tr><td>private fields</td><td>They exist inside the object</td><td>No — use public/protected getters and setters</td></tr><tr><td>constructors</td><td>No</td><td>Called with <code>super(...)</code></td></tr><tr><td>static members</td><td>Shared, not copied</td><td>Yes, through the class name</td></tr></tbody></table></div><div class="callout"><b>Why it matters:</b> Private fields are still part of every Student object — Student just cannot name them. That is why Student’s constructor must call <code>super(name, age)</code> to set them.</div>
+<section class="slide lv-x" data-lv="3" data-title="Why Java has no multiple class inheritance" aria-label="Why Java has no multiple class inheritance" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 2 of 6</p><h2>Why Java has no multiple class inheritance</h2><ul><li><b>The diamond problem</b>: if B and C both extend A and override <code>m()</code>, and D extends both B and C, which <code>m()</code> does D inherit? And does D have one copy of A’s fields or two?</li><li>C++ allows it and adds <b>virtual inheritance</b> to share one A; the rules are subtle and a common source of bugs.</li><li>Java (1995) allowed only one superclass but many interfaces — interfaces then had no fields and no method bodies, so nothing could conflict.</li><li>Since Java 8, interfaces can have <code>default</code> methods, so a conflict is possible again: if two interfaces give the same default method, the class <b>must</b> override it and may pick one with <code>B.super.m()</code>.</li><li>Python solves the diamond with a fixed method resolution order (C3 linearisation); Kotlin and Scala use traits/interfaces like Java.</li></ul>
 </div></section>
-<section class="slide " data-title="The super keyword" aria-label="The super keyword" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="What a subclass can and cannot use" aria-label="What a subclass can and cannot use" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 3 of 6</p><h2>What a subclass can and cannot use</h2><div class="scrollx"><table class="doc"><thead><tr><th>Member of the superclass</th><th>Inherited?</th><th>Usable in the subclass?</th></tr></thead><tbody><tr><td>public / protected fields and methods</td><td>Yes</td><td>Yes, directly</td></tr><tr><td>default (package) members</td><td>Yes</td><td>Only if the subclass is in the same package</td></tr><tr><td>private fields</td><td>They exist inside the object</td><td>No — use public/protected getters and setters</td></tr><tr><td>constructors</td><td>No</td><td>Called with <code>super(...)</code></td></tr><tr><td>static members</td><td>Shared, not copied</td><td>Yes, through the class name</td></tr></tbody></table></div><div data-lv="2" class="callout"><b>Why it matters:</b> Private fields are still part of every Student object — Student just cannot name them. That is why Student’s constructor must call <code>super(name, age)</code> to set them.</div>
+</div></section>
+<section data-lv="1" class="slide " data-title="The super keyword" aria-label="The super keyword" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 4 of 6</p><h2>The super keyword</h2><pre class="code small-code" data-mark="10,15">class Person {
     private String name;
     Person(String name) { this.name = name; }
@@ -105,14 +109,14 @@ class Student extends Person {
     }
     @Override</pre>
 </div></section>
-<section class="slide " data-title="The super keyword (cont.)" aria-label="The super keyword (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="The super keyword (cont.)" aria-label="The super keyword (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 4 of 6</p><h2>The super keyword (cont.)</h2><pre data-start="14" class="code small-code" data-mark="10,15">    String introduce() {
         return super.introduce()     // 2. superclass version
                + &quot;, ID &quot; + id;
     }
-}</pre><ul><li><code>super(args)</code> calls the superclass constructor; it must be the <b>first statement</b>.</li><li>If you do not write it, the compiler inserts <code>super();</code> — which fails if the superclass has no no-arg constructor.</li><li><code>super.method()</code> calls the superclass version of an overridden method.</li><li><code>super.field</code> reaches a superclass field hidden by a subclass field with the same name.</li></ul>
+}</pre><ul><li><code>super(args)</code> calls the superclass constructor; it must be the <b>first statement</b>.</li><li>If you do not write it, the compiler inserts <code>super();</code> — which fails if the superclass has no no-arg constructor.</li><li><code>super.method()</code> calls the superclass version of an overridden method.</li><li data-lv="2"><code>super.field</code> reaches a superclass field hidden by a subclass field with the same name.</li></ul>
 </div></section>
-<section class="slide " data-title="super in action" aria-label="super in action" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="super in action" aria-label="super in action" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Code example</p><h2>super in action</h2>class Person {
     private String name;
     Person(String name) { this.name = name; }
@@ -134,16 +138,16 @@ Person[] people = { new Student(&quot;Mitu&quot;, 221), new Teacher(&quot;Dr. Ka
 for (Person p : people) System.out.println(p.introduce());<div class="console"><div class="console-h">Output</div><pre class="console-body">I am Mitu, ID 221
 I am Dr. Karim from CSE</pre></div>
 </div></section>
-<section class="slide " data-title="Trace: super(…) and super.introduce()" aria-label="Trace: super(…) and super.introduce()" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: super(…) and super.introduce()" aria-label="Trace: super(…) and super.introduce()" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: super(…) and super.introduce()</h2><p class="muted">Follow one object through two constructors, then see an override call the superclass version with super.</p>
 </div></section>
-<section class="slide " data-title="Trace: super(…) and super.introduce() (cont.)" aria-label="Trace: super(…) and super.introduce() (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: super(…) and super.introduce() (cont.)" aria-label="Trace: super(…) and super.introduce() (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: super(…) and super.introduce() (cont.)</h2><div data-trace="t7-super"></div>
 </div></section>
-<section class="slide " data-title="Multilevel hierarchies and constructor order" aria-label="Multilevel hierarchies and constructor order" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Multilevel hierarchies and constructor order" aria-label="Multilevel hierarchies and constructor order" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 5 of 6</p><h2>Multilevel hierarchies and constructor order</h2><figure class="fig" data-fig="uml-multilevel"><figcaption>A three-level hierarchy: ElectricCar → Car → Vehicle.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Multilevel hierarchies and constructor order (cont.)" aria-label="Multilevel hierarchies and constructor order (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Multilevel hierarchies and constructor order (cont.)" aria-label="Multilevel hierarchies and constructor order (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 5 of 6</p><h2>Multilevel hierarchies and constructor order (cont.)</h2><pre class="code small-code">class Vehicle {
     Vehicle() { System.out.println(&quot;Vehicle&quot;); }
 }
@@ -157,20 +161,47 @@ new ElectricCar();</pre><div class="console"><div class="console-h">Output</div>
 Car
 ElectricCar</pre></div><p>Constructors run from the <b>top</b> of the hierarchy down: a superclass part must be ready before the subclass part is built.</p>
 </div></section>
-<section class="slide " data-title="Trace: constructor chaining" aria-label="Trace: constructor chaining" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: constructor chaining" aria-label="Trace: constructor chaining" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: constructor chaining</h2><p class="muted">Each constructor first calls <code>super()</code>. Watch the frames stack up to A, then print on the way back down.</p>
 </div></section>
-<section class="slide " data-title="Trace: constructor chaining (cont.)" aria-label="Trace: constructor chaining (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: constructor chaining (cont.)" aria-label="Trace: constructor chaining (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: constructor chaining (cont.)</h2><div data-trace="t7-chain"></div>
 </div></section>
-<section class="slide " data-title="The Object class" aria-label="The Object class" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Don’t call overridable methods from constructors" aria-label="Don’t call overridable methods from constructors" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step through the code</p><h2>Don’t call overridable methods from constructors</h2><div class="cols "><div><pre class="code small-code">class Base {
+    Base() { init(); }          // calls the override!
+    void init() { }
+}
+class Sub extends Base {
+    private final List&lt;String&gt; items = new ArrayList&lt;&gt;();
+    @Override void init() {
+        items.add("x");          // NullPointerException
+    }
+}</pre></div><div><ul><li>Constructors run top-down: while <code>Base()</code> runs, Sub’s field initialisers have <b>not</b> run yet, so <code>items</code> is still null.</li><li>But dynamic dispatch already works, so <code>init()</code> runs Sub’s version on a half-built object.</li><li>Rule: a constructor should call only private, final or static methods.</li><li>Same trap: letting <code>this</code> escape from a constructor (registering a listener) — another thread may see the object before it is complete.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="The Object class" aria-label="The Object class" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 6 of 6</p><h2>The Object class</h2><figure class="fig" data-fig="object-tree"><figcaption>Every class inherits from java.lang.Object, directly or indirectly.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="The Object class (continued)" aria-label="The Object class (continued)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="The Object class (continued)" aria-label="The Object class (continued)" tabindex="-1"><div class="slide-inner">
 <h2>The Object class</h2><div class="scrollx"><table class="doc"><thead><tr><th>Method of Object</th><th>Default behaviour</th><th>Usually override?</th></tr></thead><tbody><tr><td><code>toString()</code></td><td><code>Student@1b6d3586</code></td><td>Yes, to print useful text</td></tr><tr><td><code>equals(Object o)</code></td><td>Same as <code>==</code> (same object?)</td><td>Yes, to compare contents</td></tr><tr><td><code>hashCode()</code></td><td>Based on identity</td><td>Yes, whenever you override equals</td></tr><tr><td><code>getClass()</code></td><td>Run-time class</td><td>No (final)</td></tr></tbody></table></div>
-</div></section>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p><code>Object</code> has 11 methods: <code>equals</code>, <code>hashCode</code>, <code>toString</code>, <code>getClass</code>, <code>clone</code>, <code>finalize</code> (deprecated), and five for thread coordination — <code>wait</code> (3 forms), <code>notify</code>, <code>notifyAll</code>. That every object can be a lock is a design decision from 1995 that newer languages did not copy.</p></div></div></section>
 
-<section class="slide " data-title="Inheritance vs composition (is-a vs has-a)" aria-label="Inheritance vs composition (is-a vs has-a)" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="equals and hashCode: the contract" aria-label="equals and hashCode: the contract" tabindex="-1"><div class="slide-inner">
+<p class="kicker">In depth</p><h2>equals and hashCode: the contract</h2><div class="cols "><div><pre class="code small-code">class Point {
+    private final int x, y;
+    Point(int x, int y) { this.x = x; this.y = y; }
+
+    @Override public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Point p)) return false;
+        return x == p.x &amp;&amp; y == p.y;
+    }
+    @Override public int hashCode() {
+        return Objects.hash(x, y);
+    }
+}</pre></div><div><ul><li><code>equals</code> must be <b>reflexive</b>, <b>symmetric</b>, <b>transitive</b> and <b>consistent</b>, and <code>x.equals(null)</code> must be false.</li><li>If two objects are equal, they <b>must</b> have the same hashCode. Override one without the other and a HashSet will store “duplicates” or fail to find an object you just added.</li><li>Equality and inheritance clash: a <code>ColorPoint</code> subclass cannot add a field to <code>equals</code> without breaking symmetry or transitivity — another reason to prefer composition.</li><li>Records generate correct equals and hashCode for you.</li></ul></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Inheritance vs composition (is-a vs has-a)" aria-label="Inheritance vs composition (is-a vs has-a)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Design</p><h2>Inheritance vs composition (is-a vs has-a)</h2><div class="cols "><div><pre class="code small-code">class Engine {
     int hp;
     Engine(int hp) { this.hp = hp; }
@@ -184,14 +215,17 @@ class Car extends Vehicle {       // is-a: inheritance
         System.out.println(&quot;driving&quot;);
     }
 }</pre></div><div><ul><li><b>Inheritance</b> (is-a) reuses the superclass’s interface and code.</li><li><b>Composition</b> (has-a) keeps an object as a field and delegates work to it.</li><li>Prefer composition when the relationship is not a true “is-a”: a Stack is not an ArrayList, but it can <i>have</i> one.</li></ul></div></div>
+</div></section><section class="slide lv-x" data-lv="3" data-title="Inheritance vs composition (is-a vs has-a) — in depth" aria-label="Inheritance vs composition (is-a vs has-a) — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Design</p><h2>Inheritance vs composition (is-a vs has-a) — in depth</h2><p>Joshua Bloch, <i>Effective Java</i>, Item 18: “Favour composition over inheritance.” His example: a <code>HashSet</code> subclass that counts added elements by overriding both <code>add</code> and <code>addAll</code> counts every element <b>twice</b>, because <code>HashSet.addAll</code> happens to call <code>add</code> internally. Inheritance breaks encapsulation — the subclass depends on how the superclass is implemented. A wrapper (decorator) that holds a Set and forwards calls has no such problem.</p>
 </div></section>
-<section class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
+
+<section data-lv="1" class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 1 of 3</p><h2>Worked example 1</h2><div class="ex"><div class="qq">What is printed?<br><code>class A { A() { System.out.print("A"); } }</code><br><code>class B extends A { B() { System.out.print("B"); } }</code><br><code>class C extends B { C() { super(); System.out.print("C"); } }</code><br><code>new C();</code></div><details class="reveal"><summary>Show the solution</summary><div class="ans"><b>ABC</b>. Every constructor calls its superclass constructor first.</div></details></div>
 </div></section>
-<section class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 2 of 3</p><h2>Worked example 2</h2><div class="ex"><div class="qq">Why does this fail? <code>class P { P(int x) {} }  class Q extends P { Q() {} }</code></div><details class="reveal"><summary>Show the solution</summary><div class="ans">Q() implicitly calls <code>super()</code>, but P has no no-arg constructor. Fix: <code>Q() { super(0); }</code>.</div></details></div>
 </div></section>
-<section class="slide " data-title="Worked example 3" aria-label="Worked example 3" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Worked example 3" aria-label="Worked example 3" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 3 of 3</p><h2>Worked example 3</h2><div class="ex"><div class="qq">Draw the UML and write the classes: Shape has <code>color</code>; Circle is a Shape with <code>radius</code>; both have constructors.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><pre class="code nonum">class Shape {
     protected String color;
     Shape(String color) { this.color = color; }
@@ -204,26 +238,26 @@ class Circle extends Shape {
     }
 }</pre>UML: Circle → (hollow triangle) → Shape.</div></details></div>
 </div></section>
-<section class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (1 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">1. Why does Java not allow <code>class C extends A, B</code>?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">To avoid the diamond problem: if A and B both define the same method, C would inherit two conflicting versions. Interfaces are used for multiple inheritance of type.</div></details></div><div class="ex"><div class="qq">2. Can a subclass access a private field of its superclass directly?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">No. The field is inherited (it is inside the object) but not accessible; use a protected or public getter/setter.</div></details></div><div class="ex"><div class="qq">3. Write <code>Manager extends Employee</code> with an extra <code>bonus</code>, overriding <code>salary()</code> using <code>super.salary()</code>.</div><details class="reveal"><summary>Show the answer</summary><div class="ans"><pre class="code nonum">class Manager extends Employee {
     private double bonus;
     Manager(String n, double base, double bonus) { super(n, base); this.bonus = bonus; }
     @Override double salary() { return super.salary() + bonus; }
 }</pre></div></details></div>
 </div></section>
-<section class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">4. What does <code>System.out.println(obj)</code> print if the class does not override toString()?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">ClassName@hexHashCode, e.g. <code>Student@7a81197d</code>.</div></details></div><div class="ex"><div class="qq">5. Name the relationship: Library – Book, Dog – Animal, Car – Wheel, Square – Rectangle.</div><details class="reveal"><summary>Show the answer</summary><div class="ans">has-a, is-a, has-a, is-a (with care: a Square “is a” Rectangle mathematically, but changing width alone breaks it — a classic design trap).</div></details></div><div class="ex"><div class="qq">6. In which order do constructors and field initialisers run for <code>new C()</code> in A → B → C?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">A’s fields and constructor, then B’s, then C’s — from the top of the hierarchy down.</div></details></div>
 </div></section>
-<section class="slide " data-title="Play: Constructor Chain" aria-label="Play: Constructor Chain" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Play: Constructor Chain" aria-label="Play: Constructor Chain" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game</p><h2>Play: Constructor Chain</h2><div data-demo="ctor-chain"></div>
 </div></section>
-<section class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game</p><h2>Play: Code Arcade</h2><div data-demo="code-arcade"></div>
 </div></section>
-<section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="7"></div><script type="application/json" class="quiz-json">[{"q": "Which keyword creates a subclass?", "o": ["implements", "extends", "inherits", "super"], "a": 1, "w": "class Sub extends Super."}, {"q": "What does <code>super(name)<\/code> do?", "o": ["Calls the superclass constructor", "Creates a new superclass object", "Calls an overridden method", "Returns the superclass"], "a": 0, "w": "super(...) invokes a superclass constructor as the first statement."}, {"q": "In A → B → C, which constructor body finishes first for <code>new C()<\/code>?", "o": ["C", "B", "A", "Unspecified"], "a": 2, "w": "A’s constructor completes first; then B’s, then C’s."}, {"q": "Every Java class ultimately extends…", "o": ["Class", "Base", "Object", "Main"], "a": 2, "w": "java.lang.Object is the root of the class hierarchy."}, {"q": "Which is a has-a relationship?", "o": ["Dog – Animal", "Car – Engine", "Student – Person", "Circle – Shape"], "a": 1, "w": "A car has an engine; it is not an engine."}]</script></div>
 </div></section>
-<section class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Summary</p><h2>Summary</h2><ul class="sumlist"><li>extends creates an is-a relationship; the subclass inherits accessible members and adds its own.</li><li>Java classes have exactly one superclass; multiple inheritance comes through interfaces.</li><li>super(...) calls the superclass constructor (first statement); super.m() calls the superclass version of m.</li><li>Constructors run from the top of the hierarchy down.</li><li>Every class inherits toString, equals and hashCode from Object.</li></ul><div class="nextcard"><a class="btn pri" href="08-polymorphism-and-abstraction.html">Next: Overriding, Polymorphism & Abstract Classes</a><a class="btn" href="../practice.html#t7">More practice</a><a class="btn" href="../reference.html">Quick reference</a><a class="btn" href="../index.html">All topics</a></div>
 </div></section>
 </main>
@@ -234,6 +268,7 @@ class Circle extends Shape {
 </footer>
 <aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this topic</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
 <noscript><p style="padding:20px">This lesson needs JavaScript for the slides and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
 <script src="../js/core.js"></script>
 <script src="../js/art.js"></script>
 <script src="../js/java.js"></script>

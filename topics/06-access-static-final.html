@@ -38,6 +38,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
 </head>
 <body class="deck-page">
 <div class="sr-only" id="live" aria-live="polite"></div>
@@ -52,30 +53,33 @@
 </header>
 <div class="deck-progress"><i id="progress-fill"></i></div>
 <main class="deck" id="deck">
-<section class="slide title-slide" data-title="Access Control, static, final &amp; Nested Classes" aria-label="Access Control, static, final &amp; Nested Classes" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide title-slide" data-title="Access Control, static, final &amp; Nested Classes" aria-label="Access Control, static, final &amp; Nested Classes" tabindex="-1"><div class="slide-inner">
 <span class="topic-art" data-art="6" aria-hidden="true"></span>
 <span class="badge big">6</span>
 <p class="kicker">Topic 6 of 13 · Lectures 8–9</p>
 <h1>Access Control, static, final & Nested Classes</h1>
 <p class="lead">Who may use a field or method (private, default, protected, public), members that belong to the class rather than an object (static), constants and fixed references (final), and classes inside classes.</p>
-<div class="row"><a class="btn pri" href="#s=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
+<div class="row"><a class="btn pri" href="#n=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
 </div></section>
-<section class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">Every student in the class thinks someone else is counting the attendance. At the end of the day, nobody knows how many came.</p><p>A <code>static</code> field fixes that: one counter that belongs to the whole class, not to any single object, so every new <code>Student</code> adds to the same number. Add access modifiers and <code>final</code>, and you decide who may see what — and what may never change.</p><p>We finish with nested classes: helper classes kept inside the class that uses them.</p></div>
 </div></section>
-<section class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Outline · Lectures 8–9</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#s=4">Access modifiers</a></li><li><a href="#s=6">static fields and methods</a></li><li><a href="#s=12">final variables and constants</a></li><li><a href="#s=13">Nested and inner classes</a></li></ol>
+<section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Outline · Lectures 8–9</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Access modifiers</a></li><li><a href="#n=7">static fields and methods</a></li><li><a href="#n=15">final variables and constants</a></li><li><a href="#n=16">Nested and inner classes</a></li></ol>
 </div></section>
-<section class="slide " data-title="Access modifiers" aria-label="Access modifiers" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Concept 1 of 4</p><h2>Access modifiers</h2><div class="scrollx"><table class="doc"><thead><tr><th>Modifier</th><th>Same class</th><th>Same package</th><th>Subclass (other package)</th><th>Everywhere</th></tr></thead><tbody><tr><td><code>private</code></td><td>✓</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><td><i>(none)</i> default / package-private</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td><code>protected</code></td><td>✓</td><td>✓</td><td>✓ (through inheritance)</td><td>✗</td></tr><tr><td><code>public</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr></tbody></table></div><ul><li>Top-level classes can only be <code>public</code> or default.</li><li>Good default: fields <code>private</code>, methods <code>public</code> only if other classes need them, helpers <code>private</code>.</li><li>Access is checked per <b>class</b>, not per object: a Student method may read another Student’s private fields.</li></ul>
+<section data-lv="1" class="slide " data-title="Access modifiers" aria-label="Access modifiers" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 1 of 4</p><h2>Access modifiers</h2><div class="scrollx"><table class="doc"><thead><tr><th>Modifier</th><th>Same class</th><th>Same package</th><th>Subclass (other package)</th><th>Everywhere</th></tr></thead><tbody><tr><td><code>private</code></td><td>✓</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><td><i>(none)</i> default / package-private</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td><code>protected</code></td><td>✓</td><td>✓</td><td>✓ (through inheritance)</td><td>✗</td></tr><tr><td><code>public</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr></tbody></table></div><ul><li>Top-level classes can only be <code>public</code> or default.</li><li>Good default: fields <code>private</code>, methods <code>public</code> only if other classes need them, helpers <code>private</code>.</li><li data-lv="2">Access is checked per <b>class</b>, not per object: a Student method may read another Student’s private fields.</li></ul>
 </div></section>
-<section class="slide " data-title="Access-modifier checker" aria-label="Access-modifier checker" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Access-modifier checker" aria-label="Access-modifier checker" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>Access-modifier checker</h2><div data-demo="access"></div>
 </div></section>
-<section class="slide " data-title="static fields and methods" aria-label="static fields and methods" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Access control beyond the class: modules" aria-label="Access control beyond the class: modules" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Interactive</p><h2>Access control beyond the class: modules</h2><ul><li>Before Java 9, <code>public</code> meant visible to the whole world, so library internals (<code>sun.misc.Unsafe</code>) were used by everyone and could never change.</li><li>The <b>module system</b> (Java 9, Project Jigsaw) adds a level above packages: a <code>module-info.java</code> says which packages it <b>exports</b> and which modules it <b>requires</b>.</li><li>A public class in a package that is not exported is invisible outside its module — strong encapsulation for whole libraries.</li><li><code>opens</code> allows reflection (frameworks like Spring and Hibernate need it) without making the API public.</li><li>The JDK itself is split into about 70 modules (<code>java.base</code>, <code>java.sql</code>, …); <code>jlink</code> builds a small runtime with only the modules an application needs.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="static fields and methods" aria-label="static fields and methods" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 2 of 4</p><h2>static fields and methods</h2><figure class="fig" data-fig="static-mem"><figcaption>One static count lives with the class; each object has its own id.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="static fields and methods (continued)" aria-label="static fields and methods (continued)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="static fields and methods (continued)" aria-label="static fields and methods (continued)" tabindex="-1"><div class="slide-inner">
 <h2>static fields and methods</h2><pre class="code small-code">class Counter {
     static int count = 0;   // one per class
     int id;                 // one per object
@@ -85,19 +89,27 @@
     }
     static int getCount() { return count; }
 }
-Counter.getCount();         // call via the class</pre><ul><li>A <b>static</b> member belongs to the class; use it through the class name: <code>Math.sqrt</code>, <code>Integer.parseInt</code>.</li><li>A static method has no <code>this</code>, so it cannot use instance fields or instance methods directly.</li></ul>
+Counter.getCount();         // call via the class</pre><ul><li>A <b>static</b> member belongs to the class; use it through the class name: <code>Math.sqrt</code>, <code>Integer.parseInt</code>.</li><li data-lv="2">A static method has no <code>this</code>, so it cannot use instance fields or instance methods directly.</li></ul>
 </div></section>
 
-<section class="slide " data-title="Trace: a shared static counter" aria-label="Trace: a shared static counter" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: a shared static counter" aria-label="Trace: a shared static counter" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: a shared static counter</h2><p class="muted">The static area holds one <code>count</code>. Every constructor call increases it and copies the current value into that object’s own <code>id</code>.</p>
 </div></section>
-<section class="slide " data-title="Trace: a shared static counter (cont.)" aria-label="Trace: a shared static counter (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: a shared static counter (cont.)" aria-label="Trace: a shared static counter (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: a shared static counter (cont.)</h2><div data-trace="t6-static"></div>
 </div></section>
-<section class="slide " data-title="Static or not? Predict the compiler" aria-label="Static or not? Predict the compiler" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="static and threads: a shared counter is not safe" aria-label="static and threads: a shared counter is not safe" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step through the code</p><h2>static and threads: a shared counter is not safe</h2><div class="cols "><div><pre class="code small-code">class Counter {
+    static int count = 0;
+    static void hit() { count++; }   // not atomic!
+}
+// two threads call hit() 1,000,000 times each
+// result: often less than 2,000,000</pre></div><div><ul><li><code>count++</code> is three steps: read, add 1, write. Two threads can read the same value, and one increment is lost.</li><li>Fixes: <code>synchronized static void hit()</code>, or <code>static AtomicInteger count</code> with <code>incrementAndGet()</code>, or <code>LongAdder</code> under heavy contention.</li><li>Static mutable state is shared by the whole program — every thread, every test. That is why it makes code hard to test and why most designs avoid it except for constants.</li><li>More in Topic 11 (multithreading).</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Static or not? Predict the compiler" aria-label="Static or not? Predict the compiler" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>Static or not? Predict the compiler</h2><div data-demo="static-rules"></div>
 </div></section>
-<section class="slide " data-title="Static blocks and utility classes" aria-label="Static blocks and utility classes" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Static blocks and utility classes" aria-label="Static blocks and utility classes" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Code example</p><h2>Static blocks and utility classes</h2>class MathUtil {
     static final double[] SQUARES = new double[5];
     static {                          // runs once, when the class loads
@@ -117,23 +129,26 @@ System.out.println(MathUtil.SQUARES[3]);<div class="console"><div class="console
 MathUtil loaded
 9
 9.0</pre></div><ul><li>A <b>static block</b> initialises static data once, the first time the class is used.</li><li>A <b>utility class</b> has only static members and a private constructor (like <code>Math</code> and <code>Arrays</code>).</li></ul>
+</div></section><section class="slide lv-x" data-lv="3" data-title="Static blocks and utility classes — in depth" aria-label="Static blocks and utility classes — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Code example</p><h2>Static blocks and utility classes — in depth</h2><p>Class initialisation is lazy and thread-safe: the JVM runs a class’s static initialisers exactly once, the first time the class is actively used, holding a lock meanwhile. The <b>initialization-on-demand holder</b> idiom uses this for a lazy singleton with no explicit locking: <code>private static class Holder { static final Db INSTANCE = new Db(); }</code>.</p>
 </div></section>
-<section class="slide " data-title="Trace: when does a static block run?" aria-label="Trace: when does a static block run?" tabindex="-1"><div class="slide-inner">
+
+<section data-lv="2" class="slide " data-title="Trace: when does a static block run?" aria-label="Trace: when does a static block run?" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: when does a static block run?</h2><p class="muted">Not at program start: the class is loaded, and its static block runs, on the first use of MathUtil.</p>
 </div></section>
-<section class="slide " data-title="Trace: when does a static block run? (cont.)" aria-label="Trace: when does a static block run? (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: when does a static block run? (cont.)" aria-label="Trace: when does a static block run? (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: when does a static block run? (cont.)</h2><div data-trace="t6-static-block"></div>
 </div></section>
-<section class="slide " data-title="The final keyword" aria-label="The final keyword" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="The final keyword" aria-label="The final keyword" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 3 of 4</p><h2>The final keyword</h2><div class="scrollx"><table class="doc"><thead><tr><th>Applied to</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Local variable / parameter</td><td>Can be assigned only once.</td><td><code>final int max = 100;</code></td></tr><tr><td>Field</td><td>Must be set once — at declaration or in every constructor (“blank final”).</td><td><code>private final int id;</code></td></tr><tr><td>static final field</td><td>A class constant; name it in UPPER_CASE.</td><td><code>static final double PI = 3.14159;</code></td></tr><tr><td>Reference variable</td><td>The arrow cannot move, but the object can still change.</td><td><code>final int[] a = {1}; a[0] = 5; // OK</code></td></tr><tr><td>Method</td><td>Cannot be overridden by a subclass.</td><td><code>final void pay()</code></td></tr><tr><td>Class</td><td>Cannot be extended.</td><td><code>final class String</code></td></tr></tbody></table></div>
-</div></section>
-<section class="slide " data-title="Nested classes" aria-label="Nested classes" tabindex="-1"><div class="slide-inner">
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>A <code>final</code> field is also a <b>memory-model guarantee</b>: once the constructor finishes, every thread that sees the object sees the correct final field values, without synchronisation (unless <code>this</code> escaped during construction). This is part of why immutable objects such as String are thread-safe. <code>static final</code> primitives and Strings initialised with constants are inlined by the compiler into the code that uses them.</p></div></div></section>
+<section data-lv="1" class="slide " data-title="Nested classes" aria-label="Nested classes" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 4 of 4</p><h2>Nested classes</h2><figure class="fig" data-fig="nested-classes"><figcaption>Four kinds of class that can live inside another class.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Nested classes (cont.)" aria-label="Nested classes (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Nested classes (cont.)" aria-label="Nested classes (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 4 of 4</p><h2>Nested classes (cont.)</h2><div class="scrollx"><table class="doc"><thead><tr><th>Kind</th><th>Key facts</th></tr></thead><tbody><tr><td><b>static nested</b></td><td>Like a normal class placed inside for grouping; no link to an outer object. <code>new Outer.Nested()</code></td></tr><tr><td><b>inner</b> (non-static)</td><td>Every inner object belongs to an outer object and can use its private fields. <code>outer.new Inner()</code></td></tr><tr><td><b>local</b></td><td>Declared inside a method; can use effectively-final local variables.</td></tr><tr><td><b>anonymous</b></td><td>A one-off class without a name, written where it is used — often to implement an interface.</td></tr></tbody></table></div>
-</div></section>
-<section class="slide " data-title="Inner and anonymous classes in code" aria-label="Inner and anonymous classes in code" tabindex="-1"><div class="slide-inner">
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>An inner (non-static) class object holds a hidden reference to its outer object (<code>Outer.this</code>). Keeping an inner-class object alive — e.g. a listener registered somewhere long-lived — keeps the whole outer object alive: a classic memory leak in Android activities. Prefer <b>static</b> nested classes unless you need the outer object.</p></div></div></section>
+<section data-lv="2" class="slide " data-title="Inner and anonymous classes in code" aria-label="Inner and anonymous classes in code" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Code example</p><h2>Inner and anonymous classes in code</h2>class Bank {
     private String name = &quot;GUB Bank&quot;;
     private int opened = 0;
@@ -162,13 +177,28 @@ r2.run();<div class="console"><div class="console-h">Output</div><pre class="con
 running
 lambda</pre></div>
 </div></section>
-<section class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="From anonymous classes to lambdas" aria-label="From anonymous classes to lambdas" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Code example</p><h2>From anonymous classes to lambdas</h2><div class="cols "><div><pre class="code small-code">// anonymous class (Java 1.1)
+Comparator&lt;String&gt; byLen = new Comparator&lt;String&gt;() {
+    @Override
+    public int compare(String a, String b) {
+        return a.length() - b.length();
+    }
+};
+
+// lambda (Java 8)
+Comparator&lt;String&gt; byLen2 = (a, b) -&gt; a.length() - b.length();
+
+// method reference
+Comparator&lt;String&gt; byLen3 = Comparator.comparingInt(String::length);</pre></div><div><ul><li>A <b>lambda</b> is a short way to implement a <b>functional interface</b> — an interface with exactly one abstract method (Runnable, Comparator, ActionListener).</li><li>Unlike an anonymous class, a lambda has no <code>this</code> of its own and creates no extra .class file; the JVM builds it at run time with <code>invokedynamic</code>.</li><li>Both can use local variables of the enclosing method only if they are <b>effectively final</b> — they capture a copy of the value.</li></ul></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 1 of 3</p><h2>Worked example 1</h2><div class="ex"><div class="qq">Why does this not compile?<br><code>class A { int x; static void show() { System.out.println(x); } }</code></div><details class="reveal"><summary>Show the solution</summary><div class="ans">show() is static, so it runs without any object — there is no <code>this.x</code> to print. Make show() an instance method, or make x static, or pass an A object as a parameter.</div></details></div>
 </div></section>
-<section class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 2 of 3</p><h2>Worked example 2</h2><div class="ex"><div class="qq">Class <code>Pay</code> in package <code>hr</code> declares <code>protected double rate;</code>. Which classes can use <code>rate</code>?</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><ul><li>Pay itself.</li><li>Every class in package <code>hr</code>.</li><li>Subclasses of Pay in other packages — through inheritance (their own objects).</li><li>No other classes.</li></ul></div></details></div>
 </div></section>
-<section class="slide " data-title="Worked example 3" aria-label="Worked example 3" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Worked example 3" aria-label="Worked example 3" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 3 of 3</p><h2>Worked example 3</h2><div class="ex"><div class="qq">Give each <code>Order</code> a unique, unchangeable number 1001, 1002, …</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><pre class="code nonum">class Order {
     private static int next = 1001;
     private final int no;
@@ -176,10 +206,10 @@ lambda</pre></div>
     int getNo() { return no; }
 }</pre>A static counter shared by all orders, and a final instance field set once in the constructor.</div></details></div>
 </div></section>
-<section class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (1 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">1. What is the difference between default (package-private) and protected access?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Both allow access within the same package; protected additionally allows subclasses in other packages.</div></details></div><div class="ex"><div class="qq">2. Can a static method call an instance method directly? Explain.</div><details class="reveal"><summary>Show the answer</summary><div class="ans">No — an instance method needs an object (<code>this</code>), and a static method has none. It must create or receive an object first: <code>obj.method()</code>.</div></details></div><div class="ex"><div class="qq">3. Is this legal? <code>final StringBuilder sb = new StringBuilder(); sb.append("x");</code></div><details class="reveal"><summary>Show the answer</summary><div class="ans">Yes. final fixes the reference, not the object. <code>sb = new StringBuilder();</code> would be illegal.</div></details></div>
 </div></section>
-<section class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">4. Write a class <code>Circle</code> that counts how many circles exist and exposes the count with a static getter.</div><details class="reveal"><summary>Show the answer</summary><div class="ans"><pre class="code nonum">class Circle {
     private static int count;
     private double r;
@@ -187,16 +217,16 @@ lambda</pre></div>
     static int getCount() { return count; }
 }</pre></div></details></div><div class="ex"><div class="qq">5. How do you create an object of an inner class <code>Inner</code> defined in <code>Outer</code>?</div><details class="reveal"><summary>Show the answer</summary><div class="ans"><code>Outer o = new Outer(); Outer.Inner in = o.new Inner();</code> — an inner object always needs an outer object.</div></details></div><div class="ex"><div class="qq">6. Why is <code>Math</code>’s constructor private?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">All its members are static, so objects are pointless; a private constructor prevents <code>new Math()</code>.</div></details></div>
 </div></section>
-<section class="slide " data-title="Play: Access Granted?" aria-label="Play: Access Granted?" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Play: Access Granted?" aria-label="Play: Access Granted?" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game</p><h2>Play: Access Granted?</h2><div data-demo="access-check"></div>
 </div></section>
-<section class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game</p><h2>Play: Code Arcade</h2><div data-demo="code-arcade"></div>
 </div></section>
-<section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="6"></div><script type="application/json" class="quiz-json">[{"q": "Which modifier makes a member visible only inside its own class?", "o": ["public", "protected", "default", "private"], "a": 3, "w": "private is the most restrictive level."}, {"q": "How many copies of a static field exist if 50 objects are created?", "o": ["50", "51", "1", "0 until accessed"], "a": 2, "w": "Static fields belong to the class: one copy in total."}, {"q": "A final method…", "o": ["cannot be called", "cannot be overridden", "cannot be overloaded", "must be static"], "a": 1, "w": "final methods can still be called and overloaded but not overridden."}, {"q": "Which nested class needs an instance of the outer class to be created?", "o": ["static nested", "inner (non-static)", "none of them", "all of them"], "a": 1, "w": "Inner objects are tied to an outer object: outer.new Inner()."}, {"q": "What does a static block do?", "o": ["Runs every time an object is created", "Runs once when the class is loaded", "Prevents inheritance", "Makes all fields static"], "a": 1, "w": "Static initialisers run once, on class initialisation."}]</script></div>
 </div></section>
-<section class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Summary</p><h2>Summary</h2><ul class="sumlist"><li>private → class only; default → package; protected → package + subclasses; public → everyone.</li><li>static members belong to the class (one copy); static methods have no this.</li><li>final: variables assigned once, methods not overridable, classes not extendable. static final = constant.</li><li>Nested classes: static nested, inner (tied to an outer object), local and anonymous.</li></ul><div class="nextcard"><a class="btn pri" href="07-inheritance.html">Next: Inheritance</a><a class="btn" href="../practice.html#t6">More practice</a><a class="btn" href="../reference.html">Quick reference</a><a class="btn" href="../index.html">All topics</a></div>
 </div></section>
 </main>
@@ -207,6 +237,7 @@ lambda</pre></div>
 </footer>
 <aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this topic</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
 <noscript><p style="padding:20px">This lesson needs JavaScript for the slides and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
 <script src="../js/core.js"></script>
 <script src="../js/art.js"></script>
 <script src="../js/java.js"></script>

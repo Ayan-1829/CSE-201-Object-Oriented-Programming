@@ -104,3 +104,8 @@ I18N_BN_ADD({
 "The fix is the method you learnt in class five: store the digits in a <b>String</b> and do the arithmetic yourself, carrying the one. Java’s <code>BigInteger</code> does the same inside. But first, String itself has surprises — like why <code>==</code> can say two equal words are different.": "সমাধান হলো পঞ্চম শ্রেণিতে শেখা পদ্ধতি: অঙ্কগুলো একটি <b>String</b>-এ রাখুন আর হাতে-কলমে, হাতে-এক রেখে, হিসাব করুন। Java-র <code>BigInteger</code> ভেতরে এটাই করে। তবে আগে String-এর নিজেরই কিছু চমক আছে — যেমন <code>==</code> কেন দুটি একই শব্দকে আলাদা বলতে পারে।",
 "This topic covers String methods, immutability, StringBuilder and big numbers.": "এই topic-এ আছে String-এর method, immutability, StringBuilder আর বড় সংখ্যা।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

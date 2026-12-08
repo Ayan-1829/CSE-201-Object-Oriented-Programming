@@ -128,3 +128,8 @@ I18N_BN_ADD({
 "Nobody should be forced to inherit from a tea stall. Instead, each class promises through an <b>interface</b> that it has <code>getPayment()</code>, and one loop pays them all. The loop trusts the promise, not the family tree.": "কাউকে চায়ের দোকান থেকে inherit করতে বাধ্য করা উচিত নয়। বরং প্রতিটি class একটি <b>interface</b>-এর মাধ্যমে প্রতিশ্রুতি দেয় যে তার <code>getPayment()</code> আছে, আর একটি loop সবাইকে টাকা দেয়। loop বিশ্বাস করে প্রতিশ্রুতিকে, বংশতালিকাকে নয়।",
 "First we organise classes into <b>packages</b>, and see how packages change what <code>protected</code> and default access mean.": "প্রথমে আমরা class-গুলোকে <b>package</b>-এ সাজাব, আর দেখব package কীভাবে <code>protected</code> ও default access-এর অর্থ বদলে দেয়।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

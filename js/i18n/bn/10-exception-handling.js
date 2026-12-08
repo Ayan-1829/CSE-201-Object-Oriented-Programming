@@ -116,3 +116,8 @@ I18N_BN_ADD({
 "Without exception handling, that is exactly what Java does. With it, you catch the problem, ask again politely and carry on. Java keeps the code that does the work apart from the code that handles trouble — and for some failures, the compiler won’t let you forget.": "exception handling ছাড়া Java ঠিক এটাই করে। এটি থাকলে আপনি সমস্যাটা ধরেন, ভদ্রভাবে আবার জিজ্ঞেস করেন, আর কাজ চালিয়ে যান। Java কাজের কোড আর ঝামেলা সামলানোর কোড আলাদা রাখে — আর কিছু ব্যর্থতার ক্ষেত্রে compiler আপনাকে ভুলতেই দেয় না।",
 "This topic covers try, catch, finally, throw, throws and your own exception classes.": "এই topic-এ আছে try, catch, finally, throw, throws আর নিজের exception class।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

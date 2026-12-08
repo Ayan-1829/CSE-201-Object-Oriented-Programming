@@ -38,6 +38,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
 </head>
 <body class="deck-page">
 <div class="sr-only" id="live" aria-live="polite"></div>
@@ -52,46 +53,49 @@
 </header>
 <div class="deck-progress"><i id="progress-fill"></i></div>
 <main class="deck" id="deck">
-<section class="slide title-slide" data-title="Introducing OOP &amp; Java Basics" aria-label="Introducing OOP &amp; Java Basics" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide title-slide" data-title="Introducing OOP &amp; Java Basics" aria-label="Introducing OOP &amp; Java Basics" tabindex="-1"><div class="slide-inner">
 <span class="topic-art" data-art="1" aria-hidden="true"></span>
 <span class="badge big">1</span>
 <p class="kicker">Topic 1 of 13 · Lecture 1</p>
 <h1>Introducing OOP & Java Basics</h1>
 <p class="lead">What object-oriented programming is, how it differs from structured programming, and the Java building blocks: data types, variables, operators and decisions.</p>
-<div class="row"><a class="btn pri" href="#s=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
+<div class="row"><a class="btn pri" href="#n=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
 </div></section>
-<section class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">Rahim’s bank app had one tiny bug: any function could change any balance. On Monday, the function that prints receipts gave him 10 lakh taka.</p><p>He was delighted. The bank was not. In a structured program every function can reach every piece of data, so one careless line anywhere can do this. Object-oriented programming locks each account’s data inside an object, and only its own methods hold the key.</p><p>This topic starts that idea, with the Java basics to write it: types, variables, operators and decisions.</p></div>
 </div></section>
-<section class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Outline · Lecture 1</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#s=4">What is object-oriented programming</a></li><li><a href="#s=4">OOP vs. structured programming</a></li><li><a href="#s=5">Classes, objects and the four pillars</a></li><li><a href="#s=7">The Java platform: JDK, JRE, JVM</a></li><li><a href="#s=10">First program and program structure</a></li><li><a href="#s=11">Data types</a></li><li><a href="#s=12">Variables, literals and type conversion</a></li><li><a href="#s=14">Operators and precedence</a></li><li><a href="#s=18">if, if-else and else-if ladder</a></li><li><a href="#s=21">switch statement</a></li></ol>
+<section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Outline · Lecture 1</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">What is object-oriented programming</a></li><li><a href="#n=4">OOP vs. structured programming</a></li><li><a href="#n=5">Classes, objects and the four pillars</a></li><li><a href="#n=7">The Java platform: JDK, JRE, JVM</a></li><li><a href="#n=10">First program and program structure</a></li><li><a href="#n=12">Data types</a></li><li><a href="#n=13">Variables, literals and type conversion</a></li><li><a href="#n=16">Operators and precedence</a></li><li><a href="#n=21">if, if-else and else-if ladder</a></li><li><a href="#n=24">switch statement</a></li></ol>
 </div></section>
-<section class="slide " data-title="Two ways to organise a program" aria-label="Two ways to organise a program" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Two ways to organise a program" aria-label="Two ways to organise a program" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 1 of 8</p><h2>Two ways to organise a program</h2><figure class="fig" data-fig="paradigm"><figcaption>Structured code shares global data between functions; OOP packs data and behaviour into objects.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Two ways to organise a program (cont.)" aria-label="Two ways to organise a program (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Concept 1 of 8</p><h2>Two ways to organise a program (cont.)</h2><div class="vs"><div><h4>Structured (procedural) programming</h4><ul><li>The program is a list of <b>functions</b> that run top-down.</li><li>Data is separate from the functions, often <b>shared globally</b>.</li><li>Languages: C, Pascal, Fortran.</li><li>Works well for small, linear tasks.</li></ul></div><div><h4>Object-oriented programming</h4><ul><li>The program is a set of <b>objects</b> that send messages to each other.</li><li>Each object keeps its <b>own data</b> private and exposes methods.</li><li>Languages: Java, C++, C#, Python.</li><li>Scales to large systems that change over time.</li></ul></div></div>
+<section data-lv="1" class="slide " data-title="Two ways to organise a program (cont.)" aria-label="Two ways to organise a program (cont.)" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 1 of 8</p><h2>Two ways to organise a program (cont.)</h2><div class="vs"><div><h4>Structured (procedural) programming</h4><ul><li>The program is a list of <b>functions</b> that run top-down.</li><li>Data is separate from the functions, often <b>shared globally</b>.</li><li data-lv="2">Languages: C, Pascal, Fortran.</li><li>Works well for small, linear tasks.</li></ul></div><div><h4>Object-oriented programming</h4><ul><li>The program is a set of <b>objects</b> that send messages to each other.</li><li>Each object keeps its <b>own data</b> private and exposes methods.</li><li data-lv="2">Languages: Java, C++, C#, Python.</li><li>Scales to large systems that change over time.</li></ul></div></div>
 </div></section>
-<section class="slide " data-title="Classes, objects and the four pillars" aria-label="Classes, objects and the four pillars" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Classes, objects and the four pillars" aria-label="Classes, objects and the four pillars" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 2 of 8</p><h2>Classes, objects and the four pillars</h2><figure class="fig" data-fig="class-objects"><figcaption>A class is a blueprint; each object is one thing built from it, with its own field values.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Classes, objects and the four pillars (continued)" aria-label="Classes, objects and the four pillars (continued)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Classes, objects and the four pillars (continued)" aria-label="Classes, objects and the four pillars (continued)" tabindex="-1"><div class="slide-inner">
 <h2>Classes, objects and the four pillars</h2><div class="scrollx"><table class="doc"><thead><tr><th>Pillar</th><th>In one sentence</th></tr></thead><tbody><tr><td><b>Encapsulation</b></td><td>Keep an object’s data private; allow changes only through its methods.</td></tr><tr><td><b>Inheritance</b></td><td>Build a new class from an existing one and reuse its code (Student <i>is a</i> Person).</td></tr><tr><td><b>Polymorphism</b></td><td>One call, many behaviours: <code>shape.area()</code> works for circles and rectangles.</td></tr><tr><td><b>Abstraction</b></td><td>Show what an object does, hide how it does it.</td></tr></tbody></table></div>
 </div></section>
 
-<section class="slide " data-title="The Java platform: JDK, JRE and JVM" aria-label="The Java platform: JDK, JRE and JVM" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="The Java platform: JDK, JRE and JVM" aria-label="The Java platform: JDK, JRE and JVM" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 3 of 8</p><h2>The Java platform: JDK, JRE and JVM</h2><figure class="fig" data-fig="jdk-jre-jvm"><figcaption>The JDK (developer kit) includes the JRE (runtime), which includes the JVM (virtual machine).</figcaption></figure>
 
-<div class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/cpu.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">CPU</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/decoder.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Instruction decoder</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/i8086.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Intel 8086 simulator</span></a></div>
+<div data-lv="2" class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/cpu.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">CPU</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/decoder.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Instruction decoder</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/i8086.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Intel 8086 simulator</span></a></div>
 </div></section>
-<section class="slide " data-title="The Java platform: JDK, JRE and JVM" aria-label="The Java platform: JDK, JRE and JVM" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="The Java platform: JDK, JRE and JVM" aria-label="The Java platform: JDK, JRE and JVM" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 3 of 8</p><h2>The Java platform: JDK, JRE and JVM</h2><figure class="fig" data-fig="jvm-pipeline"><figcaption>“Write once, run anywhere”: the same bytecode runs on every JVM.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="The Java platform: JDK, JRE and JVM (continued)" aria-label="The Java platform: JDK, JRE and JVM (continued)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="The Java platform: JDK, JRE and JVM (continued)" aria-label="The Java platform: JDK, JRE and JVM (continued)" tabindex="-1"><div class="slide-inner">
 <h2>The Java platform: JDK, JRE and JVM</h2><ul><li><code>javac Hello.java</code> compiles source code into <b>bytecode</b> (<code>Hello.class</code>).</li><li><code>java Hello</code> starts a JVM that loads, verifies and runs the bytecode, compiling hot code to machine code (JIT).</li></ul>
 </div></section>
 
-<section class="slide " data-title="Your first Java program" aria-label="Your first Java program" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Inside the JVM" aria-label="Inside the JVM" tabindex="-1"><div class="slide-inner">
+<p class="kicker">In depth</p><h2>Inside the JVM</h2><div class="cols "><div><ul><li><b>Class loader</b>: finds <code>.class</code> files (on the class path or in JARs) and loads them on first use — not all at start-up.</li><li><b>Bytecode verifier</b>: checks that the code is type-safe and cannot corrupt the stack, before any of it runs.</li><li><b>Interpreter</b> runs bytecode at first; a profiler counts how often each method runs.</li><li><b>JIT compiler</b> (HotSpot C1 and C2) compiles hot methods to machine code, using what it observed — e.g. inlining a call that always goes to the same class.</li></ul></div><div><ul><li><b>Garbage collector</b> frees objects nobody refers to. G1 is the default; ZGC keeps pauses under a millisecond even with terabyte heaps.</li><li><code>javap -c Hello</code> shows the bytecode: <code>getstatic System.out</code>, <code>ldc "Hello, GUB!"</code>, <code>invokevirtual println</code>.</li><li>Other languages compile to the same bytecode: Kotlin, Scala, Groovy, Clojure.</li><li><b>GraalVM native-image</b> compiles ahead of time to a native executable that starts in milliseconds.</li></ul></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Your first Java program" aria-label="Your first Java program" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Code example</p><h2>Your first Java program</h2><div class="codeout"><pre class="code" data-mark="2">public class Hello {
     public static void main(String[] args) {
         System.out.println(&quot;Hello, GUB!&quot;);
@@ -100,16 +104,19 @@
     }
 }</pre><div><div class="console"><div class="console-h">Output</div><pre class="console-body">Hello, GUB!
 OOP in Java</pre></div></div></div><ul><li>The file name must match the public class: <code>Hello.java</code>.</li><li><code>main</code> is where the program starts. It is <code>public</code> (the JVM can call it) and <code>static</code> (no object is needed to call it).</li><li><code>println</code> ends the line; <code>print</code> does not.</li></ul>
-</div></section>
-<section class="slide " data-title="Primitive data types" aria-label="Primitive data types" tabindex="-1"><div class="slide-inner">
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>Since Java 11 a single file can be run without compiling first: <code>java Hello.java</code>. Since Java 21 (preview, final in 25) small programs may even drop the class: <code>void main() { System.out.println("Hi"); }</code> — the compiler wraps it in an unnamed class. The full form is still what exams and real projects use.</p></div></div></section>
+<section data-lv="1" class="slide " data-title="Primitive data types" aria-label="Primitive data types" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 4 of 8</p><h2>Primitive data types</h2><div class="scrollx"><table class="doc"><thead><tr><th>Type</th><th>Size</th><th>Range / example</th><th>Default</th></tr></thead><tbody><tr><td class="m">byte</td><td>8 bits</td><td>−128 to 127</td><td class="m">0</td></tr><tr><td class="m">short</td><td>16 bits</td><td>−32,768 to 32,767</td><td class="m">0</td></tr><tr><td class="m">int</td><td>32 bits</td><td>about ±2.1 billion (2<sup>31</sup> − 1 = 2,147,483,647)</td><td class="m">0</td></tr><tr><td class="m">long</td><td>64 bits</td><td>±9.2 × 10<sup>18</sup> — write <code>10_000_000_000L</code></td><td class="m">0L</td></tr><tr><td class="m">float</td><td>32 bits</td><td>~7 significant digits — write <code>3.14f</code></td><td class="m">0.0f</td></tr><tr><td class="m">double</td><td>64 bits</td><td>~15 significant digits — <code>3.14</code></td><td class="m">0.0</td></tr><tr><td class="m">char</td><td>16 bits</td><td>one Unicode character — <code>'A'</code> (value 65)</td><td class="m">'\u0000'</td></tr><tr><td class="m">boolean</td><td>—</td><td><code>true</code> or <code>false</code> only</td><td class="m">false</td></tr></tbody></table></div><div class="callout"><b>Note:</b> <code>String</code> is <b>not</b> a primitive — it is a class. Primitives hold a value directly; everything else is an object reached through a reference.</div>
 
-<div class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/memory-cells.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Memory cells</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/registers.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Registers</span></a></div>
+<div data-lv="2" class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/memory-cells.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Memory cells</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/registers.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Registers</span></a></div>
 </div></section>
-<section class="slide " data-title="Variables, literals and type conversion" aria-label="Variables, literals and type conversion" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="How numbers are stored" aria-label="How numbers are stored" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 4 of 8</p><h2>How numbers are stored</h2><div class="cols "><div><ul><li>Integers use <b>two’s complement</b>: −x is stored as (bit-flip of x) + 1. In a byte, 5 = <code>00000101</code> and −5 = <code>11111011</code>.</li><li>That is why the range is −128 to 127: one more negative number than positive.</li><li><code>char</code> is an unsigned 16-bit UTF-16 code unit: <code>(int) 'A'</code> is 65. Emoji and many Bengali clusters need two chars or more.</li></ul></div><div><ul><li><code>float</code> and <code>double</code> follow <b>IEEE 754</b>: sign, exponent, fraction. <code>double</code> gives about 15–16 significant digits.</li><li><code>0.1 + 0.2 == 0.3</code> is <b>false</b>: 0.1 has no exact binary form. Compare with a tolerance: <code>Math.abs(a - b) &lt; 1e-9</code>.</li><li>For money use <code>long</code> (count paisa) or <code>java.math.BigDecimal</code>, never double.</li></ul></div></div>
+</div></section>
+<section data-lv="1" class="slide " data-title="Variables, literals and type conversion" aria-label="Variables, literals and type conversion" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 5 of 8</p><h2>Variables, literals and type conversion</h2><figure class="fig" data-fig="widening"><figcaption>Widening conversions happen automatically (no data lost). Going the other way needs an explicit cast.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Variables, literals and type conversion (cont.)" aria-label="Variables, literals and type conversion (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Variables, literals and type conversion (cont.)" aria-label="Variables, literals and type conversion (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 5 of 8</p><h2>Variables, literals and type conversion (cont.)</h2><div class="cols "><div><pre class="code small-code">int age = 20;            // declare + initialise
 final double PI = 3.14159; // constant
 char grade = &#x27;A&#x27;;
@@ -119,28 +126,31 @@ var name = &quot;Rahim&quot;;      // type inferred: String
 
 double d = age;          // widening: automatic
 int i = (int) 9.99;      // narrowing: cast → 9
-char next = (char) (grade + 1);  // &#x27;B&#x27;</pre></div><div><ul><li>Casting a double to int <b>truncates</b> (drops the fraction).</li><li>Casting to a smaller integer type keeps only the low bits, so values <b>wrap around</b>.</li><li>In expressions, byte/short/char are promoted to <code>int</code> first.</li></ul></div></div>
-</div></section>
-<section class="slide " data-title="Type casting and overflow" aria-label="Type casting and overflow" tabindex="-1"><div class="slide-inner">
+char next = (char) (grade + 1);  // &#x27;B&#x27;</pre></div><div><ul><li>Casting a double to int <b>truncates</b> (drops the fraction).</li><li>Casting to a smaller integer type keeps only the low bits, so values <b>wrap around</b>.</li><li data-lv="2">In expressions, byte/short/char are promoted to <code>int</code> first.</li></ul></div></div>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>Integer overflow is silent in Java: <code>Integer.MAX_VALUE + 1</code> is <code>-2147483648</code> (two’s-complement wrap-around). <code>Math.addExact(a, b)</code> throws <code>ArithmeticException</code> instead. Floating point never overflows to an exception either: <code>1.0 / 0</code> is <code>Infinity</code> and <code>0.0 / 0</code> is <code>NaN</code> — but <code>1 / 0</code> on ints throws.</p></div></div></section>
+<section data-lv="2" class="slide " data-title="Type casting and overflow" aria-label="Type casting and overflow" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>Type casting and overflow</h2><div data-demo="casting"></div>
 
 <div class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/adder.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Full adder</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/flag-logic.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Flag logic (carry, overflow)</span></a></div>
 </div></section>
-<section class="slide " data-title="Operators" aria-label="Operators" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Operators" aria-label="Operators" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 6 of 8</p><h2>Operators</h2><div class="scrollx"><table class="doc"><thead><tr><th>Group</th><th>Operators</th><th>Example → result</th></tr></thead><tbody><tr><td>Arithmetic</td><td class="m">+ − * / %</td><td><code>17 / 5</code> → 3, <code>17 % 5</code> → 2, <code>17.0 / 5</code> → 3.4</td></tr><tr><td>Increment / decrement</td><td class="m">++ −−</td><td><code>x++</code> uses then adds; <code>++x</code> adds then uses</td></tr><tr><td>Relational</td><td class="m">== != &lt; &gt; &lt;= &gt;=</td><td><code>5 &gt;= 5</code> → true</td></tr><tr><td>Logical</td><td class="m">&amp;&amp; || !</td><td><code>a &gt; 0 &amp;&amp; b &gt; 0</code> (short-circuit)</td></tr><tr><td>Assignment</td><td class="m">= += −= *= /= %=</td><td><code>x += 3</code> is <code>x = x + 3</code></td></tr><tr><td>Ternary</td><td class="m">cond ? a : b</td><td><code>m &gt;= 40 ? "Pass" : "Fail"</code></td></tr><tr><td>Bitwise / shift</td><td class="m">&amp; | ^ ~ &lt;&lt; &gt;&gt;</td><td><code>5 &amp; 3</code> → 1, <code>1 &lt;&lt; 4</code> → 16</td></tr></tbody></table></div><div class="callout"><b>Precedence:</b> Precedence, high to low: <code>++ -- !</code> → <code>* / %</code> → <code>+ -</code> → relational → <code>== !=</code> → <code>&amp;&amp;</code> → <code>||</code> → <code>?:</code> → assignment. Use parentheses when in doubt.</div>
 
-<div class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/alu.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">ALU</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/logic-unit.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Logic unit</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/shifter.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Shifter</span></a><a class="al al-gf" href="https://gate-forge.netlify.app/" target="_blank" rel="noopener" title="Open Gate Forge, then Problems → Basic Gates"><span class="al-app">Gate Forge</span><span class="al-t">AND, OR, XOR</span><span class="al-n">Problems › Basic Gates</span></a></div>
+<div data-lv="2" class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/alu.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">ALU</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/logic-unit.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Logic unit</span></a><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/shifter.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">Shifter</span></a><a class="al al-gf" href="https://gate-forge.netlify.app/" target="_blank" rel="noopener" title="Open Gate Forge, then Problems → Basic Gates"><span class="al-app">Gate Forge</span><span class="al-t">AND, OR, XOR</span><span class="al-n">Problems › Basic Gates</span></a></div>
 </div></section>
-<section class="slide " data-title="Trace: evaluating expressions" aria-label="Trace: evaluating expressions" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Operators: the tricky cases" aria-label="Operators: the tricky cases" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 6 of 8</p><h2>Operators: the tricky cases</h2><ul><li><b>Integer division</b> truncates toward zero: <code>-7 / 2</code> is <code>-3</code>, and <code>-7 % 2</code> is <code>-1</code> (the sign follows the dividend). <code>Math.floorMod(-7, 2)</code> gives 1.</li><li><b>Short-circuit</b>: in <code>a != null &amp;&amp; a.length() &gt; 0</code> the right side runs only if needed. <code>&amp;</code> and <code>|</code> on booleans always evaluate both sides.</li><li><b>Compound assignment casts silently</b>: <code>byte b = 10; b += 5;</code> compiles, but <code>b = b + 5;</code> does not (int result).</li><li><b>Shifts</b>: <code>&lt;&lt;</code> multiplies by 2ⁿ; <code>&gt;&gt;</code> keeps the sign; <code>&gt;&gt;&gt;</code> fills with zeros. <code>-8 &gt;&gt; 1</code> is −4, <code>-8 &gt;&gt;&gt; 28</code> is 15.</li><li><b>Evaluation order</b> is strictly left to right: <code>i = 1; j = i++ + i++;</code> gives j = 1 + 2 = 3 — but never write code like this.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="Trace: evaluating expressions" aria-label="Trace: evaluating expressions" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: evaluating expressions</h2><p class="muted">Press <b>Next</b> to run one line at a time and watch every variable change. Predict each value before you click.</p>
 </div></section>
-<section class="slide " data-title="Trace: evaluating expressions (cont.)" aria-label="Trace: evaluating expressions (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: evaluating expressions (cont.)" aria-label="Trace: evaluating expressions (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: evaluating expressions (cont.)</h2><div data-trace="t1-expr"></div>
 </div></section>
-<section class="slide " data-title="Operator playground" aria-label="Operator playground" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Operator playground" aria-label="Operator playground" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>Operator playground</h2><div data-demo="operators"></div>
 </div></section>
-<section class="slide " data-title="Reading input with Scanner" aria-label="Reading input with Scanner" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Reading input with Scanner" aria-label="Reading input with Scanner" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Code example</p><h2>Reading input with Scanner</h2><div class="codeout"><pre class="code" data-mark="5,7,9">import java.util.Scanner;
 
 public class AddTwo {
@@ -158,13 +168,13 @@ Second number: 8
 Sum = 15
 Avg = 7.5</pre></div></div></div>
 </div></section>
-<section class="slide " data-title="Reading input with Scanner (cont.)" aria-label="Reading input with Scanner (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Reading input with Scanner (cont.)" aria-label="Reading input with Scanner (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Code example</p><h2>Reading input with Scanner (cont.)</h2><ul><li><code>nextInt()</code>, <code>nextDouble()</code>, <code>next()</code> (one word), <code>nextLine()</code> (whole line).</li><li>Why the brackets in <code>"Sum = " + (a + b)</code>? Without them, <code>"Sum = " + a</code> becomes a String first and you would print <code>Sum = 78</code>.</li></ul>
-</div></section>
-<section class="slide " data-title="Decisions: if, else if, else" aria-label="Decisions: if, else if, else" tabindex="-1"><div class="slide-inner">
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>The classic trap: after <code>nextInt()</code> the newline the user typed is still in the input, so the next <code>nextLine()</code> returns an empty string. Fix: call <code>in.nextLine()</code> once to consume it, or read every line with <code>nextLine()</code> and convert with <code>Integer.parseInt()</code>. For large inputs (contests), <code>BufferedReader</code> is about 10× faster than <code>Scanner</code>.</p></div></div></section>
+<section data-lv="1" class="slide " data-title="Decisions: if, else if, else" aria-label="Decisions: if, else if, else" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 7 of 8</p><h2>Decisions: if, else if, else</h2><figure class="fig" data-fig="if-flow"><figcaption>An if-else chooses exactly one of two paths.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Decisions: if, else if, else (continued)" aria-label="Decisions: if, else if, else (continued)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Decisions: if, else if, else (continued)" aria-label="Decisions: if, else if, else (continued)" tabindex="-1"><div class="slide-inner">
 <h2>Decisions: if, else if, else</h2><pre class="code small-code" data-mark="4-5">int marks = 72;
 if (marks &gt;= 80) {
     System.out.println(&quot;A+&quot;);
@@ -177,10 +187,10 @@ if (marks &gt;= 80) {
 }</pre><ul><li>Conditions are checked <b>top to bottom</b>; the first true branch runs and the rest are skipped.</li><li>The condition must be a <code>boolean</code> — <code>if (x = 5)</code> does not compile in Java.</li></ul>
 </div></section>
 
-<section class="slide " data-title="if-else ladder in action" aria-label="if-else ladder in action" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="if-else ladder in action" aria-label="if-else ladder in action" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>if-else ladder in action</h2><div data-demo="grades"></div>
 </div></section>
-<section class="slide " data-title="The switch statement" aria-label="The switch statement" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="The switch statement" aria-label="The switch statement" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 8 of 8</p><h2>The switch statement</h2><div class="cols "><div><pre class="code small-code">int day = 3;
 switch (day) {
     case 1:  System.out.println(&quot;Sat&quot;); break;
@@ -193,39 +203,45 @@ switch (day) {
 String type = switch (day) {
     case 6, 7 -&gt; &quot;Weekend&quot;;
     default   -&gt; &quot;Weekday&quot;;
-};</pre></div><div><ul><li><code>switch</code> works on <code>int</code>, <code>char</code>, <code>String</code>, enums and their wrappers — not on <code>double</code> or <code>boolean</code>.</li><li>Without <code>break</code>, execution <b>falls through</b> into the next case.</li><li><code>default</code> runs when no case matches.</li><li>Use <code>switch</code> for one variable compared with fixed values; use <code>if</code> for ranges like <code>marks &gt;= 80</code>.</li></ul></div></div>
+};</pre></div><div><ul><li><code>switch</code> works on <code>int</code>, <code>char</code>, <code>String</code>, enums and their wrappers — not on <code>double</code> or <code>boolean</code>.</li><li>Without <code>break</code>, execution <b>falls through</b> into the next case.</li><li><code>default</code> runs when no case matches.</li><li data-lv="2">Use <code>switch</code> for one variable compared with fixed values; use <code>if</code> for ranges like <code>marks &gt;= 80</code>.</li></ul></div></div>
+</div></section><section class="slide lv-x" data-lv="3" data-title="The switch statement — in depth" aria-label="The switch statement — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 8 of 8</p><h2>The switch statement — in depth</h2><p>Modern Java (14+) has <b>switch expressions</b> with arrows — no fall-through, and they return a value: <code>String name = switch (day) { case 1 -&gt; "Sat"; case 2 -&gt; "Sun"; default -&gt; "?"; };</code> Java 21 adds <b>pattern matching</b>: <code>case Integer i when i &gt; 0 -&gt; …</code>.</p>
 </div></section>
-<section class="slide " data-title="switch and fall-through" aria-label="switch and fall-through" tabindex="-1"><div class="slide-inner">
+
+<section data-lv="2" class="slide " data-title="switch and fall-through" aria-label="switch and fall-through" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>switch and fall-through</h2><div data-demo="switch"></div>
 </div></section>
-<section class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Strings and == : a first look at references" aria-label="Strings and == : a first look at references" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Interactive</p><h2>Strings and == : a first look at references</h2><ul><li><code>String</code> is a class, not a primitive. A variable of type String holds a <b>reference</b> (an address), not the characters.</li><li><code>==</code> compares references: are these the <i>same object</i>? <code>.equals()</code> compares contents.</li><li>String literals are <b>interned</b>: <code>"hi" == "hi"</code> is true because both point to one pooled object; <code>new String("hi") == "hi"</code> is false.</li><li>Input from Scanner is a new object, so <code>if (answer == "yes")</code> fails even when the user typed yes. Always use <code>answer.equals("yes")</code>.</li><li>More in Topic 12 (Strings) and Topic 4 (objects and references).</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 1 of 3</p><h2>Worked example 1</h2><div class="ex"><div class="qq">What does <code>System.out.println(7 / 2 + 7 % 2 + 7 / 2.0);</code> print?</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><ol><li><code>7 / 2</code> = 3 (integer division).</li><li><code>7 % 2</code> = 1.</li><li><code>7 / 2.0</code> = 3.5 (a double operand).</li><li>3 + 1 + 3.5 = <b>7.5</b></li></ol></div></details></div>
 </div></section>
-<section class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 2 of 3</p><h2>Worked example 2</h2><div class="ex"><div class="qq">Write one line that stores the larger of <code>a</code> and <code>b</code> in <code>max</code>.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><pre class="code nonum">int max = (a &gt; b) ? a : b;</pre>The ternary operator picks one of two values. <code>Math.max(a, b)</code> does the same.</div></details></div>
 </div></section>
-<section class="slide " data-title="Worked example 3" aria-label="Worked example 3" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Worked example 3" aria-label="Worked example 3" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 3 of 3</p><h2>Worked example 3</h2><div class="ex"><div class="qq">What is printed? <code>int x = 10; x += x++ + ++x; System.out.println(x);</code></div><details class="reveal"><summary>Show the solution</summary><div class="ans"><ol><li><code>x += E</code> means <code>x = x + E</code>; the left x is read first: 10.</li><li><code>x++</code> gives 10, x becomes 11.</li><li><code>++x</code> makes x 12 and gives 12.</li><li>x = 10 + (10 + 12) = <b>32</b>.</li></ol></div></details></div>
 </div></section>
-<section class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (1 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">1. Which primitive type would you use for a student ID like 2233051012? Why?</div><details class="reveal"><summary>Show the answer</summary><div class="ans"><code>long</code> — 2,233,051,012 is larger than the int maximum (2,147,483,647). (A String is also fine because we never do arithmetic on IDs.)</div></details></div><div class="ex"><div class="qq">2. Evaluate <code>(double) (5 / 2)</code> and <code>(double) 5 / 2</code>.</div><details class="reveal"><summary>Show the answer</summary><div class="ans">2.0 and 2.5. In the first, integer division happens before the cast.</div></details></div><div class="ex"><div class="qq">3. What is the value of <code>(byte) 130</code>?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">−126. 130 − 256 = −126.</div></details></div>
 </div></section>
-<section class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">4. Write an if-else that prints “Leap” for leap years.</div><details class="reveal"><summary>Show the answer</summary><div class="ans"><pre class="code nonum">if ((y % 4 == 0 &amp;&amp; y % 100 != 0) || y % 400 == 0)
     System.out.println(&quot;Leap&quot;);
 else
     System.out.println(&quot;Not leap&quot;);</pre></div></details></div><div class="ex"><div class="qq">5. A switch on <code>month</code> (1–12) must print the number of days. How can fall-through help?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Group cases with no break between them: <code>case 4: case 6: case 9: case 11: days = 30; break;</code> and <code>case 2: days = 28; break;</code>, default 31.</div></details></div><div class="ex"><div class="qq">6. Give two differences between OOP and structured programming.</div><details class="reveal"><summary>Show the answer</summary><div class="ans">OOP bundles data with methods in objects (structured code keeps them separate); OOP hides data with access control (structured code often shares global data); OOP supports inheritance and polymorphism for reuse.</div></details></div>
 </div></section>
-<section class="slide " data-title="Play: What Does Java Print?" aria-label="Play: What Does Java Print?" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Play: What Does Java Print?" aria-label="Play: What Does Java Print?" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game</p><h2>Play: What Does Java Print?</h2><div data-demo="java-print"></div>
 </div></section>
-<section class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game</p><h2>Play: Code Arcade</h2><div data-demo="code-arcade"></div>
 </div></section>
-<section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="1"></div><script type="application/json" class="quiz-json">[{"q": "Which component actually runs Java bytecode?", "o": ["javac", "JVM", "JDK", "The operating system directly"], "a": 1, "w": "javac compiles source to bytecode; the JVM executes that bytecode."}, {"q": "What does <code>17 % 5 + 17 / 5<\/code> evaluate to?", "o": ["5", "6", "5.4", "2"], "a": 0, "w": "17 % 5 = 2 and 17 / 5 = 3 (integer division), so the result is 5."}, {"q": "Which line does NOT compile?", "o": ["long n = 5;", "double d = 3;", "int i = 3.0;", "char c = 65;"], "a": 2, "w": "Narrowing from double to int needs an explicit cast: (int) 3.0."}, {"q": "Without break statements, a switch will…", "o": ["stop after the first matching case", "fall through into the following cases", "refuse to compile", "run only the default case"], "a": 1, "w": "Execution continues into the next case labels until a break or the end of the switch."}, {"q": "Which pillar of OOP hides an object’s data behind methods?", "o": ["Inheritance", "Polymorphism", "Encapsulation", "Compilation"], "a": 2, "w": "Encapsulation keeps fields private and exposes controlled methods."}]</script></div>
 </div></section>
-<section class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Summary</p><h2>Summary</h2><ul class="sumlist"><li>OOP organises programs as objects that bundle data with behaviour; structured programming separates functions from data.</li><li>javac compiles .java to bytecode; the JVM runs bytecode on any platform.</li><li>Eight primitives: byte, short, int, long, float, double, char, boolean. Everything else is an object.</li><li>int / int is integer division; casting narrows with truncation or wrap-around.</li><li>if-else checks conditions top-down; switch compares one value against constants and falls through without break.</li></ul><div class="nextcard"><a class="btn pri" href="02-loops.html">Next: Iterative Statements</a><a class="btn" href="../practice.html#t1">More practice</a><a class="btn" href="../reference.html">Quick reference</a><a class="btn" href="../index.html">All topics</a></div>
 </div></section>
 </main>
@@ -236,6 +252,7 @@ else
 </footer>
 <aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this topic</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
 <noscript><p style="padding:20px">This lesson needs JavaScript for the slides and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
 <script src="../js/core.js"></script>
 <script src="../js/art.js"></script>
 <script src="../js/java.js"></script>

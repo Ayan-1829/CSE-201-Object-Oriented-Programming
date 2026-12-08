@@ -109,3 +109,8 @@ I18N_BN_ADD({
 "Java does the same with <code>println(5)</code>, <code>println(\"hi\")</code> and <code>println(3.14)</code>: one name, many methods, picked by the arguments. That is <b>overloading</b>. Then there is the method that calls itself, like two mirrors facing each other.": "Java-ও তা-ই করে <code>println(5)</code>, <code>println(\"hi\")</code> আর <code>println(3.14)</code> দিয়ে: একটি নাম, অনেক method, argument দেখে বাছাই। এটাই <b>overloading</b>। তারপর আছে এমন method, যা নিজেকেই call করে, মুখোমুখি দুটি আয়নার মতো।",
 "This topic covers overloading, passing objects to methods and recursion.": "এই topic-এ আছে overloading, method-এ object পাঠানো আর recursion।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

@@ -126,3 +126,8 @@ I18N_BN_ADD({
 "An array keeps all 60 marks under one name, each reached by an index, so one loop can find the highest, the average or sort them all. Careful, though: arrays are objects, so “copying” one can leave two names pointing at the same marks.": "array 60টি নম্বরই একটি নামে রাখে, প্রতিটিতে পৌঁছানো যায় index দিয়ে, তাই একটি loop-ই সর্বোচ্চ, গড় বের করতে বা সব sort করতে পারে। তবে সাবধান: array হলো object, তাই একটিকে “কপি” করলে দুটি নাম একই নম্বরগুলোকে নির্দেশ করতে পারে।",
 "This topic covers arrays, sorting and searching.": "এই topic-এ আছে array, sorting আর searching।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

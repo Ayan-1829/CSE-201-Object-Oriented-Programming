@@ -38,6 +38,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
 </head>
 <body class="deck-page">
 <div class="sr-only" id="live" aria-live="polite"></div>
@@ -52,24 +53,24 @@
 </header>
 <div class="deck-progress"><i id="progress-fill"></i></div>
 <main class="deck" id="deck">
-<section class="slide title-slide" data-title="Packages &amp; Interfaces" aria-label="Packages &amp; Interfaces" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide title-slide" data-title="Packages &amp; Interfaces" aria-label="Packages &amp; Interfaces" tabindex="-1"><div class="slide-inner">
 <span class="topic-art" data-art="9" aria-hidden="true"></span>
 <span class="badge big">9</span>
 <p class="kicker">Topic 9 of 13 · Lectures 13–14</p>
 <h1>Packages & Interfaces</h1>
 <p class="lead">Organising classes into packages, how access modifiers work across packages, defining and implementing interfaces, default and static interface methods, and choosing between interfaces and abstract classes.</p>
-<div class="row"><a class="btn pri" href="#s=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
+<div class="row"><a class="btn pri" href="#n=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
 </div></section>
-<section class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">The accounts office must pay a teacher, an electricity bill and a tea stall. They have nothing in common — except that each one wants money.</p><p>Nobody should be forced to inherit from a tea stall. Instead, each class promises through an <b>interface</b> that it has <code>getPayment()</code>, and one loop pays them all. The loop trusts the promise, not the family tree.</p><p>First we organise classes into <b>packages</b>, and see how packages change what <code>protected</code> and default access mean.</p></div>
 </div></section>
-<section class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Outline · Lectures 13–14</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#s=4">Packages and import</a></li><li><a href="#s=6">Access protection</a></li><li><a href="#s=8">Defining and implementing interfaces</a></li><li><a href="#s=12">Multiple interfaces</a></li><li><a href="#s=15">Interfaces vs. classes</a></li></ol>
+<section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Outline · Lectures 13–14</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Packages and import</a></li><li><a href="#n=6">Access protection</a></li><li><a href="#n=8">Defining and implementing interfaces</a></li><li><a href="#n=12">Multiple interfaces</a></li><li><a href="#n=16">Interfaces vs. classes</a></li></ol>
 </div></section>
-<section class="slide " data-title="Packages" aria-label="Packages" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Packages" aria-label="Packages" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 1 of 5</p><h2>Packages</h2><figure class="fig" data-fig="pkg-tree"><figcaption>Package names mirror the folder structure. Reverse domain names keep them unique.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Packages (continued)" aria-label="Packages (continued)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Packages (continued)" aria-label="Packages (continued)" tabindex="-1"><div class="slide-inner">
 <h2>Packages</h2><pre class="code small-code">// file: src/bd/edu/green/cse/model/Student.java
 package bd.edu.green.cse.model;   // first line
 
@@ -80,19 +81,19 @@ package bd.edu.green.cse.app;
 import bd.edu.green.cse.model.Student;   // one class
 import java.util.*;                      // whole package
 
-public class Main { ... }</pre><ul><li>A package groups related classes and gives them a <b>namespace</b>: two classes may both be called <code>Date</code> in different packages.</li><li><code>java.lang</code> (String, Math, System) is imported automatically.</li><li>Compile and run from the <code>src</code> folder using the full package path and name.</li></ul>
+public class Main { ... }</pre><ul><li>A package groups related classes and gives them a <b>namespace</b>: two classes may both be called <code>Date</code> in different packages.</li><li><code>java.lang</code> (String, Math, System) is imported automatically.</li><li data-lv="2">Compile and run from the <code>src</code> folder using the full package path and name.</li></ul>
 </div></section>
 
-<section class="slide " data-title="Access protection across packages" aria-label="Access protection across packages" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Access protection across packages" aria-label="Access protection across packages" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 2 of 5</p><h2>Access protection across packages</h2><div class="scrollx"><table class="doc"><thead><tr><th>Access from…</th><th>private</th><th>default</th><th>protected</th><th>public</th></tr></thead><tbody><tr><td>the same class</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>another class in the same package</td><td>✗</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>a subclass in the same package</td><td>✗</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>a subclass in another package</td><td>✗</td><td>✗</td><td>✓</td><td>✓</td></tr><tr><td>an unrelated class in another package</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td></tr></tbody></table></div><div class="callout"><b>Subtle point:</b> A subclass in another package can use an inherited protected member through <code>this</code> (or its own type), but not through a reference to a plain superclass object.</div>
 </div></section>
-<section class="slide " data-title="Access-modifier checker" aria-label="Access-modifier checker" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Access-modifier checker" aria-label="Access-modifier checker" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>Access-modifier checker</h2><div data-demo="access"></div>
 </div></section>
-<section class="slide " data-title="Interfaces" aria-label="Interfaces" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Interfaces" aria-label="Interfaces" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 3 of 5</p><h2>Interfaces</h2><figure class="fig" data-fig="uml-iface"><figcaption>UML: a dashed line with a hollow triangle means “implements”.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Interfaces (continued)" aria-label="Interfaces (continued)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Interfaces (continued)" aria-label="Interfaces (continued)" tabindex="-1"><div class="slide-inner">
 <h2>Interfaces</h2><pre class="code small-code">interface Payable {
     double getPayment();          // public abstract
 }
@@ -101,22 +102,25 @@ class Invoice implements Payable {
     Invoice(int q, double p) { qty = q; price = p; }
     @Override
     public double getPayment() { return qty * price; }
-}</pre><ul><li>An interface declares <b>what</b> a class can do; implementing classes decide <b>how</b>.</li><li>Interface methods are <code>public abstract</code> by default; fields are <code>public static final</code> constants.</li><li>You cannot create an object of an interface, but you can use it as a <b>type</b>: <code>Payable p = new Invoice(3, 250);</code></li></ul>
+}</pre><ul><li>An interface declares <b>what</b> a class can do; implementing classes decide <b>how</b>.</li><li data-lv="2">Interface methods are <code>public abstract</code> by default; fields are <code>public static final</code> constants.</li><li>You cannot create an object of an interface, but you can use it as a <b>type</b>: <code>Payable p = new Invoice(3, 250);</code></li></ul>
 </div></section>
 
-<section class="slide " data-title="Trace: paying through an interface" aria-label="Trace: paying through an interface" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: paying through an interface" aria-label="Trace: paying through an interface" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: paying through an interface</h2><p class="muted">The array’s type is <code>Payable[]</code>, yet each call runs the method of the real object.</p>
 </div></section>
-<section class="slide " data-title="Trace: paying through an interface (cont.)" aria-label="Trace: paying through an interface (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: paying through an interface (cont.)" aria-label="Trace: paying through an interface (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: paying through an interface (cont.)</h2><div data-trace="t9-iface"></div>
 </div></section>
-<section class="slide " data-title="Interface contract checker" aria-label="Interface contract checker" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Interface contract checker" aria-label="Interface contract checker" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>Interface contract checker</h2><div data-demo="iface"></div>
 </div></section>
-<section class="slide " data-title="Multiple interfaces" aria-label="Multiple interfaces" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Programming to an interface" aria-label="Programming to an interface" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Interactive</p><h2>Programming to an interface</h2><ul><li>Declare variables, parameters and return types with the <b>interface</b>, and name the concrete class only where the object is created: <code>List&lt;String&gt; names = new ArrayList&lt;&gt;();</code></li><li>Then switching to <code>LinkedList</code> or a thread-safe list changes one line.</li><li><b>Dependency inversion</b> (the D in SOLID): high-level code depends on interfaces, and low-level details implement them. A <code>ReportService</code> takes a <code>Storage</code> interface, not a <code>MySqlStorage</code>.</li><li>Benefits: tests can pass a fake <code>Storage</code>; frameworks (Spring) can inject the real one; teams can work on both sides of an interface at once.</li><li>The <b>Interface Segregation Principle</b>: many small interfaces (Readable, Closeable) beat one large one that forces classes to implement methods they don’t need.</li></ul>
+</div></section>
+<section data-lv="2" class="slide " data-title="Multiple interfaces" aria-label="Multiple interfaces" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 4 of 5</p><h2>Multiple interfaces</h2><figure class="fig" data-fig="iface-multi"><figcaption>A class extends one class but may implement any number of interfaces.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Multiple interfaces (cont.)" aria-label="Multiple interfaces (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Multiple interfaces (cont.)" aria-label="Multiple interfaces (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 4 of 5</p><h2>Multiple interfaces (cont.)</h2><div class="cols "><div><pre class="code small-code">interface Flyable   { void fly(); }
 interface Swimmable { void swim(); }
 class Bird { void layEggs() { } }
@@ -126,9 +130,9 @@ class Duck extends Bird implements Flyable, Swimmable {
     public void swim() { System.out.println(&quot;Duck swims&quot;); }
 }
 Flyable f = new Duck();   f.fly();
-Swimmable s = new Duck(); s.swim();</pre></div><div><ul><li>No diamond problem: interfaces (traditionally) carry no state and no competing method bodies.</li><li>Interfaces can extend other interfaces: <code>interface Amphibious extends Flyable, Swimmable {}</code>.</li></ul></div></div>
+Swimmable s = new Duck(); s.swim();</pre></div><div><ul><li>No diamond problem: interfaces (traditionally) carry no state and no competing method bodies.</li><li data-lv="2">Interfaces can extend other interfaces: <code>interface Amphibious extends Flyable, Swimmable {}</code>.</li></ul></div></div>
 </div></section>
-<section class="slide " data-title="default, static and private interface methods" aria-label="default, static and private interface methods" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="default, static and private interface methods" aria-label="default, static and private interface methods" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Code example</p><h2>default, static and private interface methods</h2>interface Greeter {
     String name();                               // abstract
     default String greet() {                     // Java 8
@@ -148,17 +152,23 @@ class Teacher implements Greeter {
 System.out.println(Greeter.of(&quot;Ayan&quot;).greet());
 System.out.println(new Teacher().greet());<div class="console"><div class="console-h">Output</div><pre class="console-body">Hello, *Ayan*
 Good morning, Sir</pre></div><ul><li><b>default</b> methods add behaviour to an interface without breaking existing implementing classes.</li><li><b>static</b> methods are helpers called on the interface name.</li><li><b>private</b> methods share code between default methods.</li></ul>
+</div></section><section class="slide lv-x" data-lv="3" data-title="default, static and private interface methods — in depth" aria-label="default, static and private interface methods — in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Code example</p><h2>default, static and private interface methods — in depth</h2><p>Default methods were added in Java 8 for one reason: to add <code>forEach</code>, <code>stream</code>, <code>removeIf</code> and others to <code>Collection</code> without breaking every class that already implemented it. Conflict rules: a class method always wins over a default; a more specific interface wins over a less specific one; otherwise the class must override and choose with <code>X.super.m()</code>.</p>
 </div></section>
-<section class="slide " data-title="Trace: default, static and private methods" aria-label="Trace: default, static and private methods" tabindex="-1"><div class="slide-inner">
+
+<section data-lv="2" class="slide " data-title="Trace: default, static and private methods" aria-label="Trace: default, static and private methods" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: default, static and private methods</h2><p class="muted">Which method body actually runs? The lambda object gets the default greet(); Teacher overrides it.</p>
 </div></section>
-<section class="slide " data-title="Trace: default, static and private methods (cont.)" aria-label="Trace: default, static and private methods (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: default, static and private methods (cont.)" aria-label="Trace: default, static and private methods (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: default, static and private methods (cont.)</h2><div data-trace="t9-default"></div>
 </div></section>
-<section class="slide " data-title="Interface vs abstract class" aria-label="Interface vs abstract class" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Interface vs abstract class" aria-label="Interface vs abstract class" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 5 of 5</p><h2>Interface vs abstract class</h2><div class="scrollx"><table class="doc"><thead><tr><th></th><th>Interface</th><th>Abstract class</th></tr></thead><tbody><tr><td>Keyword</td><td><code>implements</code> (many)</td><td><code>extends</code> (only one)</td></tr><tr><td>Fields</td><td>Only public static final constants</td><td>Any fields, with any access</td></tr><tr><td>Constructors</td><td>None</td><td>Yes (called by subclasses)</td></tr><tr><td>Methods</td><td>abstract, default, static, private</td><td>abstract and concrete, any access</td></tr><tr><td>Relationship</td><td>“can do” — a capability (Comparable, Runnable)</td><td>“is a” — a common base with shared state</td></tr><tr><td>Use when</td><td>Unrelated classes share a role</td><td>Related classes share code and fields</td></tr></tbody></table></div>
 </div></section>
-<section class="slide " data-title="A library interface: Comparable" aria-label="A library interface: Comparable" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Functional interfaces in java.util.function" aria-label="Functional interfaces in java.util.function" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 5 of 5</p><h2>Functional interfaces in java.util.function</h2><div class="scrollx"><table class="doc"><thead><tr><th>Interface</th><th>Method</th><th>Shape</th><th>Example</th></tr></thead><tbody><tr><td><code>Supplier&lt;T&gt;</code></td><td><code>T get()</code></td><td>() → T</td><td><code>() -&gt; new ArrayList&lt;&gt;()</code></td></tr><tr><td><code>Consumer&lt;T&gt;</code></td><td><code>void accept(T)</code></td><td>T → nothing</td><td><code>s -&gt; System.out.println(s)</code></td></tr><tr><td><code>Function&lt;T,R&gt;</code></td><td><code>R apply(T)</code></td><td>T → R</td><td><code>String::length</code></td></tr><tr><td><code>Predicate&lt;T&gt;</code></td><td><code>boolean test(T)</code></td><td>T → boolean</td><td><code>s -&gt; s.isEmpty()</code></td></tr><tr><td><code>BiFunction&lt;T,U,R&gt;</code></td><td><code>R apply(T, U)</code></td><td>(T, U) → R</td><td><code>Math::max</code></td></tr></tbody></table></div><ul><li><code>@FunctionalInterface</code> asks the compiler to check that an interface has exactly one abstract method.</li><li>Primitive versions (<code>IntPredicate</code>, <code>ToIntFunction</code>) avoid boxing. These interfaces are what streams and most modern APIs take as parameters.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="A library interface: Comparable" aria-label="A library interface: Comparable" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Code example</p><h2>A library interface: Comparable</h2>import java.util.Arrays;
 
 class Student implements Comparable&lt;Student&gt; {
@@ -174,36 +184,47 @@ Student[] list = { new Student(&quot;Rahim&quot;, 3.15), new Student(&quot;Sadia
                    new Student(&quot;Nabila&quot;, 3.47) };
 Arrays.sort(list);                           // uses compareTo
 System.out.println(Arrays.toString(list));<div class="console"><div class="console-h">Output</div><pre class="console-body">[Sadia 3.91, Nabila 3.47, Rahim 3.15]</pre></div><p>Because Student implements <code>Comparable</code>, the library’s <code>Arrays.sort</code> can order students without knowing anything else about them.</p>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p><code>compareTo</code> must be consistent: sgn(a.compareTo(b)) = −sgn(b.compareTo(a)), transitive, and ideally consistent with <code>equals</code> — <code>BigDecimal("1.0")</code> and <code>BigDecimal("1.00")</code> are not equal but compare as 0, so a TreeSet keeps one and a HashSet keeps both. Never write <code>return this.x - other.x;</code>: it overflows for large values. Use <code>Integer.compare(x, other.x)</code>.</p></div></div></section>
+<section class="slide lv-x" data-lv="3" data-title="Comparator: many orderings for one class" aria-label="Comparator: many orderings for one class" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Code example</p><h2>Comparator: many orderings for one class</h2><div class="cols "><div><pre class="code small-code">List&lt;Student&gt; list = ...;
+// by CGPA, highest first, then by name
+list.sort(Comparator
+    .comparingDouble(Student::getCgpa).reversed()
+    .thenComparing(Student::getName));
+
+// nulls last
+list.sort(Comparator.nullsLast(
+    Comparator.comparing(Student::getName)));</pre></div><div><ul><li><code>Comparable</code> gives a class one <b>natural order</b>; a <code>Comparator</code> is a separate object for any other order.</li><li>Comparator is a <b>functional interface</b>, so a lambda or method reference is enough; the static and default methods (<code>comparing</code>, <code>reversed</code>, <code>thenComparing</code>) build complex orders without writing compare logic.</li><li>It is the <b>Strategy</b> pattern: the sort algorithm stays the same, and the comparison strategy is passed in.</li></ul></div></div>
 </div></section>
-<section class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 1 of 3</p><h2>Worked example 1</h2><div class="ex"><div class="qq">Why does this not compile? <code>interface Shape { double area(); }  class Sq implements Shape { double area() { return 4; } }</code></div><details class="reveal"><summary>Show the solution</summary><div class="ans">Interface methods are public; <code>area()</code> in Sq has default (package) access, which is weaker. Write <code>public double area()</code>.</div></details></div>
 </div></section>
-<section class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 2 of 3</p><h2>Worked example 2</h2><div class="ex"><div class="qq">A class <code>Robot</code> must be both <code>Movable</code> and <code>Chargeable</code>, and it already extends <code>Machine</code>. Write the header.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><pre class="code nonum">class Robot extends Machine implements Movable, Chargeable { ... }</pre>extends comes first; any number of interfaces follow implements.</div></details></div>
 </div></section>
-<section class="slide " data-title="Worked example 3" aria-label="Worked example 3" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Worked example 3" aria-label="Worked example 3" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 3 of 3</p><h2>Worked example 3</h2><div class="ex"><div class="qq">What does this print? <code>interface I { int X = 10; }  class A implements I { }  System.out.println(A.X + I.X);</code></div><details class="reveal"><summary>Show the solution</summary><div class="ans"><b>20</b>. X is a public static final constant inherited by A.</div></details></div>
 </div></section>
-<section class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (1 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">1. What is the purpose of the package statement and where must it appear?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">It puts the class in a named package (a namespace and folder); it must be the first statement in the file (only comments may come before it).</div></details></div><div class="ex"><div class="qq">2. A field is declared with no modifier in package <code>a</code>. Can a subclass in package <code>b</code> use it?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">No — default access is package-only. It would need to be protected or public.</div></details></div><div class="ex"><div class="qq">3. Write an interface <code>Resizable</code> with <code>void resize(double factor)</code> and implement it in <code>Circle</code>.</div><details class="reveal"><summary>Show the answer</summary><div class="ans"><pre class="code nonum">interface Resizable { void resize(double factor); }
 class Circle implements Resizable {
     private double r;
     public void resize(double f) { r *= f; }
 }</pre></div></details></div>
 </div></section>
-<section class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">4. Can an interface have a constructor? A field that changes?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">No constructor. Fields are implicitly public static final constants, so they cannot change.</div></details></div><div class="ex"><div class="qq">5. Give one reason to prefer an interface over an abstract class.</div><details class="reveal"><summary>Show the answer</summary><div class="ans">A class can implement many interfaces but extend only one class; interfaces let unrelated classes share a role.</div></details></div><div class="ex"><div class="qq">6. What happens if a class implements two interfaces that both have <code>default void hello()</code>?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">Compile error unless the class overrides hello(); inside it can pick one with <code>A.super.hello()</code>.</div></details></div>
 </div></section>
-<section class="slide " data-title="Play: Does It Compile?" aria-label="Play: Does It Compile?" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Play: Does It Compile?" aria-label="Play: Does It Compile?" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game</p><h2>Play: Does It Compile?</h2><div data-demo="compiles"></div>
 </div></section>
-<section class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game</p><h2>Play: Code Arcade</h2><div data-demo="code-arcade"></div>
 </div></section>
-<section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="9"></div><script type="application/json" class="quiz-json">[{"q": "Which package is imported automatically?", "o": ["java.util", "java.io", "java.lang", "java.awt"], "a": 2, "w": "java.lang (String, Math, System, …) is always available."}, {"q": "Interface fields are implicitly…", "o": ["private", "protected", "public static final", "instance variables"], "a": 2, "w": "They are constants."}, {"q": "A class may implement…", "o": ["exactly one interface", "any number of interfaces", "interfaces only if it extends Object explicitly", "no interfaces if it is abstract"], "a": 1, "w": "implements A, B, C is allowed."}, {"q": "Which access level allows a subclass in another package but not an unrelated class there?", "o": ["private", "default", "protected", "public"], "a": 2, "w": "protected = package + subclasses."}, {"q": "Which of these can an interface NOT have?", "o": ["default methods", "static methods", "constructors", "constants"], "a": 2, "w": "Interfaces have no constructors because they cannot be instantiated."}]</script></div>
 </div></section>
-<section class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Summary</p><h2>Summary</h2><ul class="sumlist"><li>Packages group classes into namespaces that mirror folders; import brings in names from other packages.</li><li>Across packages only public (and protected, for subclasses) members are reachable.</li><li>An interface is a contract of public methods; classes implement it and can implement many.</li><li>Interfaces may have default, static and private methods, and constants — but no instance fields or constructors.</li><li>Interface = can-do role for unrelated classes; abstract class = is-a base that shares code and state.</li></ul><div class="nextcard"><a class="btn pri" href="10-exception-handling.html">Next: Exception Handling</a><a class="btn" href="../practice.html#t9">More practice</a><a class="btn" href="../reference.html">Quick reference</a><a class="btn" href="../index.html">All topics</a></div>
 </div></section>
 </main>
@@ -214,6 +235,7 @@ class Circle implements Resizable {
 </footer>
 <aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this topic</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
 <noscript><p style="padding:20px">This lesson needs JavaScript for the slides and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
 <script src="../js/core.js"></script>
 <script src="../js/art.js"></script>
 <script src="../js/java.js"></script>

@@ -38,6 +38,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <!-- book --><link rel="stylesheet" href="../css/book.css"><!-- /book -->
+<!-- levels --><link rel="stylesheet" href="../css/levels.css"><!-- /levels -->
 </head>
 <body class="deck-page">
 <div class="sr-only" id="live" aria-live="polite"></div>
@@ -52,24 +53,24 @@
 </header>
 <div class="deck-progress"><i id="progress-fill"></i></div>
 <main class="deck" id="deck">
-<section class="slide title-slide" data-title="Classes, Objects &amp; Encapsulation" aria-label="Classes, Objects &amp; Encapsulation" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide title-slide" data-title="Classes, Objects &amp; Encapsulation" aria-label="Classes, Objects &amp; Encapsulation" tabindex="-1"><div class="slide-inner">
 <span class="topic-art" data-art="4" aria-hidden="true"></span>
 <span class="badge big">4</span>
 <p class="kicker">Topic 4 of 13 · Lectures 4–6</p>
 <h1>Classes, Objects & Encapsulation</h1>
 <p class="lead">Defining classes, creating objects with new, protecting data with encapsulation, writing constructors, using this, and how Java garbage-collects unused objects.</p>
-<div class="row"><a class="btn pri" href="#s=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
+<div class="row"><a class="btn pri" href="#n=2">Start</a><a class="btn" href="../index.html">All topics</a></div>
 </div></section>
-<section class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Why this matters" aria-label="Why this matters" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">Two friends share one Netflix account. One renames the profile to “Batman”. The next evening the other wonders why he is Batman.</p><p>That is <code>Student s2 = s1;</code> — two names, one object. Change <code>s2</code>’s CGPA and <code>s1</code>’s changes too. Telling an object apart from a reference to it is the most important idea in Java.</p><p>This topic builds classes from scratch: fields, methods, constructors, private fields, <code>this</code> and garbage collection.</p></div>
 </div></section>
-<section class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Outline · Lectures 4–6</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#s=4">Class and object</a></li><li><a href="#s=4">Fields and methods</a></li><li><a href="#s=6">Constructors</a></li><li><a href="#s=7">Garbage collection</a></li><li><a href="#s=8">Encapsulation: private fields, getters and setters</a></li><li><a href="#s=11">Instance variable hiding and this</a></li></ol>
+<section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Outline · Lectures 4–6</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Class and object</a></li><li><a href="#n=4">Fields and methods</a></li><li><a href="#n=6">Constructors</a></li><li><a href="#n=7">Garbage collection</a></li><li><a href="#n=9">Encapsulation: private fields, getters and setters</a></li><li><a href="#n=12">Instance variable hiding and this</a></li></ol>
 </div></section>
-<section class="slide " data-title="Class and object" aria-label="Class and object" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Class and object" aria-label="Class and object" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 1 of 6</p><h2>Class and object</h2><figure class="fig class-object-visual"><img class="class-object-image" src="../img/class-to-objects.svg" alt="A Student class blueprint produces two distinct student objects, Ann and Bob, each with their own name, ID and CGPA."><figcaption>One class describes the fields; each call to <code>new Student()</code> creates an object with its own values.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Class and object (cont.)" aria-label="Class and object (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Class and object (cont.)" aria-label="Class and object (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 1 of 6</p><h2>Class and object (cont.)</h2><pre class="code small-code">public class Student {
     // fields (instance variables)
     private String name;
@@ -82,29 +83,32 @@
     }
 }</pre><ul><li>A <b>class</b> is a blueprint: it declares fields (state) and methods (behaviour).</li><li>An <b>object</b> is an instance created at run time with <code>new</code>; each object has its own copy of the fields.</li></ul>
 </div></section>
-<section class="slide " data-title="Creating objects: new and references" aria-label="Creating objects: new and references" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Creating objects: new and references" aria-label="Creating objects: new and references" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 2 of 6</p><h2>Creating objects: new and references</h2><pre class="code small-code">Student s1 = new Student(&quot;Ann&quot;, 101);
 Student s2 = new Student(&quot;Bob&quot;, 102);
 Student s3 = s1;          // no new object!
 
 s3.setCgpa(3.9);          // changes Ann</pre><ol><li><code>new</code> allocates the object on the <b>heap</b> and sets default field values.</li><li>The <b>constructor</b> runs to initialise it.</li><li>new returns a <b>reference</b>, stored in the variable on the <b>stack</b>.</li></ol>
-</div></section>
-<section class="slide " data-title="Creating objects: new and references (cont.)" aria-label="Creating objects: new and references (cont.)" tabindex="-1"><div class="slide-inner">
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>What <code>new Student("Ann", 101)</code> really does: (1) load and initialise the class if this is its first use; (2) allocate the object — usually a pointer bump in the thread’s own allocation buffer (TLAB), so it costs a few nanoseconds; (3) zero all fields; (4) run field initialisers and the constructor. The JIT’s <b>escape analysis</b> can skip the heap entirely for an object that never leaves a method.</p></div></div></section>
+<section data-lv="1" class="slide " data-title="Creating objects: new and references (cont.)" aria-label="Creating objects: new and references (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 2 of 6</p><h2>Creating objects: new and references (cont.)</h2><figure class="fig" data-fig="obj-refs"><figcaption>Two objects, three references: s1 and s3 are aliases.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Trace: constructing objects" aria-label="Trace: constructing objects" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Stack and heap, in depth" aria-label="Stack and heap, in depth" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 2 of 6</p><h2>Stack and heap, in depth</h2><div class="cols "><div><ul><li>Every method call gets a <b>stack frame</b>: its parameters and local variables. Primitive locals hold values; object locals hold <b>references</b>.</li><li>Objects always live on the <b>heap</b>, shared by all threads. Each object has a header (12–16 bytes: class pointer, hash code, lock bits) plus its fields, padded to 8 bytes.</li><li>A <code>Student</code> with a String, an int and a double takes about 32 bytes — plus the String object and its character array.</li></ul></div><div><ul><li>When the method returns, its frame disappears; objects it created survive as long as something still refers to them.</li><li>Each thread has its own stack (default 512 KB–1 MB): deep recursion overflows it long before the heap is full.</li><li>Tools: <code>jcmd &lt;pid&gt; GC.class_histogram</code> counts objects per class; the JOL library prints the exact layout of an object.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Trace: constructing objects" aria-label="Trace: constructing objects" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: constructing objects</h2><p class="muted">Watch the heap: each <code>new</code> creates a fresh Student, then the constructor fills in its fields through <code>this</code>.</p>
 </div></section>
-<section class="slide " data-title="Trace: constructing objects (cont.)" aria-label="Trace: constructing objects (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: constructing objects (cont.)" aria-label="Trace: constructing objects (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: constructing objects (cont.)</h2><div data-trace="t4-ctor"></div>
 </div></section>
-<section class="slide " data-title="Object factory" aria-label="Object factory" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Object factory" aria-label="Object factory" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>Object factory</h2><div data-demo="objects"></div>
 </div></section>
-<section class="slide " data-title="Encapsulation" aria-label="Encapsulation" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Encapsulation" aria-label="Encapsulation" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 3 of 6</p><h2>Encapsulation</h2><figure class="fig" data-fig="capsule"><figcaption>Outside code cannot touch the private fields; it must go through the public methods.</figcaption></figure>
 </div></section>
-<section class="slide " data-title="Encapsulation (continued)" aria-label="Encapsulation (continued)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Encapsulation (continued)" aria-label="Encapsulation (continued)" tabindex="-1"><div class="slide-inner">
 <h2>Encapsulation</h2><pre class="code small-code">public class Account {
     private double balance;        // hidden
 
@@ -118,10 +122,13 @@ s3.setCgpa(3.9);          // changes Ann</pre><ol><li><code>new</code> allocates
         balance += amt;
     }
 }
-// acc.balance = -500;   ✗ compile error: private</pre><ul><li>Make fields <code>private</code>; provide <code>public</code> <b>getters</b> and <b>setters</b> only where needed.</li><li>Setters can <b>validate</b>, so an object can never get into an invalid state.</li><li>You can change the inside later without breaking code that uses the class.</li></ul>
+// acc.balance = -500;   ✗ compile error: private</pre><ul><li>Make fields <code>private</code>; provide <code>public</code> <b>getters</b> and <b>setters</b> only where needed.</li><li>Setters can <b>validate</b>, so an object can never get into an invalid state.</li><li data-lv="2">You can change the inside later without breaking code that uses the class.</li></ul>
 </div></section>
 
-<section class="slide " data-title="Constructors" aria-label="Constructors" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="Designing a class well: invariants and immutability" aria-label="Designing a class well: invariants and immutability" tabindex="-1"><div class="slide-inner">
+<p class="kicker">In depth</p><h2>Designing a class well: invariants and immutability</h2><ul><li>An <b>invariant</b> is a rule that is true for every object at every moment the outside world can see it: “balance ≥ 0”, “start date ≤ end date”.</li><li>The constructor must establish it; every public method must preserve it. Private fields are what make that possible — no one else can break the rule.</li><li><b>Immutable objects</b> (all fields final, no setters, like String) keep their invariant forever, are safe to share between threads, and work as map keys.</li><li><b>Defensive copies</b>: if a constructor takes an array or a Date, copy it — otherwise the caller still holds a reference and can change your “private” data.</li><li>Don’t add a getter and setter for every field by reflex: a setter for every field is just a public field with extra steps.</li></ul>
+</div></section>
+<section data-lv="1" class="slide " data-title="Constructors" aria-label="Constructors" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 4 of 6</p><h2>Constructors</h2><div class="cols "><div><pre class="code small-code">public class Student {
     private String name;
     private int id;
@@ -133,9 +140,9 @@ s3.setCgpa(3.9);          // changes Ann</pre><ol><li><code>new</code> allocates
         name = n;
         id = i;
     }
-}</pre></div><div><ul><li>Same name as the class, <b>no return type</b> (not even void).</li><li>Runs automatically once, when <code>new</code> creates the object.</li><li>If you write <b>no</b> constructor, Java adds a default no-arg one. If you write <b>any</b> constructor, that default disappears — so <code>new Student()</code> would then fail unless you write it yourself.</li><li>Fields not set by the constructor keep their defaults (0, false, null).</li></ul></div></div>
+}</pre></div><div><ul><li>Same name as the class, <b>no return type</b> (not even void).</li><li>Runs automatically once, when <code>new</code> creates the object.</li><li>If you write <b>no</b> constructor, Java adds a default no-arg one. If you write <b>any</b> constructor, that default disappears — so <code>new Student()</code> would then fail unless you write it yourself.</li><li data-lv="2">Fields not set by the constructor keep their defaults (0, false, null).</li></ul></div></div>
 </div></section>
-<section class="slide " data-title="Instance variable hiding and this" aria-label="Instance variable hiding and this" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Instance variable hiding and this" aria-label="Instance variable hiding and this" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 5 of 6</p><h2>Instance variable hiding and this</h2><div class="cols "><div><pre class="code small-code" data-mark="4">class Box {
     int width;
     Box(int width) {
@@ -147,26 +154,29 @@ class Box2 {
     Box2(int width) {
         this.width = width;  // ✓ field = parameter
     }
-}</pre></div><div><ul><li>A parameter or local variable with the same name as a field <b>hides</b> the field inside that method.</li><li><code>this</code> is a reference to the current object, so <code>this.width</code> always means the field.</li><li>Other uses: <code>this(...)</code> calls another constructor; <code>return this;</code> allows chaining; passing <code>this</code> to another method.</li></ul></div></div>
+}</pre></div><div><ul><li>A parameter or local variable with the same name as a field <b>hides</b> the field inside that method.</li><li><code>this</code> is a reference to the current object, so <code>this.width</code> always means the field.</li><li data-lv="2">Other uses: <code>this(...)</code> calls another constructor; <code>return this;</code> allows chaining; passing <code>this</code> to another method.</li></ul></div></div>
 </div></section>
-<section class="slide " data-title="Trace: the hiding bug" aria-label="Trace: the hiding bug" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: the hiding bug" aria-label="Trace: the hiding bug" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: the hiding bug</h2><p class="muted">Both constructors receive 7. Watch which object’s field actually becomes 7.</p>
 </div></section>
-<section class="slide " data-title="Trace: the hiding bug (cont.)" aria-label="Trace: the hiding bug (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: the hiding bug (cont.)" aria-label="Trace: the hiding bug (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: the hiding bug (cont.)</h2><div data-trace="t4-shadow"></div>
 </div></section>
-<section class="slide " data-title="Garbage collection" aria-label="Garbage collection" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Concept 6 of 6</p><h2>Garbage collection</h2><figure class="fig" data-fig="gc-fig"><figcaption>An object that no variable refers to is unreachable, so the garbage collector may reclaim its memory.</figcaption></figure><ul><li>Java has no <code>delete</code>: the <b>garbage collector</b> (GC) frees memory automatically.</li><li>An object becomes <b>eligible</b> when nothing reachable refers to it: <code>s = null;</code>, reassigning the variable, or the variable going out of scope.</li><li>You cannot control <i>when</i> GC runs; <code>System.gc()</code> is only a request.</li><li><code>finalize()</code> is deprecated — use try-with-resources to release files and connections.</li></ul>
+<section data-lv="1" class="slide " data-title="Garbage collection" aria-label="Garbage collection" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Concept 6 of 6</p><h2>Garbage collection</h2><figure class="fig" data-fig="gc-fig"><figcaption>An object that no variable refers to is unreachable, so the garbage collector may reclaim its memory.</figcaption></figure><ul><li>Java has no <code>delete</code>: the <b>garbage collector</b> (GC) frees memory automatically.</li><li>An object becomes <b>eligible</b> when nothing reachable refers to it: <code>s = null;</code>, reassigning the variable, or the variable going out of scope.</li><li data-lv="2">You cannot control <i>when</i> GC runs; <code>System.gc()</code> is only a request.</li><li data-lv="2"><code>finalize()</code> is deprecated — use try-with-resources to release files and connections.</li></ul>
 
-<div class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/ram.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">RAM</span></a></div>
+<div data-lv="2" class="applinks" role="group" aria-label="Explore further"><span class="al-h">Explore further</span><a class="al al-itc" href="https://ayan-1829.github.io/inside-the-computer/parts/ram.html" target="_blank" rel="noopener"><span class="al-app">Inside the Computer</span><span class="al-t">RAM</span></a></div>
 </div></section>
-<section class="slide " data-title="Trace: which objects become garbage?" aria-label="Trace: which objects become garbage?" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: which objects become garbage?" aria-label="Trace: which objects become garbage?" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: which objects become garbage?</h2><p class="muted">Objects turn grey with a dashed border as soon as no reference reaches them.</p>
 </div></section>
-<section class="slide " data-title="Trace: which objects become garbage? (cont.)" aria-label="Trace: which objects become garbage? (cont.)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Trace: which objects become garbage? (cont.)" aria-label="Trace: which objects become garbage? (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: which objects become garbage? (cont.)</h2><div data-trace="t4-gc"></div>
 </div></section>
-<section class="slide " data-title="Putting it together: a complete class" aria-label="Putting it together: a complete class" tabindex="-1"><div class="slide-inner">
+<section class="slide lv-x" data-lv="3" data-title="How the garbage collector works" aria-label="How the garbage collector works" tabindex="-1"><div class="slide-inner">
+<p class="kicker">Step through the code</p><h2>How the garbage collector works</h2><div class="cols "><div><ul><li><b>Reachability</b>: the GC starts from <b>roots</b> — local variables on every thread’s stack, static fields — and marks everything it can reach. The rest is garbage, even cycles of objects pointing at each other.</li><li><b>Generational hypothesis</b>: most objects die young. New objects go to a small <b>young generation</b> that is collected often and quickly; survivors are copied to the <b>old generation</b>.</li></ul></div><div><ul><li><b>G1</b> (default) divides the heap into regions and collects the ones with most garbage first, aiming at a pause-time target (200 ms by default).</li><li><b>ZGC</b> and <b>Shenandoah</b> do almost all the work while the program runs: pauses under 1 ms on any heap size.</li><li>A Java “memory leak” is an object still reachable but never used again — e.g. added to a static list and never removed. The GC cannot help.</li></ul></div></div>
+</div></section>
+<section data-lv="2" class="slide " data-title="Putting it together: a complete class" aria-label="Putting it together: a complete class" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Code example</p><h2>Putting it together: a complete class</h2>public class Student {
     private String name;
     private double cgpa;
@@ -189,8 +199,8 @@ class Box2 {
         System.out.println(s);   // calls toString()
     }
 }<div class="console"><div class="console-h">Output</div><pre class="console-body">Nabila (3.75)</pre></div>
-</div></section>
-<section class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>Java 16+ <b>records</b> write a whole immutable data class in one line: <code>record Point(int x, int y) {}</code> gives a constructor, private final fields, accessors <code>x()</code> and <code>y()</code>, and correct <code>equals</code>, <code>hashCode</code> and <code>toString</code>. Use a record when an object is just data; write a full class when it has behaviour and rules to protect.</p></div></div></section>
+<section data-lv="1" class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 1 of 3</p><h2>Worked example 1</h2><div class="ex"><div class="qq">Design a <code>Rectangle</code> class with private width and height, a constructor, <code>area()</code> and <code>perimeter()</code>.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><pre class="code nonum">public class Rectangle {
     private double width, height;
     public Rectangle(double width, double height) {
@@ -201,32 +211,32 @@ class Box2 {
     public double perimeter() { return 2 * (width + height); }
 }</pre></div></details></div>
 </div></section>
-<section class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Worked example 2" aria-label="Worked example 2" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 2 of 3</p><h2>Worked example 2</h2><div class="ex"><div class="qq">How many objects are created, and how many are eligible for GC at the end?<br><code>A a = new A(); A b = new A(); A c = a; a = b; b = null;</code></div><details class="reveal"><summary>Show the solution</summary><div class="ans"><ol><li>Two objects: #1 (first new) and #2.</li><li>c → #1, a → #2, b → null.</li><li>Both are still referenced → <b>0</b> eligible.</li></ol></div></details></div>
 </div></section>
-<section class="slide " data-title="Worked example 3" aria-label="Worked example 3" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Worked example 3" aria-label="Worked example 3" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 3 of 3</p><h2>Worked example 3</h2><div class="ex"><div class="qq">Why does this fail to compile? <code>class P { P(int x) {} }  …  P p = new P();</code></div><details class="reveal"><summary>Show the solution</summary><div class="ans">Writing <code>P(int x)</code> removes the automatic default constructor, so there is no <code>P()</code>. Add <code>P() {}</code> or call <code>new P(5)</code>.</div></details></div>
 </div></section>
-<section class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Practice (1 of 2)" aria-label="Practice (1 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (1 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">1. What is the difference between a class and an object?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">A class is the definition (blueprint, written once in code); an object is an instance of it created at run time with its own field values. One class → many objects.</div></details></div><div class="ex"><div class="qq">2. Write a <code>BankAccount</code> class whose <code>withdraw</code> refuses to go below 0.</div><details class="reveal"><summary>Show the answer</summary><div class="ans"><pre class="code nonum">public boolean withdraw(double amt) {
     if (amt &lt;= 0 || amt &gt; balance) return false;
     balance -= amt;
     return true;
 }</pre></div></details></div><div class="ex"><div class="qq">3. What are the default values of the fields <code>int n; boolean b; String s; double d;</code> in a new object?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">0, false, null, 0.0. (Local variables have no defaults and must be assigned before use.)</div></details></div>
 </div></section>
-<section class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Practice (2 of 2)" aria-label="Practice (2 of 2)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Practice</p><h2>Practice (2 of 2)</h2><p class="muted">Try each one on paper first, then check your answer.</p><div class="ex"><div class="qq">4. Fix the constructor: <code>Point(int x, int y) { x = x; y = y; }</code></div><details class="reveal"><summary>Show the answer</summary><div class="ans"><code>this.x = x; this.y = y;</code></div></details></div><div class="ex"><div class="qq">5. After <code>Student a = new Student("A"); a = new Student("B");</code>, what happens to the object "A"?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">It has no reference left, so it becomes eligible for garbage collection.</div></details></div><div class="ex"><div class="qq">6. Why should fields be private?</div><details class="reveal"><summary>Show the answer</summary><div class="ans">So other classes cannot put the object into an invalid state; all changes go through methods that can validate. It also lets you change the internal representation without breaking other code.</div></details></div>
 </div></section>
-<section class="slide " data-title="Play: Reference Puzzle" aria-label="Play: Reference Puzzle" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Play: Reference Puzzle" aria-label="Play: Reference Puzzle" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game</p><h2>Play: Reference Puzzle</h2><div data-demo="ref-puzzle"></div>
 </div></section>
-<section class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
+<section data-lv="2" class="slide " data-title="Play: Code Arcade" aria-label="Play: Code Arcade" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Game</p><h2>Play: Code Arcade</h2><div data-demo="code-arcade"></div>
 </div></section>
-<section class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Quiz" aria-label="Quiz" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Check yourself</p><h2>Quiz</h2><div><div class="quiz-host" data-quiz-key="4"></div><script type="application/json" class="quiz-json">[{"q": "Where are objects created with <code>new<\/code> stored?", "o": ["On the stack", "On the heap", "In the class file", "In the CPU registers"], "a": 1, "w": "Objects live on the heap; local reference variables live on the stack."}, {"q": "A constructor…", "o": ["must return void", "has the class name and no return type", "can be called like any method at any time", "must be private"], "a": 1, "w": "Constructors have no return type and run when new creates the object."}, {"q": "What does <code>this.name = name;<\/code> do?", "o": ["Assigns the parameter to itself", "Copies the parameter into the field", "Creates a new object", "Calls another constructor"], "a": 1, "w": "this.name is the field; name alone is the parameter that hides it."}, {"q": "When is an object eligible for garbage collection?", "o": ["When its method returns", "When no reachable reference points to it", "Only after System.gc()", "When it is set to 0"], "a": 1, "w": "Unreachable objects may be reclaimed at any time the GC chooses."}, {"q": "Class <code>P<\/code> has only <code>P(int x)<\/code>. Which line fails?", "o": ["new P(1)", "new P(0)", "new P()", "P p = null;"], "a": 2, "w": "Once any constructor is written, Java no longer adds the default no-arg constructor."}]</script></div>
 </div></section>
-<section class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
+<section data-lv="1" class="slide " data-title="Summary" aria-label="Summary" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Summary</p><h2>Summary</h2><ul class="sumlist"><li>A class defines fields and methods; objects are created with new and reached through references.</li><li>Assigning a reference copies the arrow, not the object — two variables can alias one object.</li><li>Encapsulation: private fields + public methods that validate.</li><li>Constructors initialise objects; the default no-arg constructor exists only if you write none.</li><li>this refers to the current object and resolves field/parameter name clashes.</li><li>Unreachable objects are garbage-collected automatically.</li></ul><div class="nextcard"><a class="btn pri" href="05-methods-and-recursion.html">Next: Overloading, Objects as Parameters & Recursion</a><a class="btn" href="../practice.html#t4">More practice</a><a class="btn" href="../reference.html">Quick reference</a><a class="btn" href="../index.html">All topics</a></div>
 </div></section>
 </main>
@@ -237,6 +247,7 @@ class Box2 {
 </footer>
 <aside id="slide-menu" hidden aria-label="Slide list"><div class="menu-head"><h3>Slides in this topic</h3><button type="button" id="btn-menu-close" class="menu-close" aria-label="Close slide list">&#10005;</button></div></aside>
 <noscript><p style="padding:20px">This lesson needs JavaScript for the slides and the interactive examples.</p></noscript>
+<!-- levels --><script src="../js/levels.js"></script><!-- /levels -->
 <script src="../js/core.js"></script>
 <script src="../js/art.js"></script>
 <script src="../js/java.js"></script>

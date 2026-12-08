@@ -132,3 +132,8 @@ I18N_BN_ADD({
 "Each job runs in its own <b>thread</b>: an independent path through the same program. Threads keep apps responsive and use every CPU core. But two threads sharing one counter can trip over each other — you will break one on purpose, then fix it.": "প্রতিটি কাজ চলে নিজের <b>thread</b>-এ: একই program-এর ভেতরে একটি স্বাধীন পথ। thread app-কে সাড়া দিতে সক্ষম রাখে আর প্রতিটি CPU core ব্যবহার করে। কিন্তু একটি counter শেয়ার করা দুটি thread একে অপরের পায়ে পা জড়াতে পারে — আপনি ইচ্ছে করে একটি ভাঙবেন, তারপর ঠিক করবেন।",
 "This topic covers creating threads, their life cycle and synchronization.": "এই topic-এ আছে thread তৈরি, তাদের life cycle আর synchronization।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

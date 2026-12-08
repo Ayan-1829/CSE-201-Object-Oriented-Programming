@@ -124,3 +124,8 @@ I18N_BN_ADD({
 "That is the whole trick of loops: say it once, let the computer repeat it. Two loops, one inside the other, print the full 12 × 12 multiplication table in about five lines instead of 144.": "loop-এর পুরো কৌশল এটাই: একবার বলুন, computer বারবার করবে। একটির ভেতরে আরেকটি, দুটি loop পুরো 12 × 12 নামতা প্রিন্ট করে 144 লাইনের বদলে মোটামুটি পাঁচ লাইনে।",
 "You will learn Java’s four loop forms, when to use each, and how to leave or skip part of a loop early.": "আপনি Java-র চার রকম loop শিখবেন, কোনটি কখন ব্যবহার করবেন, এবং কীভাবে loop থেকে আগেই বের হবেন বা একটি অংশ বাদ দেবেন।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

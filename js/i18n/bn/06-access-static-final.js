@@ -122,3 +122,8 @@ I18N_BN_ADD({
 "A <code>static</code> field fixes that: one counter that belongs to the whole class, not to any single object, so every new <code>Student</code> adds to the same number. Add access modifiers and <code>final</code>, and you decide who may see what — and what may never change.": "একটি <code>static</code> field সমস্যাটা মেটায়: একটি counter, যা কোনো একক object-এর নয়, পুরো class-এর, তাই প্রতিটি নতুন <code>Student</code> একই সংখ্যায় যোগ হয়। access modifier আর <code>final</code> যোগ করলে আপনি ঠিক করেন কে কী দেখবে — আর কী কখনো বদলাবে না।",
 "We finish with nested classes: helper classes kept inside the class that uses them.": "শেষে nested class: সাহায্যকারী class, যা ব্যবহারকারী class-এর ভেতরেই রাখা হয়।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

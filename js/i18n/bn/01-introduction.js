@@ -173,3 +173,8 @@ I18N_BN_ADD({
 "He was delighted. The bank was not. In a structured program every function can reach every piece of data, so one careless line anywhere can do this. Object-oriented programming locks each account’s data inside an object, and only its own methods hold the key.": "সে খুশি। bank খুশি নয়। structured program-এ প্রতিটি function প্রতিটি data-তে পৌঁছাতে পারে, তাই কোথাও একটি অসাবধান লাইনই এমন কাণ্ড ঘটাতে পারে। Object-oriented programming প্রতিটি account-এর data একটি object-এর ভেতরে তালাবন্ধ রাখে, আর চাবি থাকে শুধু তার নিজের method-গুলোর কাছে।",
 "This topic starts that idea, with the Java basics to write it: types, variables, operators and decisions.": "এই topic সেই ধারণা দিয়ে শুরু করে, সঙ্গে তা লেখার Java-র মূল বিষয়: type, variable, operator আর সিদ্ধান্ত।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});

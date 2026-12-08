@@ -118,3 +118,8 @@ I18N_BN_ADD({
 "That is <code>Student s2 = s1;</code> — two names, one object. Change <code>s2</code>’s CGPA and <code>s1</code>’s changes too. Telling an object apart from a reference to it is the most important idea in Java.": "এটাই <code>Student s2 = s1;</code> — দুটি নাম, একটি object। <code>s2</code>-এর CGPA বদলান, <code>s1</code>-এরটাও বদলে যায়। object আর তার reference আলাদা করে চেনা Java-র সবচেয়ে গুরুত্বপূর্ণ ধারণা।",
 "This topic builds classes from scratch: fields, methods, constructors, private fields, <code>this</code> and garbage collection.": "এই topic শূন্য থেকে class বানায়: field, method, constructor, private field, <code>this</code> আর garbage collection।"
 });
+
+/* learning levels: new Beginner/Expert text (GUB/_tools/levels) */
+I18N_BN_ADD({
+"In depth": "আরও গভীরে"
+});
