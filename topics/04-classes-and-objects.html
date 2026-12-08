@@ -89,7 +89,7 @@ Student s2 = new Student(&quot;Bob&quot;, 102);
 Student s3 = s1;          // no new object!
 
 s3.setCgpa(3.9);          // changes Ann</pre><ol><li><code>new</code> allocates the object on the <b>heap</b> and sets default field values.</li><li>The <b>constructor</b> runs to initialise it.</li><li>new returns a <b>reference</b>, stored in the variable on the <b>stack</b>.</li></ol>
-<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>What <code>new Student("Ann", 101)</code> really does: (1) load and initialise the class if this is its first use; (2) allocate the object — usually a pointer bump in the thread’s own allocation buffer (TLAB), so it costs a few nanoseconds; (3) zero all fields; (4) run field initialisers and the constructor. The JIT’s <b>escape analysis</b> can skip the heap entirely for an object that never leaves a method.</p></div></div></section>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><ul><li>What <code>new Student("Ann", 101)</code> really does: (1) load and initialise the class if this is its first use; (2) allocate the object — usually a pointer bump in the thread’s own allocation buffer (TLAB), so it costs a few nanoseconds; (3) zero all fields; (4) run field initialisers and the constructor.</li><li>The JIT’s <b>escape analysis</b> can skip the heap entirely for an object that never leaves a method.</li></ul></div></div></section>
 <section data-lv="1" class="slide " data-title="Creating objects: new and references (cont.)" aria-label="Creating objects: new and references (cont.)" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 2 of 6</p><h2>Creating objects: new and references (cont.)</h2><figure class="fig" data-fig="obj-refs"><figcaption>Two objects, three references: s1 and s3 are aliases.</figcaption></figure>
 </div></section>
@@ -199,7 +199,7 @@ class Box2 {
         System.out.println(s);   // calls toString()
     }
 }<div class="console"><div class="console-h">Output</div><pre class="console-body">Nabila (3.75)</pre></div>
-<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>Java 16+ <b>records</b> write a whole immutable data class in one line: <code>record Point(int x, int y) {}</code> gives a constructor, private final fields, accessors <code>x()</code> and <code>y()</code>, and correct <code>equals</code>, <code>hashCode</code> and <code>toString</code>. Use a record when an object is just data; write a full class when it has behaviour and rules to protect.</p></div></div></section>
+<div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><ul><li>Java 16+ <b>records</b> write a whole immutable data class in one line: <code>record Point(int x, int y) {}</code> gives a constructor, private final fields, accessors <code>x()</code> and <code>y()</code>, and correct <code>equals</code>, <code>hashCode</code> and <code>toString</code>.</li><li>Use a record when an object is just data; write a full class when it has behaviour and rules to protect.</li></ul></div></div></section>
 <section data-lv="1" class="slide " data-title="Worked example 1" aria-label="Worked example 1" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Worked example 1 of 3</p><h2>Worked example 1</h2><div class="ex"><div class="qq">Design a <code>Rectangle</code> class with private width and height, a constructor, <code>area()</code> and <code>perimeter()</code>.</div><details class="reveal"><summary>Show the solution</summary><div class="ans"><pre class="code nonum">public class Rectangle {
     private double width, height;
