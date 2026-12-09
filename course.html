@@ -57,6 +57,7 @@
 <script>mountPage();
 (function () {
   var q = document.getElementById('refq'), none = document.getElementById('refnone');
+  if (!q) return;
   var secs = Array.prototype.slice.call(document.querySelectorAll('.refsec'));
   q.addEventListener('input', function () {
     var t = q.value.trim().toLowerCase(), shown = 0;
