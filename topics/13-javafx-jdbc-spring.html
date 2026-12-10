@@ -65,7 +65,7 @@
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">A student finishes a Java course and asks: “Great — now how do I build a real app with buttons that saves my data?” Good news: you already know most of it.</p><p>A JavaFX window is a tree of objects. A button click is an event object delivered to a method. A database row becomes a Java object. Classes, inheritance, interfaces and lambdas are everywhere — you are just meeting them in new clothes.</p><p>This last topic tours JavaFX for interfaces, JDBC for databases and Spring for back-end services.</p></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Outline · Lecture 24</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">JavaFX application structure</a></li><li><a href="#n=6">Components and layouts</a></li><li><a href="#n=8">Event handling</a></li><li><a href="#n=11">Simple interface design</a></li><li><a href="#n=14">Graphical drawing</a></li><li><a href="#n=15">Animation</a></li><li><a href="#n=16">Database connection with JDBC</a></li><li><a href="#n=24">Introduction to Spring</a></li></ol>
+<p class="kicker">Outline · Lecture 24</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">JavaFX application structure</a></li><li><a href="#n=6">Components and layouts</a></li><li><a href="#n=8">Event handling</a></li><li><a href="#n=11">Simple interface design</a></li><li><a href="#n=13">Graphical drawing</a></li><li><a href="#n=14">Animation</a></li><li><a href="#n=15">Database connection with JDBC</a></li><li><a href="#n=22">Introduction to Spring</a></li></ol>
 </div></section>
 <section data-lv="1" class="slide " data-title="A JavaFX application" aria-label="A JavaFX application" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 1 of 5</p><h2>A JavaFX application</h2><figure class="fig" data-fig="fx-tree"><figcaption>Stage (window) → Scene → scene graph of nodes: layout panes containing controls.</figcaption></figure>
@@ -150,10 +150,9 @@ stage.setScene(new Scene(g));<div class="console"><div class="console-h">The win
 </div></section>
 <section data-lv="2" class="slide " data-title="Trace: an event handler runs later" aria-label="Trace: an event handler runs later" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: an event handler runs later</h2><p class="muted">Registering a handler runs nothing. Choose what the user types, then watch the click call the lambda.</p>
+<div data-trace="t13-grade"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: an event handler runs later (cont.)" aria-label="Trace: an event handler runs later (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: an event handler runs later (cont.)</h2><div data-trace="t13-grade"></div>
-</div></section>
+
 <section data-lv="1" class="slide " data-title="Drawing graphics on a Canvas" aria-label="Drawing graphics on a Canvas" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive · code example</p><h2>Drawing graphics on a Canvas</h2><div class="cols wl"><div><pre class="code small-code">Canvas canvas = new Canvas(400, 250);
 GraphicsContext gc = canvas.getGraphicsContext2D();
@@ -183,10 +182,9 @@ gc.setFill(Color.BLACK);       gc.fillText(&quot;My house&quot;, 110, 215);</pre
 <div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><ul><li>Opening a database connection takes tens of milliseconds (network, authentication). Real applications use a <b>connection pool</b> (HikariCP is Spring Boot’s default) that keeps a few connections open and lends them out; <code>close()</code> on a pooled connection returns it to the pool.</li><li>Group related statements in a <b>transaction</b>: <code>con.setAutoCommit(false); … con.commit();</code> or <code>rollback()</code> on error.</li></ul></div></div></section>
 <section data-lv="2" class="slide " data-title="Trace: a ResultSet cursor, row by row" aria-label="Trace: a ResultSet cursor, row by row" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: a ResultSet cursor, row by row</h2><p class="muted">Follow the objects JDBC creates and the cursor moving through the result, then everything closing in reverse order.</p>
+<div data-trace="t13-jdbc"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: a ResultSet cursor, row by row (cont.)" aria-label="Trace: a ResultSet cursor, row by row (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: a ResultSet cursor, row by row (cont.)</h2><div data-trace="t13-jdbc"></div>
-</div></section>
+
 <section data-lv="2" class="slide " data-title="JDBC query walk-through" aria-label="JDBC query walk-through" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>JDBC query walk-through</h2><div data-demo="jdbc"></div>
 </div></section>

@@ -65,7 +65,7 @@
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">A teacher with 60 students declares <code>mark1</code>, <code>mark2</code>, <code>mark3</code>… By <code>mark37</code> she has a headache and a typo.</p><p>An array keeps all 60 marks under one name, each reached by an index, so one loop can find the highest, the average or sort them all. Careful, though: arrays are objects, so “copying” one can leave two names pointing at the same marks.</p><p>This topic covers arrays, sorting and searching.</p></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Outline · Lecture 3</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Arrays: declaration, creation, length</a></li><li><a href="#n=8">Array references and copying</a></li><li><a href="#n=13">Multidimensional arrays</a></li><li><a href="#n=17">Sorting: bubble, selection, insertion</a></li><li><a href="#n=24">Searching: linear and binary</a></li></ol>
+<p class="kicker">Outline · Lecture 3</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Arrays: declaration, creation, length</a></li><li><a href="#n=7">Array references and copying</a></li><li><a href="#n=11">Multidimensional arrays</a></li><li><a href="#n=15">Sorting: bubble, selection, insertion</a></li><li><a href="#n=21">Searching: linear and binary</a></li></ol>
 </div></section>
 <section data-lv="1" class="slide " data-title="Declaring and creating arrays" aria-label="Declaring and creating arrays" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 1 of 5</p><h2>Declaring and creating arrays</h2><figure class="fig" data-fig="array-mem"><figcaption>The variable holds a reference; the array object with its elements lives on the heap.</figcaption></figure>
@@ -85,10 +85,9 @@ marks[5] = 10;  // ArrayIndexOutOfBoundsException!</pre></div><div><ul><li>Index
 
 <section data-lv="2" class="slide " data-title="Trace: finding the highest mark" aria-label="Trace: finding the highest mark" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: finding the highest mark</h2><p class="muted">The loop compares every element with the best value so far. Watch <code>max</code> change only when a larger mark appears.</p>
+<div data-trace="t3-max"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: finding the highest mark (cont.)" aria-label="Trace: finding the highest mark (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: finding the highest mark (cont.)</h2><div data-trace="t3-max"></div>
-</div></section>
+
 <section data-lv="1" class="slide " data-title="Arrays are objects: copying a reference" aria-label="Arrays are objects: copying a reference" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 2 of 5</p><h2>Arrays are objects: copying a reference</h2><figure class="fig" data-fig="array-alias"><figcaption><code>int[] b = a;</code> copies the reference, not the elements. <code>a.clone()</code> makes a real copy.</figcaption></figure>
 </div></section>
@@ -101,10 +100,9 @@ marks[5] = 10;  // ArrayIndexOutOfBoundsException!</pre></div><div><ul><li>Index
 </div></section>
 <section data-lv="2" class="slide " data-title="Trace: aliases and copies" aria-label="Trace: aliases and copies" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: aliases and copies</h2><p class="muted">Colour-matched arrows show which variables share an array. The last step creates a new array for <code>a</code> — does <code>b</code> change?</p>
+<div data-trace="t3-alias"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: aliases and copies (cont.)" aria-label="Trace: aliases and copies (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: aliases and copies (cont.)</h2><div data-trace="t3-alias"></div>
-</div></section>
+
 <section data-lv="1" class="slide " data-title="Multidimensional and jagged arrays" aria-label="Multidimensional and jagged arrays" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 3 of 5</p><h2>Multidimensional and jagged arrays</h2><figure class="fig" data-fig="array-2d"><figcaption>A 2-D array is an array of row arrays: m[i] is a whole row.</figcaption></figure>
 </div></section>
@@ -129,10 +127,9 @@ for (int pass = 0; pass &lt; a.length - 1; pass++)
 </div></section>
 <section data-lv="2" class="slide " data-title="Trace: bubble sort, swap by swap" aria-label="Trace: bubble sort, swap by swap" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: bubble sort, swap by swap</h2><p class="muted">Watch each pair being compared. The highlighted cells are the two neighbours; after every pass one more value is in its final place.</p>
+<div data-trace="t3-bubble"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: bubble sort, swap by swap (cont.)" aria-label="Trace: bubble sort, swap by swap (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: bubble sort, swap by swap (cont.)</h2><div data-trace="t3-bubble"></div>
-</div></section>
+
 <section data-lv="1" class="slide " data-title="Sorting visualizer" aria-label="Sorting visualizer" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>Sorting visualizer</h2><div data-demo="sorting"></div>
 </div></section>
@@ -165,10 +162,9 @@ static int binary(int[] a, int key) {  // a must be sorted
 </div></section>
 <section data-lv="2" class="slide " data-title="Trace: binary search halves the range" aria-label="Trace: binary search halves the range" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: binary search halves the range</h2><p class="muted">Pick a key. The highlighted cells are the part of the array that can still contain it; it halves on every look.</p>
+<div data-trace="t3-binary"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: binary search halves the range (cont.)" aria-label="Trace: binary search halves the range (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: binary search halves the range (cont.)</h2><div data-trace="t3-binary"></div>
-</div></section>
+
 <section data-lv="2" class="slide " data-title="Useful java.util.Arrays methods" aria-label="Useful java.util.Arrays methods" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Code example</p><h2>Useful java.util.Arrays methods</h2><div class="codeout"><pre class="code">import java.util.Arrays;
 

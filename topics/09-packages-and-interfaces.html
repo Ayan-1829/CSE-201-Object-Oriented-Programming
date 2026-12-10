@@ -65,7 +65,7 @@
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">The accounts office must pay a teacher, an electricity bill and a tea stall. They have nothing in common — except that each one wants money.</p><p>Nobody should be forced to inherit from a tea stall. Instead, each class promises through an <b>interface</b> that it has <code>getPayment()</code>, and one loop pays them all. The loop trusts the promise, not the family tree.</p><p>First we organise classes into <b>packages</b>, and see how packages change what <code>protected</code> and default access mean.</p></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Outline · Lectures 13–14</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Packages and import</a></li><li><a href="#n=6">Access protection</a></li><li><a href="#n=8">Defining and implementing interfaces</a></li><li><a href="#n=14">Multiple interfaces</a></li><li><a href="#n=20">Interfaces vs. classes</a></li></ol>
+<p class="kicker">Outline · Lectures 13–14</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Packages and import</a></li><li><a href="#n=6">Access protection</a></li><li><a href="#n=8">Defining and implementing interfaces</a></li><li><a href="#n=13">Multiple interfaces</a></li><li><a href="#n=18">Interfaces vs. classes</a></li></ol>
 </div></section>
 <section data-lv="1" class="slide " data-title="Packages" aria-label="Packages" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 1 of 5</p><h2>Packages</h2><figure class="fig" data-fig="pkg-tree"><figcaption>Package names mirror the folder structure. Reverse domain names keep them unique.</figcaption></figure>
@@ -107,10 +107,9 @@ class Invoice implements Payable {
 
 <section data-lv="2" class="slide " data-title="Trace: paying through an interface" aria-label="Trace: paying through an interface" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: paying through an interface</h2><p class="muted">The array’s type is <code>Payable[]</code>, yet each call runs the method of the real object.</p>
+<div data-trace="t9-iface"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: paying through an interface (cont.)" aria-label="Trace: paying through an interface (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: paying through an interface (cont.)</h2><div data-trace="t9-iface"></div>
-</div></section>
+
 <section data-lv="2" class="slide " data-title="Interface contract checker" aria-label="Interface contract checker" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>Interface contract checker</h2><div data-demo="iface"></div>
 </div></section>
@@ -158,10 +157,9 @@ Good morning, Sir</pre></div><ul><li><b>default</b> methods add behaviour to an 
 
 <section data-lv="2" class="slide " data-title="Trace: default, static and private methods" aria-label="Trace: default, static and private methods" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: default, static and private methods</h2><p class="muted">Which method body actually runs? The lambda object gets the default greet(); Teacher overrides it.</p>
+<div data-trace="t9-default"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: default, static and private methods (cont.)" aria-label="Trace: default, static and private methods (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: default, static and private methods (cont.)</h2><div data-trace="t9-default"></div>
-</div></section>
+
 <section data-lv="1" class="slide " data-title="Interface vs abstract class" aria-label="Interface vs abstract class" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 5 of 5</p><h2>Interface vs abstract class</h2><div class="scrollx"><table class="doc"><thead><tr><th></th><th>Interface</th><th>Abstract class</th></tr></thead><tbody><tr><td>Keyword</td><td><code>implements</code> (many)</td><td><code>extends</code> (only one)</td></tr><tr><td>Fields</td><td>Only public static final constants</td><td>Any fields, with any access</td></tr><tr><td>Constructors</td><td>None</td><td>Yes (called by subclasses)</td></tr><tr><td>Methods</td><td>abstract, default, static, private</td><td>abstract and concrete, any access</td></tr><tr><td>Relationship</td><td>“can do” — a capability (Comparable, Runnable)</td><td>“is a” — a common base with shared state</td></tr><tr><td>Use when</td><td>Unrelated classes share a role</td><td>Related classes share code and fields</td></tr></tbody></table></div>
 </div></section>

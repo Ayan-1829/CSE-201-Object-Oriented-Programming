@@ -65,7 +65,7 @@
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">Your program asks: “How old are you?” A user types “old enough”. The program falls over and prints forty lines of red text.</p><p>Without exception handling, that is exactly what Java does. With it, you catch the problem, ask again politely and carry on. Java keeps the code that does the work apart from the code that handles trouble — and for some failures, the compiler won’t let you forget.</p><p>This topic covers try, catch, finally, throw, throws and your own exception classes.</p></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Outline · Lectures 15–18</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">What is an exception</a></li><li><a href="#n=6">Exception types: checked, unchecked, errors</a></li><li><a href="#n=9">try, catch and finally</a></li><li><a href="#n=14">Multiple catch clauses</a></li><li><a href="#n=15">throw and throws</a></li><li><a href="#n=19">Custom exceptions</a></li></ol>
+<p class="kicker">Outline · Lectures 15–18</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">What is an exception</a></li><li><a href="#n=6">Exception types: checked, unchecked, errors</a></li><li><a href="#n=9">try, catch and finally</a></li><li><a href="#n=13">Multiple catch clauses</a></li><li><a href="#n=14">throw and throws</a></li><li><a href="#n=17">Custom exceptions</a></li></ol>
 </div></section>
 <section data-lv="1" class="slide " data-title="What is an exception?" aria-label="What is an exception?" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 1 of 6</p><h2>What is an exception?</h2><pre class="code small-code" data-mark="2">public class Crash {
@@ -112,10 +112,9 @@ Exception in thread &quot;main&quot; java.lang.ArithmeticException: / by zero
 
 <section data-lv="2" class="slide " data-title="Trace: three inputs, three paths" aria-label="Trace: three inputs, three paths" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: three inputs, three paths</h2><p class="muted">Choose an input above the code, then step through. Compare which lines run for "10", "0" and "abc".</p>
+<div data-trace="t10-try"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: three inputs, three paths (cont.)" aria-label="Trace: three inputs, three paths (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: three inputs, three paths (cont.)</h2><div data-trace="t10-try"></div>
-</div></section>
+
 <section data-lv="2" class="slide " data-title="Catch-clause matcher" aria-label="Catch-clause matcher" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Interactive</p><h2>Catch-clause matcher</h2><div data-demo="exmatch"></div>
 </div></section>
@@ -147,10 +146,9 @@ static String firstLine(String path) throws IOException {
 </div></section>
 <section data-lv="2" class="slide " data-title="Trace: an exception travels up the stack" aria-label="Trace: an exception travels up the stack" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: an exception travels up the stack</h2><p class="muted">level3 throws; level2 does not catch it, but its finally still runs; main catches it. Watch the frames disappear.</p>
+<div data-trace="t10-propagate"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: an exception travels up the stack (cont.)" aria-label="Trace: an exception travels up the stack (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: an exception travels up the stack (cont.)</h2><div data-trace="t10-propagate"></div>
-</div></section>
+
 <section class="slide lv-x" data-lv="3" data-title="What an exception costs" aria-label="What an exception costs" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>What an exception costs</h2><ul><li>Creating an exception records the <b>stack trace</b>: walking the call stack takes microseconds — 100 to 1,000 times more than a normal method call.</li><li>Throwing and catching within the same compiled method can be optimised by the JIT into a simple jump; across many frames it is slow.</li><li>So exceptions are for <b>exceptional</b> cases. Don’t use them for normal control flow, such as ending a loop or checking whether a string is a number in a tight loop.</li><li>Prefer a check (<code>if (map.containsKey(k))</code>) or a result type: <code>Optional&lt;User&gt; find(id)</code> for “might be missing”.</li><li>The JVM may even drop stack traces for exceptions thrown very often in the same place (<code>-XX:-OmitStackTraceInFastThrow</code> turns this off when debugging).</li></ul>
 </div></section>
@@ -186,10 +184,9 @@ Insufficient funds: short by 150.0</pre></div><ul><li>Extend <code>Exception</co
 
 <section data-lv="2" class="slide " data-title="Trace: throwing a custom exception" aria-label="Trace: throwing a custom exception" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: throwing a custom exception</h2><p class="muted">A custom exception is an ordinary object. Watch it get created, thrown, and caught two frames up.</p>
+<div data-trace="t10-custom"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: throwing a custom exception (cont.)" aria-label="Trace: throwing a custom exception (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: throwing a custom exception (cont.)</h2><div data-trace="t10-custom"></div>
-</div></section>
+
 <section data-lv="1" class="slide " data-title="try-with-resources" aria-label="try-with-resources" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Code example</p><h2>try-with-resources</h2><div class="codeout"><pre class="code">try (BufferedReader br = new BufferedReader(new FileReader(&quot;marks.txt&quot;))) {
     String line;

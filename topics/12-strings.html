@@ -65,7 +65,7 @@
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">Ask Java for 30 factorial in a <code>long</code> and it answers −8,764,578,968,847,253,504. Confident, precise and completely wrong.</p><p>The fix is the method you learnt in class five: store the digits in a <b>String</b> and do the arithmetic yourself, carrying the one. Java’s <code>BigInteger</code> does the same inside. But first, String itself has surprises — like why <code>==</code> can say two equal words are different.</p><p>This topic covers String methods, immutability, StringBuilder and big numbers.</p></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Outline · Lectures 22–23</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">The String class and the string pool</a></li><li><a href="#n=9">Comparing strings</a></li><li><a href="#n=10">String operations</a></li><li><a href="#n=14">StringBuilder and StringBuffer</a></li><li><a href="#n=20">Big number manipulation using String</a></li></ol>
+<p class="kicker">Outline · Lectures 22–23</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">The String class and the string pool</a></li><li><a href="#n=8">Comparing strings</a></li><li><a href="#n=9">String operations</a></li><li><a href="#n=13">StringBuilder and StringBuffer</a></li><li><a href="#n=17">Big number manipulation using String</a></li></ol>
 </div></section>
 <section data-lv="1" class="slide " data-title="The String class and the string pool" aria-label="The String class and the string pool" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 1 of 5</p><h2>The String class and the string pool</h2><figure class="fig" data-fig="string-pool"><figcaption>Literals are shared from the pool; new String(...) always creates a separate object.</figcaption></figure>
@@ -84,10 +84,9 @@ String e = String.valueOf(42); // &quot;42&quot;</pre><ul><li><code>String</code
 </div></section>
 <section data-lv="2" class="slide " data-title="Trace: pool, heap and ==" aria-label="Trace: pool, heap and ==" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: pool, heap and ==</h2><p class="muted">Watch which variables share an object. <code>a + "!"</code> builds a brand-new String — the original "Hi" is untouched.</p>
+<div data-trace="t12-pool"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: pool, heap and == (cont.)" aria-label="Trace: pool, heap and == (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: pool, heap and == (cont.)</h2><div data-trace="t12-pool"></div>
-</div></section>
+
 <section data-lv="1" class="slide " data-title="Comparing strings" aria-label="Comparing strings" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 2 of 5</p><h2>Comparing strings</h2><div class="cols "><div><pre class="code small-code">String a = &quot;apple&quot;, b = &quot;Apple&quot;;
 a == b                    // compares references
@@ -126,10 +125,9 @@ GREEN UNIVERSITY OF BD</pre></div></div></div>
 
 <section data-lv="2" class="slide " data-title="Trace: split() and += on Strings" aria-label="Trace: split() and += on Strings" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: split() and += on Strings</h2><p class="muted">Every += creates a new String. Watch the old ones lose their last reference and become garbage.</p>
+<div data-trace="t12-initials"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: split() and += on Strings (cont.)" aria-label="Trace: split() and += on Strings (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: split() and += on Strings (cont.)</h2><div data-trace="t12-initials"></div>
-</div></section>
+
 <section data-lv="1" class="slide " data-title="StringBuilder" aria-label="StringBuilder" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 4 of 5</p><h2>StringBuilder</h2><div class="cols "><div><pre class="code small-code">StringBuilder sb = new StringBuilder(&quot;GUB&quot;);
 sb.append(&quot; CSE&quot;).append(201);   // &quot;GUB CSE201&quot;
@@ -141,10 +139,9 @@ String result = sb.toString();</pre></div><div><ul><li><code>StringBuilder</code
 </div></section>
 <section data-lv="2" class="slide " data-title="Trace: String + in a loop vs StringBuilder" aria-label="Trace: String + in a loop vs StringBuilder" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: String + in a loop vs StringBuilder</h2><p class="muted">Count the objects on the heap: every <code>s + i</code> leaves an abandoned String behind, while the builder reuses one object.</p>
+<div data-trace="t12-builder"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: String + in a loop vs StringBuilder (cont.)" aria-label="Trace: String + in a loop vs StringBuilder (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: String + in a loop vs StringBuilder (cont.)</h2><div data-trace="t12-builder"></div>
-</div></section>
+
 <section class="slide lv-x" data-lv="3" data-title="What + really compiles to" aria-label="What + really compiles to" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>What + really compiles to</h2><ul><li><code>s = a + b + c;</code> is one expression: before Java 9 it compiled to <code>new StringBuilder().append(a).append(b).append(c).toString()</code>; since Java 9 to an <code>invokedynamic</code> call that computes the exact size first — even faster.</li><li>In a loop, each <code>s += x</code> copies the whole string so far: building an n-character string costs 1 + 2 + … + n = O(n²) character copies.</li><li>For n = 100,000 pieces that is billions of copies — seconds instead of milliseconds with one StringBuilder.</li><li>A StringBuilder doubles its capacity when full (amortised O(1) per append); pass a size if you know it: <code>new StringBuilder(10_000)</code>.</li><li><code>String.join(", ", list)</code> and <code>Collectors.joining(", ")</code> do the same job for collections.</li></ul>
 </div></section>

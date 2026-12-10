@@ -65,7 +65,7 @@
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">The university software has Students, Teachers and Staff, each with name, age, phone and address — copied three times. Then the phone format changes. Someone fixes it in two places and forgets the third.</p><p>Inheritance puts the shared fields in one <b>superclass</b>, <code>Person</code>, and lets each <b>subclass</b> add only what is different. Fix <code>Person</code> once and all three are fixed.</p><p>You will also see which constructors run, and in what order, when an object is created.</p></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Outline · Lectures 9–10</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Inheritance basics and UML</a></li><li><a href="#n=10">Using super</a></li><li><a href="#n=15">Multilevel hierarchy and constructor order</a></li><li><a href="#n=20">The Object class</a></li></ol>
+<p class="kicker">Outline · Lectures 9–10</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Inheritance basics and UML</a></li><li><a href="#n=10">Using super</a></li><li><a href="#n=14">Multilevel hierarchy and constructor order</a></li><li><a href="#n=18">The Object class</a></li></ol>
 </div></section>
 <section data-lv="1" class="slide " data-title="Inheritance: the is-a relationship" aria-label="Inheritance: the is-a relationship" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 1 of 6</p><h2>Inheritance: the is-a relationship</h2><figure class="fig" data-fig="uml-inherit"><figcaption>UML: the hollow triangle points from the subclass to its superclass.</figcaption></figure>
@@ -140,10 +140,9 @@ I am Dr. Karim from CSE</pre></div>
 </div></section>
 <section data-lv="2" class="slide " data-title="Trace: super(…) and super.introduce()" aria-label="Trace: super(…) and super.introduce()" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: super(…) and super.introduce()</h2><p class="muted">Follow one object through two constructors, then see an override call the superclass version with super.</p>
+<div data-trace="t7-super"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: super(…) and super.introduce() (cont.)" aria-label="Trace: super(…) and super.introduce() (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: super(…) and super.introduce() (cont.)</h2><div data-trace="t7-super"></div>
-</div></section>
+
 <section data-lv="1" class="slide " data-title="Multilevel hierarchies and constructor order" aria-label="Multilevel hierarchies and constructor order" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 5 of 6</p><h2>Multilevel hierarchies and constructor order</h2><figure class="fig" data-fig="uml-multilevel"><figcaption>A three-level hierarchy: ElectricCar → Car → Vehicle.</figcaption></figure>
 </div></section>
@@ -163,10 +162,9 @@ ElectricCar</pre></div><p>Constructors run from the <b>top</b> of the hierarchy 
 </div></section>
 <section data-lv="2" class="slide " data-title="Trace: constructor chaining" aria-label="Trace: constructor chaining" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: constructor chaining</h2><p class="muted">Each constructor first calls <code>super()</code>. Watch the frames stack up to A, then print on the way back down.</p>
+<div data-trace="t7-chain"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: constructor chaining (cont.)" aria-label="Trace: constructor chaining (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: constructor chaining (cont.)</h2><div data-trace="t7-chain"></div>
-</div></section>
+
 <section class="slide lv-x" data-lv="3" data-title="Don’t call overridable methods from constructors" aria-label="Don’t call overridable methods from constructors" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Don’t call overridable methods from constructors</h2><div class="cols "><div><pre class="code small-code">class Base {
     Base() { init(); }          // calls the override!

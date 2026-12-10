@@ -65,7 +65,7 @@
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">The teacher said: “Write ‘I will not talk in class’ 100 times.” The programmer in the back row wrote it once, inside a <code>for</code> loop, and went home early.</p><p>That is the whole trick of loops: say it once, let the computer repeat it. Two loops, one inside the other, print the full 12 × 12 multiplication table in about five lines instead of 144.</p><p>You will learn Java’s four loop forms, when to use each, and how to leave or skip part of a loop early.</p></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Outline · Lecture 2</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">while loop</a></li><li><a href="#n=4">do-while loop</a></li><li><a href="#n=6">for loop</a></li><li><a href="#n=13">for-each loop</a></li><li><a href="#n=15">Nested loops</a></li><li><a href="#n=18">break, labeled break and continue</a></li><li><a href="#n=23">Choosing the right loop</a></li></ol>
+<p class="kicker">Outline · Lecture 2</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">while loop</a></li><li><a href="#n=4">do-while loop</a></li><li><a href="#n=6">for loop</a></li><li><a href="#n=11">for-each loop</a></li><li><a href="#n=13">Nested loops</a></li><li><a href="#n=16">break, labeled break and continue</a></li><li><a href="#n=20">Choosing the right loop</a></li></ol>
 </div></section>
 <section data-lv="1" class="slide " data-title="while and do-while" aria-label="while and do-while" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 1 of 5</p><h2>while and do-while</h2><figure class="fig" data-fig="loop-flow"><figcaption>while checks first, so its body may run zero times; do-while always runs its body at least once.</figcaption></figure>
@@ -96,16 +96,14 @@ for (int i = 10; i &gt; 0; i -= 3)
 </div></section>
 <section data-lv="1" class="slide " data-title="Trace: summing 1 to n" aria-label="Trace: summing 1 to n" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: summing 1 to n</h2><p class="muted">Watch <code>i</code> and <code>sum</code> change on every pass, and see the exact moment the condition becomes false.</p>
+<div data-trace="t2-sum"></div>
 </div></section>
-<section data-lv="1" class="slide " data-title="Trace: summing 1 to n (cont.)" aria-label="Trace: summing 1 to n (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: summing 1 to n (cont.)</h2><div data-trace="t2-sum"></div>
-</div></section>
+
 <section data-lv="2" class="slide " data-title="Trace: digits of a number" aria-label="Trace: digits of a number" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: digits of a number</h2><p class="muted">A classic while loop: <code>% 10</code> takes the last digit, <code>/ 10</code> removes it. We add the digits and build the reverse at the same time.</p>
+<div data-trace="t2-digits"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: digits of a number (cont.)" aria-label="Trace: digits of a number (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: digits of a number (cont.)</h2><div data-trace="t2-digits"></div>
-</div></section>
+
 <section class="slide lv-x" data-lv="3" data-title="Loop invariants: proving a loop correct" aria-label="Loop invariants: proving a loop correct" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Loop invariants: proving a loop correct</h2><div class="cols "><div><pre class="code small-code">// sum of 1..n
 int sum = 0, i = 1;
@@ -176,10 +174,9 @@ for (int r = 0; r &lt; 3; r++)
 </div></section>
 <section data-lv="2" class="slide " data-title="Trace: continue and labeled break" aria-label="Trace: continue and labeled break" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: continue and labeled break</h2><p class="muted">Follow the two loop counters. <code>continue</code> skips j = 2; <code>break outer</code> ends everything as soon as i × j reaches 6.</p>
+<div data-trace="t2-labeled"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: continue and labeled break (cont.)" aria-label="Trace: continue and labeled break (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: continue and labeled break (cont.)</h2><div data-trace="t2-labeled"></div>
-</div></section>
+
 <section data-lv="2" class="slide " data-title="Choosing the right loop" aria-label="Choosing the right loop" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 5 of 5</p><h2>Choosing the right loop</h2><div class="scrollx"><table class="doc"><thead><tr><th>Situation</th><th>Best loop</th><th>Why</th></tr></thead><tbody><tr><td>Known number of repetitions (1 to n)</td><td><code>for</code></td><td>Counter, condition and update sit together in one line.</td></tr><tr><td>Visit every element of an array or list</td><td><code>for-each</code></td><td>No index errors; clearest to read.</td></tr><tr><td>Repeat until something happens (sentinel, end of input)</td><td><code>while</code></td><td>May run zero times.</td></tr><tr><td>Ask the user at least once (menu, validation)</td><td><code>do-while</code></td><td>Body runs before the first check.</td></tr><tr><td>Search a 2-D grid and stop at the first hit</td><td>nested <code>for</code> + labeled <code>break</code></td><td>Leaves both loops in one step.</td></tr></tbody></table></div>
 <div class="lv-more" data-lv="3"><p class="lv-h">In depth</p><p>Java 8+ adds a fourth style, <b>streams</b>: <code>int total = IntStream.rangeClosed(1, n).sum();</code> or <code>Arrays.stream(marks).filter(m -&gt; m &gt;= 80).count()</code>. They describe <i>what</i> to compute instead of how to loop; ordinary loops are still clearer for step-by-step logic and are usually as fast.</p></div></div></section>

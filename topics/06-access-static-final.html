@@ -65,7 +65,7 @@
 <p class="kicker">Before we start</p><h2>Why this matters</h2><div class="hook"><p class="q">Every student in the class thinks someone else is counting the attendance. At the end of the day, nobody knows how many came.</p><p>A <code>static</code> field fixes that: one counter that belongs to the whole class, not to any single object, so every new <code>Student</code> adds to the same number. Add access modifiers and <code>final</code>, and you decide who may see what — and what may never change.</p><p>We finish with nested classes: helper classes kept inside the class that uses them.</p></div>
 </div></section>
 <section data-lv="1" class="slide " data-title="Topics in this chapter" aria-label="Topics in this chapter" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Outline · Lectures 8–9</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Access modifiers</a></li><li><a href="#n=7">static fields and methods</a></li><li><a href="#n=17">final variables and constants</a></li><li><a href="#n=19">Nested and inner classes</a></li></ol>
+<p class="kicker">Outline · Lectures 8–9</p><h2>Topics in this chapter</h2><p class="muted">Select a topic to jump to the slide that explains it.</p><ol class="outline-list"><li><a href="#n=4">Access modifiers</a></li><li><a href="#n=7">static fields and methods</a></li><li><a href="#n=15">final variables and constants</a></li><li><a href="#n=17">Nested and inner classes</a></li></ol>
 </div></section>
 <section data-lv="1" class="slide " data-title="Access modifiers" aria-label="Access modifiers" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 1 of 4</p><h2>Access modifiers</h2><div class="scrollx"><table class="doc"><thead><tr><th>Modifier</th><th>Same class</th><th>Same package</th><th>Subclass (other package)</th><th>Everywhere</th></tr></thead><tbody><tr><td><code>private</code></td><td>✓</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><td><i>(none)</i> default / package-private</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td><code>protected</code></td><td>✓</td><td>✓</td><td>✓ (through inheritance)</td><td>✗</td></tr><tr><td><code>public</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr></tbody></table></div><ul><li>Top-level classes can only be <code>public</code> or default.</li><li>Good default: fields <code>private</code>, methods <code>public</code> only if other classes need them, helpers <code>private</code>.</li><li data-lv="2">Access is checked per <b>class</b>, not per object: a Student method may read another Student’s private fields.</li></ul>
@@ -94,10 +94,9 @@ Counter.getCount();         // call via the class</pre><ul><li>A <b>static</b> m
 
 <section data-lv="2" class="slide " data-title="Trace: a shared static counter" aria-label="Trace: a shared static counter" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: a shared static counter</h2><p class="muted">The static area holds one <code>count</code>. Every constructor call increases it and copies the current value into that object’s own <code>id</code>.</p>
+<div data-trace="t6-static"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: a shared static counter (cont.)" aria-label="Trace: a shared static counter (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: a shared static counter (cont.)</h2><div data-trace="t6-static"></div>
-</div></section>
+
 <section class="slide lv-x" data-lv="3" data-title="static and threads: a shared counter is not safe" aria-label="static and threads: a shared counter is not safe" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>static and threads: a shared counter is not safe</h2><div class="cols "><div><pre class="code small-code">class Counter {
     static int count = 0;
@@ -135,10 +134,9 @@ MathUtil loaded
 
 <section data-lv="2" class="slide " data-title="Trace: when does a static block run?" aria-label="Trace: when does a static block run?" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Step through the code</p><h2>Trace: when does a static block run?</h2><p class="muted">Not at program start: the class is loaded, and its static block runs, on the first use of MathUtil.</p>
+<div data-trace="t6-static-block"></div>
 </div></section>
-<section data-lv="2" class="slide " data-title="Trace: when does a static block run? (cont.)" aria-label="Trace: when does a static block run? (cont.)" tabindex="-1"><div class="slide-inner">
-<p class="kicker">Step through the code</p><h2>Trace: when does a static block run? (cont.)</h2><div data-trace="t6-static-block"></div>
-</div></section>
+
 <section data-lv="1" class="slide " data-title="The final keyword" aria-label="The final keyword" tabindex="-1"><div class="slide-inner">
 <p class="kicker">Concept 3 of 4</p><h2>The final keyword</h2><div class="scrollx"><table class="doc"><thead><tr><th>Applied to</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Local variable / parameter</td><td>Can be assigned only once.</td><td><code>final int max = 100;</code></td></tr><tr><td>Field</td><td>Must be set once — at declaration or in every constructor (“blank final”).</td><td><code>private final int id;</code></td></tr><tr><td>static final field</td><td>A class constant; name it in UPPER_CASE.</td><td><code>static final double PI = 3.14159;</code></td></tr><tr><td>Reference variable</td><td>The arrow cannot move, but the object can still change.</td><td><code>final int[] a = {1}; a[0] = 5; // OK</code></td></tr><tr><td>Method</td><td>Cannot be overridden by a subclass.</td><td><code>final void pay()</code></td></tr><tr><td>Class</td><td>Cannot be extended.</td><td><code>final class String</code></td></tr></tbody></table></div>
 </div></section><section class="slide lv-x" data-lv="3" data-title="The final keyword — in depth" aria-label="The final keyword — in depth" tabindex="-1"><div class="slide-inner">
